@@ -5,7 +5,15 @@ import dayjs, { type Dayjs } from "dayjs";
 import { api } from "../api";
 import { useAuth } from "../auth";
 import { useAction, useLoad, useRefs } from "../hooks";
-import { dt, iso, money, num } from "../format";
+import { d, dt, iso, money, num } from "../format";
+
+interface SaleBatch {
+  id: number;
+  location_id: number;
+  product_id: number;
+  available: number;
+  expiry_date: string;
+}
 
 const CHANNELS: Record<string, string> = { pos: "Касса", online: "Интернет-магазин", manual: "Продажа в системе" };
 
@@ -142,6 +150,17 @@ function SaleModal({ open, onClose }: { open: boolean; onClose: (ok: boolean) =>
   const products = useRefs("products");
   const [form] = Form.useForm();
   const { busy, run } = useAction();
+  const locationId = Form.useWatch("location_id", form);
+  const batches = useLoad<SaleBatch[]>(
+    () => open && locationId
+      ? api.get<SaleBatch[]>("/api/inventory/batches", { location_id: locationId })
+      : Promise.resolve([]),
+    [open, locationId],
+  );
+  const clearBatches = () => {
+    const lines = form.getFieldValue("lines") || [];
+    form.setFieldValue("lines", lines.map((line: { batch_id?: number }) => ({ ...line, batch_id: undefined })));
+  };
   const submit = async () => {
     const v = await form.validateFields();
     const r = await run(() => api.post("/api/sales", { location_id: v.location_id, lines: v.lines }), "Продажа проведена");
@@ -154,7 +173,7 @@ function SaleModal({ open, onClose }: { open: boolean; onClose: (ok: boolean) =>
     <Modal open={open} title="Продажа в салоне" onCancel={() => onClose(false)} onOk={submit} okText="Провести" okButtonProps={{ loading: busy }} width={620} destroyOnClose>
       <Form form={form} layout="vertical" preserve={false} initialValues={{ location_id: user?.location_id, lines: [{}] }}>
         <Form.Item name="location_id" label="Салон" rules={[{ required: true }]}>
-          <Select options={locs.filter((l) => l.type !== "warehouse").map((l) => ({ value: l.id, label: l.name }))} />
+          <Select onChange={clearBatches} options={locs.filter((l) => l.type !== "warehouse").map((l) => ({ value: l.id, label: l.name }))} />
         </Form.Item>
         <Form.List name="lines">
           {(fields, { add, remove }) => (
@@ -162,7 +181,23 @@ function SaleModal({ open, onClose }: { open: boolean; onClose: (ok: boolean) =>
               {fields.map((f) => (
                 <Space key={f.key} align="baseline" wrap>
                   <Form.Item name={[f.name, "product_id"]} rules={[{ required: true, message: "Товар" }]}>
-                    <Select showSearch optionFilterProp="label" placeholder="Товар" style={{ width: 300 }} options={products.map((p) => ({ value: p.id, label: `${p.name} — ${p.price} ₽` }))} />
+                    <Select onChange={() => form.setFieldValue(["lines", f.name, "batch_id"], undefined)} showSearch optionFilterProp="label" placeholder="Товар" style={{ width: 300 }} options={products.map((p) => ({ value: p.id, label: `${p.name} — ${p.price} ₽` }))} />
+                  </Form.Item>
+                  <Form.Item noStyle shouldUpdate>
+                    {() => {
+                      const productId = form.getFieldValue(["lines", f.name, "product_id"]);
+                      const today = dayjs().format("YYYY-MM-DD");
+                      const options = (batches.data ?? [])
+                        .filter((b) => b.location_id === locationId && b.product_id === productId
+                          && b.available > 0 && b.expiry_date >= today)
+                        .map((b) => ({ value: b.id, label: `№ ${b.id} · до ${d(b.expiry_date)} · ${num(b.available)}` }));
+                      return (
+                        <Form.Item name={[f.name, "batch_id"]}>
+                          <Select aria-label="Партия" allowClear disabled={!productId || !locationId}
+                            loading={batches.loading} placeholder="Партия: по FEFO" options={options} style={{ width: 240 }} />
+                        </Form.Item>
+                      );
+                    }}
                   </Form.Item>
                   <Form.Item name={[f.name, "qty"]} rules={[{ required: true, message: "Кол-во" }]}>
                     <InputNumber min={1} placeholder="Кол-во" />
@@ -180,7 +215,7 @@ function SaleModal({ open, onClose }: { open: boolean; onClose: (ok: boolean) =>
           )}
         </Form.List>
         <Typography.Paragraph type="secondary" style={{ marginTop: 12 }}>
-          Товар списывается по FEFO — первой продаётся партия с ближайшим сроком; цена уценённой партии подставляется автоматически.
+          Выбранная партия списывается первой. Остаток количества списывается по FEFO — начиная с партии с ближайшим сроком. Цена уценённой партии подставляется автоматически.
         </Typography.Paragraph>
       </Form>
     </Modal>

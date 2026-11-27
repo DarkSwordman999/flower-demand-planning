@@ -184,6 +184,11 @@ function ReceiveOrder({ order, onBack, onDone }: { order: any; onBack: () => voi
               <Space wrap>
                 <span>Поступило</span>
                 <InputNumber size="large" min={0} value={s.received_qty} onChange={(v) => set(l.id, { received_qty: Number(v) || 0 })} />
+                {s.received_qty !== l.ordered_qty && (
+                  <Button onClick={() => set(l.id, { received_qty: l.ordered_qty })}>
+                    По заказу
+                  </Button>
+                )}
                 {s.received_qty > 0 && diff > 0.02 && <Tag color="orange">расхождение {Math.round(diff * 100)} %</Tag>}
               </Space>
               <Space wrap>

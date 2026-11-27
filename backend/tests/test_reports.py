@@ -67,6 +67,31 @@ def test_accuracy_weekly_wape(session, data):
         assert roses["wape_pct"] == 20.0 and roses["bias_pct"] == -20.0
 
 
+def test_accuracy_by_location_keeps_errors_separate(session, data):
+    run = ForecastRun(base_date=D1, status="ok", model_id=1)
+    session.add(run)
+    session.flush()
+    session.execute(insert(Forecast), [
+        {"run_id": run.id, "product_id": data.rose.id, "location_id": place.id, "day": D1,
+         "p50": qty, "p80": qty, "p95": qty, "sigma": 0.2, "event_coef": 1, "algorithm": "x"}
+        for place, qty in ((data.salon, 12), (data.online, 8))
+    ])
+    user = session.query(User).filter_by(login="storekeeper").one()
+    inv.create_batch(session, data.rose, data.online.id, 20, 60, D1, T, user)
+    record_sale(session, data.online.id, [{"product_id": data.rose.id, "qty": 10, "price": 150}],
+                datetime.combine(D1, datetime.min.time()), user=user)
+    session.commit()
+
+    grouped = an.accuracy(session, D1, D1, "location")
+    by_place = {row["key"]: row for row in grouped["rows"]}
+    assert by_place[data.salon.name]["bias_pct"] == 20
+    assert by_place[data.online.name]["bias_pct"] == -20
+    assert grouped["totals"]["wape_pct"] == 20
+
+    filtered = an.accuracy(session, D1, D1, "location", data.online.id)
+    assert filtered["rows"] == [by_place[data.online.name]]
+
+
 def test_abcxyz(session, data):
     r = an.abcxyz(session, D1, T)
     assert r["rows"][0]["key"] == data.rose.name and r["rows"][0]["abc"] == "A"

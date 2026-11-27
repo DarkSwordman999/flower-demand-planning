@@ -11,7 +11,7 @@ const KINDS: Record<string, { name: string; groups: [string, string][]; chart?: 
   sales: { name: "Продажи и маржа", groups: [["group", "по группам"], ["product", "по товарам"], ["location", "по точкам"], ["day", "по дням"], ["week", "по неделям"], ["month", "по месяцам"]], chart: "revenue", days: 30 },
   writeoffs: { name: "Списания", groups: [["reason", "по причинам"], ["group", "по группам"], ["product", "по товарам"], ["location", "по местам"], ["week", "по неделям"]], chart: "cost", days: 30 },
   turnover: { name: "Оборачиваемость", groups: [["product", "по товарам"], ["group", "по группам"], ["location", "по местам"]], chart: "turnover_days", days: 30 },
-  accuracy: { name: "Точность прогноза", groups: [["group", "по группам"], ["product", "по товарам"], ["week", "по неделям"]], chart: "wape_pct", days: 28 },
+  accuracy: { name: "Точность прогноза", groups: [["group", "по группам"], ["product", "по товарам"], ["location", "по местам"], ["week", "по неделям"]], chart: "wape_pct", days: 28 },
   abcxyz: { name: "ABC/XYZ-анализ", groups: [], days: 90 },
   purchases: { name: "Закупки", groups: [["supplier", "по поставщикам"], ["status", "по статусам"]], chart: "sum", days: 30 },
 };

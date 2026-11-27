@@ -188,11 +188,11 @@ def turnover(db: Session, date_from=None, date_to=None, group_by="product", loca
 def accuracy(db: Session, date_from=None, date_to=None, group_by="group", location_id=None) -> dict:
     """WAPE и bias недельного прогноза: для каждого дня берётся прогноз последнего расчёта, сделанного
     не позже этого дня; сравнение по неделям с фактом продаж."""
-    if group_by not in ("group", "product", "week"):
-        raise DomainError("Группировка: group, product или week")
+    if group_by not in ("group", "product", "location", "week"):
+        raise DomainError("Группировка: group, product, location или week")
     a, b = _period(date_from, date_to)
     b = min(b, date.today() - timedelta(days=1))
-    prods, _ = _refs(db)
+    prods, locs = _refs(db)
     runs = sorted((r.base_date, r.id) for r in db.query(ForecastRun).filter(
         ForecastRun.status == "ok", ForecastRun.base_date <= b, ForecastRun.base_date >= a - timedelta(days=30)))
     if not runs:
@@ -208,13 +208,16 @@ def accuracy(db: Session, date_from=None, date_to=None, group_by="group", locati
         if j >= 0:
             by_run[runs[j][1]].append(d)
         d += timedelta(days=1)
+    by_location = group_by == "location"
     for rid, days in by_run.items():
         q = db.query(Forecast.product_id, Forecast.day, func.sum(Forecast.p50)).filter(
             Forecast.run_id == rid, Forecast.day.in_(days))
         if location_id:
             q = q.filter(Forecast.location_id == location_id)
-        for pid, day, v in q.group_by(Forecast.product_id, Forecast.day):
-            fc[(pid, day)] += v
+        if by_location:
+            q = q.add_columns(Forecast.location_id).group_by(Forecast.location_id)
+        for pid, day, value, *place in q.group_by(Forecast.product_id, Forecast.day):
+            fc[(pid, day, place[0] if place else None)] += value
     covered = {d for ds in by_run.values() for d in ds}
     sq = (db.query(SaleLine.product_id, Sale.day, func.sum(SaleLine.qty)).join(Sale)
           .filter(Sale.day >= a, Sale.day <= b))
@@ -223,16 +226,17 @@ def accuracy(db: Session, date_from=None, date_to=None, group_by="group", locati
     else:
         sale_locs = [x.id for x in db.query(Location).filter(Location.type.in_(("salon", "online")))]
         sq = sq.filter(Sale.location_id.in_(sale_locs))
-    for pid, day, v in sq.group_by(SaleLine.product_id, Sale.day):
+    if by_location:
+        sq = sq.add_columns(Sale.location_id).group_by(Sale.location_id)
+    for pid, day, value, *place in sq.group_by(SaleLine.product_id, Sale.day):
         if day in covered:
-            act[(pid, day)] += v
+            act[(pid, day, place[0] if place else None)] += value
     cell_f, cell_a = defaultdict(float), defaultdict(float)
-    for (pid, day), v in fc.items():
-        if pid in prods:
-            cell_f[(_acc_key(group_by, prods[pid]), _week(day))] += v
-    for (pid, day), v in act.items():
-        if pid in prods:
-            cell_a[(_acc_key(group_by, prods[pid]), _week(day))] += v
+    for daily, weekly in ((fc, cell_f), (act, cell_a)):
+        for (pid, day, lid), value in daily.items():
+            if pid in prods:
+                key = locs[lid] if by_location else _acc_key(group_by, prods[pid])
+                weekly[(key, _week(day))] += value
     keys = set(cell_f) | set(cell_a)
     rows = []
     groups = sorted({k[0] for k in keys}) if group_by != "week" else sorted({k[1] for k in keys})
@@ -248,7 +252,7 @@ def accuracy(db: Session, date_from=None, date_to=None, group_by="group", locati
     F = [cell_f[k] for k in keys]
     w, bs = tm.wape(A, F), tm.bias(A, F)
     return {"title": f"Точность недельного прогноза за {a:%d.%m.%Y}–{b:%d.%m.%Y}",
-            "columns": [("key", {"group": "Группа", "product": "Товар", "week": "Неделя"}[group_by]),
+            "columns": [("key", {"group": "Группа", "product": "Товар", "location": "Место", "week": "Неделя"}[group_by]),
                         ("actual", "Факт"), ("forecast", "Прогноз P50"), ("wape_pct", "WAPE, %"),
                         ("bias_pct", "Смещение, %")],
             "rows": rows, "totals": {"key": "Итого", "actual": round(sum(A), 1), "forecast": round(sum(F), 1),

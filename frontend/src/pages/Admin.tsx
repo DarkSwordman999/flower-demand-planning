@@ -198,7 +198,6 @@ function Channels() {
 
 const SETTINGS: [string, string, "number" | "text" | "share", number?, number?, number?][] = [
   ["company_name", "Название организации (в документах)", "text"],
-  ["weekly_budget", "Бюджет закупок на неделю, руб. (П-8)", "number", 0, undefined, 10000],
   ["expiring_days", "«Срок истекает» — дней до «годен до» (С-12)", "number", 0, 14, 1],
   ["markdown_min", "Минимальная уценка, %", "number", 1, 100, 5],
   ["markdown_max", "Максимальная уценка, %", "number", 1, 100, 5],
@@ -219,12 +218,39 @@ function Settings() {
   const [form] = Form.useForm();
   const { busy, run } = useAction();
   const editable = can("director");
+  const { message, modal } = App.useApp();
+  const [budgetForm] = Form.useForm<{ weekly_budget: number }>();
   useEffect(() => {
-    if (data) form.setFieldsValue(data);
-  }, [data, form]);
+    if (data) {
+      const { weekly_budget, ...settings } = data;
+      form.setFieldsValue(settings);
+      budgetForm.setFieldsValue({ weekly_budget });
+    }
+  }, [data, form, budgetForm]);
+  const approveBudget = async () => {
+    const { weekly_budget } = await budgetForm.validateFields();
+    modal.confirm({
+      title: "Утвердить недельный бюджет закупок?",
+      content: `${weekly_budget.toLocaleString("ru-RU")} ₽`,
+      okText: "Утвердить",
+      cancelText: "Отмена",
+      async onOk() {
+        try {
+          await api.put("/api/admin/settings", { weekly_budget });
+          refreshRefs("settings");
+          reload();
+          message.success("Недельный бюджет утверждён");
+        } catch (error) {
+          message.error(error instanceof Error ? error.message : "Не удалось утвердить бюджет");
+          throw error;
+        }
+      },
+    });
+  };
   const save = async () => {
     const v = await form.validateFields();
-    if (await run(() => api.put("/api/admin/settings", v), "Параметры сохранены")) {
+    const changes = Object.fromEntries(Object.entries(v).filter(([key, value]) => value !== data?.[key]));
+    if (await run(() => api.put("/api/admin/settings", changes), "Параметры сохранены")) {
       refreshRefs("settings");
       reload();
     }
@@ -242,6 +268,12 @@ function Settings() {
             Сохранить
           </Button>
         )}
+      </Form>
+      <Form form={budgetForm} layout="vertical" disabled={!editable} style={{ marginTop: 24 }}>
+        <Form.Item name="weekly_budget" label="Бюджет закупок на неделю, руб." rules={[{ required: true }]}>
+          <InputNumber min={0} max={1e12} step={10000} style={{ width: "100%" }} />
+        </Form.Item>
+        {editable && <Button disabled={!data} loading={busy} onClick={approveBudget}>Утвердить бюджет</Button>}
       </Form>
     </Card>
   );

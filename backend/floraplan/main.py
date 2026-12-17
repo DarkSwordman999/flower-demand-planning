@@ -10,6 +10,7 @@ from sqlalchemy import text
 from . import __version__, db
 from .config import get_settings
 from .errors import DomainError
+from .login_limit import LoginLimiter
 
 STATIC = Path(__file__).resolve().parent / "static"
 
@@ -40,6 +41,16 @@ def create_app() -> FastAPI:
                   description="Информационная система планирования закупок и продаж цветочной продукции. "
                               "Методы интернет-магазина: GET /api/shop/stock, GET /api/shop/prices, POST /api/shop/orders.",
                   docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json")
+    app.state.login_limiter = LoginLimiter()
+
+    @app.middleware("http")
+    async def security_headers(request: Request, call_next):
+        response = await call_next(request)
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "same-origin")
+        return response
+
     if s.cors_origins:
         app.add_middleware(CORSMiddleware, allow_origins=[o.strip() for o in s.cors_origins.split(",")],
                            allow_methods=["*"], allow_headers=["*"])

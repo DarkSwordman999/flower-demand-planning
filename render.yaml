@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: floraplan-demo
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./deploy/Dockerfile.render
+    healthCheckPath: /api/health
+    envVars:
+      - key: FLORAPLAN_DATABASE_URL
+        fromDatabase:
+          name: floraplan-demo-db
+          property: connectionString
+      - key: FLORAPLAN_ADMIN_PASSWORD
+        sync: false
+      - key: FLORAPLAN_SECRET_KEY
+        generateValue: true
+      - key: FLORAPLAN_SHOP_API_KEY
+        generateValue: true
+      - key: FLORAPLAN_ONEC_API_KEY
+        generateValue: true
+      - key: FLORAPLAN_SCHEDULER_ENABLED
+        value: "false"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+
+databases:
+  - name: floraplan-demo-db
+    plan: free
+    region: frankfurt
+    ipAllowList: []

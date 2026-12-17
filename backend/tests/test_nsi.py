@@ -81,3 +81,16 @@ def test_reference_lists(client, login, session):
     assert len(client.get("/api/nsi/locations", headers=h).json()) == 3
     assert len(client.get("/api/nsi/writeoff-reasons", headers=h).json()) == 5
     assert client.post("/api/nsi/locations", headers=login("admin"), json={"name": "Салон 2", "type": "bad"}).status_code == 400
+
+
+def test_product_search_handles_literal_apostrophe(client, login, session):
+    ref = reference(session)
+    headers = login("buyer")
+    body = {"name": "Rose O'Connor", "shelf_life_days": 7, "group_id": ref.roses.id, "price": 90}
+    product = client.post("/api/nsi/products", headers=headers, json=body)
+    assert product.status_code == 200
+    found = client.get("/api/nsi/products", headers=headers, params={"q": "O'Connor"})
+    assert found.status_code == 200
+    assert [row["id"] for row in found.json()] == [product.json()["id"]]
+    missing = client.get("/api/nsi/products", headers=headers, params={"q": "O'Brien"})
+    assert missing.json() == []

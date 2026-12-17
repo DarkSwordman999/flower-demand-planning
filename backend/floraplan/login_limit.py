@@ -10,17 +10,17 @@ class LoginLimiter:
     window = 60
     per_peer = 60
     per_login = 8
-    max_peers = 4096
+    max_keys = 4096
 
     def __init__(self):
         self._lock = Lock()
         self._until = 0.0
         self._peers: dict[str, int] = {}
-        self._logins: dict[tuple[str, str], int] = {}
+        self._logins: dict[str, int] = {}
 
     def check(self, request: Request, login: str) -> None:
         peer = request.client.host if request.client else ""
-        key = (peer, login.casefold()[:64])
+        key = login.casefold()[:64]
         with self._lock:
             now = monotonic()
             if now >= self._until:
@@ -30,7 +30,8 @@ class LoginLimiter:
             peer_count = self._peers.get(peer, 0)
             login_count = self._logins.get(key, 0)
             if (peer_count >= self.per_peer or login_count >= self.per_login
-                    or (peer not in self._peers and len(self._peers) >= self.max_peers)):
+                    or (peer not in self._peers and len(self._peers) >= self.max_keys)
+                    or (key not in self._logins and len(self._logins) >= self.max_keys)):
                 raise HTTPException(
                     429, "Слишком много попыток входа. Повторите позже",
                     headers={"Retry-After": str(ceil(self._until - now))},

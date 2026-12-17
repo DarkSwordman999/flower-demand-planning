@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { Button, DatePicker, Drawer, Form, Input, InputNumber, Modal, Popconfirm, Select, Space, Switch, Table, Tabs, Tag, Typography } from "antd";
+import { Alert, App, Button, DatePicker, Descriptions, Drawer, Image, Skeleton, Upload, Form, Input, InputNumber, Modal, Popconfirm, Select, Space, Switch, Table, Tabs, Tag, Typography } from "antd";
 import { CheckOutlined, DeleteOutlined, EditOutlined, PlusOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
 import { api } from "../api";
@@ -28,6 +28,7 @@ function Crud(props: {
   extra?: (r: any, reload: () => void) => ReactNode;
   toBody?: (v: any) => any;
   toForm?: (r: any) => any;
+  loadEdit?: (r: any) => Promise<any>;
   rowKey?: string;
 }) {
   const { can } = useAuth();
@@ -38,7 +39,11 @@ function Crud(props: {
   const { busy, run } = useAction();
   const editable = can(...props.roles);
 
-  const open = (r: any | null) => {
+  const open = async (row: any | null) => {
+    const { loadEdit } = props;
+    const r = row && loadEdit ? await run(() => loadEdit(row)) : row;
+    if (row && !r) return;
+    form.resetFields();
     const init: any = {};
     const src = r && props.toForm ? props.toForm(r) : r;
     props.fields.forEach((f) => {
@@ -115,41 +120,99 @@ function GroupSelect() {
   return <Select options={groups.map((g) => ({ value: g.id, label: g.name }))} />;
 }
 
+function ProductPhoto({ value, onChange }: { value?: string | null; onChange?: (photo: string | null) => void }) {
+  const { message } = App.useApp();
+  return (
+    <Space direction="vertical">
+      {value && <Image src={value} alt="Фото товара" width={160} />}
+      <Space>
+        <Upload accept="image/jpeg,image/png" showUploadList={false} beforeUpload={async (file) => {
+          if (!["image/jpeg", "image/png"].includes(file.type) || file.size > 512 * 1024) {
+            message.error("Загрузите JPEG или PNG размером до 512 КБ");
+            return Upload.LIST_IGNORE;
+          }
+          const reader = new FileReader();
+          reader.onload = () => onChange?.(String(reader.result));
+          reader.onerror = () => message.error("Не удалось прочитать фото");
+          reader.readAsDataURL(file);
+          return Upload.LIST_IGNORE;
+        }}>
+          <Button>{value ? "Заменить фото" : "Загрузить фото"}</Button>
+        </Upload>
+        {value && <Button onClick={() => onChange?.(null)}>Убрать фото</Button>}
+      </Space>
+    </Space>
+  );
+}
+
+function ProductCard({ id }: { id: number }) {
+  const { data: p, loading } = useLoad<any>(() => api.get("/api/nsi/products/" + id));
+  if (loading) return <Skeleton active />;
+  if (!p) return <Alert type="error" message="Не удалось загрузить карточку товара" />;
+  return (
+    <Space direction="vertical" size="large" style={{ width: "100%" }}>
+      {p.photo ? <Image src={p.photo} alt={p.name} width="100%" style={{ maxHeight: 360, objectFit: "contain" }} />
+        : <Typography.Text type="secondary">Фото ещё не добавлено</Typography.Text>}
+      <Descriptions column={1} size="small" title={p.name}>
+        <Descriptions.Item label="Группа">{p.group}</Descriptions.Item>
+        <Descriptions.Item label="Вид и сорт">{[p.kind, p.variety].filter(Boolean).join(", ") || "—"}</Descriptions.Item>
+        <Descriptions.Item label="Цвет">{p.color || "—"}</Descriptions.Item>
+        <Descriptions.Item label="Длина стебля">{p.stem_length == null ? "—" : p.stem_length + " см"}</Descriptions.Item>
+        <Descriptions.Item label="Срок реализации">{p.shelf_life_days} дн.</Descriptions.Item>
+        <Descriptions.Item label="Кратность упаковки">{p.pack_multiple} {p.unit}</Descriptions.Item>
+        <Descriptions.Item label="Розничная цена">{money(p.price)} руб.</Descriptions.Item>
+        <Descriptions.Item label="Штрихкод">{p.barcode || "—"}</Descriptions.Item>
+        <Descriptions.Item label="Активен">{yesNo(p.active)}</Descriptions.Item>
+      </Descriptions>
+    </Space>
+  );
+}
+
 function Products() {
   const groups = useRefs("groups");
+  const [selected, setSelected] = useState<number | null>(null);
   return (
-    <Crud
-      url="/api/nsi/products"
-      refKey="products"
-      title="товар"
-      roles={["buyer", "analyst"]}
-      columns={[
-        { title: "Наименование", dataIndex: "name" },
-        { title: "Группа", dataIndex: "group", filters: groups.map((g) => ({ text: g.name, value: g.name })), onFilter: (v: any, r: any) => r.group === v },
-        { title: "Сорт", dataIndex: "variety" },
-        { title: "Длина, см", dataIndex: "stem_length", align: "right" },
-        { title: "Цвет", dataIndex: "color" },
-        { title: "Срок, дн.", dataIndex: "shelf_life_days", align: "right" },
-        { title: "Кратность", dataIndex: "pack_multiple", align: "right" },
-        { title: "Цена", dataIndex: "price", align: "right", render: money },
-        { title: "Штрихкод", dataIndex: "barcode" },
-        { title: "Активен", dataIndex: "active", render: yesNo },
-      ]}
-      fields={[
-        { name: "name", label: "Наименование", input: <Input />, required: true },
-        { name: "group_id", label: "Товарная группа", input: <GroupSelect />, required: true },
-        { name: "kind", label: "Вид", input: <Input /> },
-        { name: "variety", label: "Сорт", input: <Input /> },
-        { name: "stem_length", label: "Длина стебля, см", input: <InputNumber min={0} max={300} /> },
-        { name: "color", label: "Цвет", input: <Input /> },
-        { name: "unit", label: "Единица измерения", input: <Input />, initial: "шт" },
-        { name: "shelf_life_days", label: "Срок реализации, дней", input: <InputNumber min={1} max={365} />, required: true, initial: 7 },
-        { name: "pack_multiple", label: "Кратность упаковки", input: <InputNumber min={1} />, initial: 1 },
-        { name: "price", label: "Розничная цена, руб.", input: <InputNumber min={0} step={10} />, required: true },
-        { name: "barcode", label: "Штрихкод упаковки", input: <Input /> },
-        { name: "active", label: "Активен", input: <Switch />, bool: true, initial: true },
-      ]}
-    />
+    <>
+      <Crud
+        url="/api/nsi/products"
+        refKey="products"
+        title="товар"
+        loadEdit={(r) => api.get("/api/nsi/products/" + r.id)}
+        roles={["buyer", "analyst"]}
+        columns={[
+          { title: "Наименование", dataIndex: "name", render: (name: string, r: any) => (
+            <Button type="link" style={{ padding: 0 }} onClick={() => setSelected(r.id)}>{name}</Button>
+          ) },
+          { title: "Группа", dataIndex: "group", filters: groups.map((g) => ({ text: g.name, value: g.name })), onFilter: (v: any, r: any) => r.group === v },
+          { title: "Сорт", dataIndex: "variety" },
+          { title: "Длина, см", dataIndex: "stem_length", align: "right" },
+          { title: "Цвет", dataIndex: "color" },
+          { title: "Срок, дн.", dataIndex: "shelf_life_days", align: "right" },
+          { title: "Кратность", dataIndex: "pack_multiple", align: "right" },
+          { title: "Цена", dataIndex: "price", align: "right", render: money },
+          { title: "Штрихкод", dataIndex: "barcode" },
+          { title: "Активен", dataIndex: "active", render: yesNo },
+        ]}
+        fields={[
+          { name: "name", label: "Наименование", input: <Input />, required: true },
+          { name: "photo", label: "Фото товара", input: <ProductPhoto /> },
+          { name: "group_id", label: "Товарная группа", input: <GroupSelect />, required: true },
+          { name: "kind", label: "Вид", input: <Input /> },
+          { name: "variety", label: "Сорт", input: <Input /> },
+          { name: "stem_length", label: "Длина стебля, см", input: <InputNumber min={0} max={300} /> },
+          { name: "color", label: "Цвет", input: <Input /> },
+          { name: "unit", label: "Единица измерения", input: <Input />, initial: "шт" },
+          { name: "shelf_life_days", label: "Срок реализации, дней", input: <InputNumber min={1} max={365} />, required: true, initial: 7 },
+          { name: "pack_multiple", label: "Кратность упаковки", input: <InputNumber min={1} />, initial: 1 },
+          { name: "price", label: "Розничная цена, руб.", input: <InputNumber min={0} step={10} />, required: true },
+          { name: "barcode", label: "Штрихкод упаковки", input: <Input /> },
+          { name: "active", label: "Активен", input: <Switch />, bool: true, initial: true },
+        ]}
+      />
+      <Drawer title="Карточка товара" open={selected !== null} onClose={() => setSelected(null)} width={500}>
+        {selected !== null && <ProductCard key={selected} id={selected} />}
+      </Drawer>
+    </>
   );
 }
 

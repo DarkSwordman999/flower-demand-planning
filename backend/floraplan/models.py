@@ -118,6 +118,7 @@ class Product(Base):
     barcode: Mapped[str] = mapped_column(String(50), default="", index=True)
     price: Mapped[float] = mapped_column(Float, default=0)              # розничная цена
     active: Mapped[bool] = mapped_column(Boolean, default=True)
+    photo: Mapped[str | None] = mapped_column(Text, deferred=True)
     group: Mapped[ProductGroup] = relationship()
 
 

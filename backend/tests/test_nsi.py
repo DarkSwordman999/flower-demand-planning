@@ -20,6 +20,24 @@ def test_product_crud_and_validation(client, login, session):
     assert client.post("/api/nsi/products", headers=login("florist"), json=body).status_code == 403
 
 
+def test_product_photo_is_saved_without_expanding_the_list(client, login, session):
+    ref = reference(session)
+    headers = login("buyer")
+    photo = ("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8"
+             "/x8AAwMCAO+a0uUAAAAASUVORK5CYII=")
+    body = {"name": "Роза с фото", "shelf_life_days": 7, "group_id": ref.roses.id, "price": 90}
+    response = client.post("/api/nsi/products", headers=headers, json={**body, "photo": photo})
+    assert response.status_code == 200, response.text
+    url = f"/api/nsi/products/{response.json()['id']}"
+    assert client.get(url, headers=login("florist")).json()["photo"] == photo
+    assert "photo" not in client.get("/api/nsi/products", headers=headers).json()[0]
+    assert client.put(url, headers=headers, json=body).status_code == 200
+    assert client.get(url, headers=headers).json()["photo"] == photo
+    assert client.put(url, headers=headers, json={**body, "photo": "data:image/svg+xml;base64,PHN2Zz4="}).status_code == 422
+    assert client.put(url, headers=headers, json={**body, "photo": None}).status_code == 200
+    assert client.get(url, headers=headers).json()["photo"] is None
+
+
 def test_supplier_conditions(client, login, session):
     ref = reference(session)
     h = login("buyer")

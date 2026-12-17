@@ -1,8 +1,10 @@
 """Нормативно-справочная информация (П-1, С-1, С-15): товары, поставщики, условия, места, календарь."""
+from base64 import b64decode
+from binascii import Error as Base64Error
 from datetime import date
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -76,6 +78,24 @@ class ProductIn(BaseModel):
     barcode: str = ""
     price: float = Field(ge=0)
     active: bool = True
+    photo: str | None = Field(default=None, max_length=700_000)
+
+    @field_validator("photo")
+    @classmethod
+    def validate_photo(cls, photo: str | None) -> str | None:
+        if photo is None:
+            return None
+        header, _, encoded = photo.partition(",")
+        signatures = {"data:image/jpeg;base64": b"\xff\xd8\xff",
+                      "data:image/png;base64": b"\x89PNG\r\n\x1a\n"}
+        signature = signatures.get(header)
+        try:
+            content = b64decode(encoded, validate=True)
+        except Base64Error as exc:
+            raise ValueError("Некорректное фото") from exc
+        if not signature or not content.startswith(signature) or len(content) > 512 * 1024:
+            raise ValueError("Загрузите JPEG или PNG размером до 512 КБ")
+        return photo
 
 
 def product_out(p: Product) -> dict:
@@ -101,7 +121,8 @@ def products(q: str = "", group_id: int | None = None, active: bool | None = Non
 
 @router.get("/products/{pid}")
 def product(pid: int, _: User = Depends(anyone), db: Session = Depends(get_db)):
-    return product_out(_get(db, Product, pid, "Товар"))
+    p = _get(db, Product, pid, "Товар")
+    return {**product_out(p), "photo": p.photo}
 
 
 @router.post("/products")
@@ -117,7 +138,10 @@ def create_product(body: ProductIn, me: User = Depends(editors), db: Session = D
 def update_product(pid: int, body: ProductIn, me: User = Depends(editors), db: Session = Depends(get_db)):
     p = _get(db, Product, pid, "Товар")
     _get(db, ProductGroup, body.group_id, "Группа")
-    for k, v in body.model_dump().items():
+    changes = body.model_dump()
+    if "photo" not in body.model_fields_set:
+        changes.pop("photo")
+    for k, v in changes.items():
         setattr(p, k, v)
     _save(db, me, "Изменён товар", "product", p, p.name)
     return product_out(p)

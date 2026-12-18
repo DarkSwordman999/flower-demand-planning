@@ -31,3 +31,10 @@
 ~~~bash
 python backend/loadtest/render_roles.py https://floraplan-demo.onrender.com
 ~~~
+
+
+## Повторная проверка защитных мер
+
+На первом деплое с ограничителем девять пробных попыток входа под вымышленным логином вернули HTTP 401. Лимит по логину сделали независимым от адреса клиента, затем развернули коммит a286eac. Во время пробуждения Free сервис временно возвращал 502. После пробуждения сайт и /api/health по HTTPS ответили HTTP 200.
+
+На исправленной версии восемь запросов к входу под вымышленным логином вернули HTTP 401, девятый получил HTTP 429 с Retry-After: 57. В HTTPS-ответе подтверждены заголовки X-Frame-Options: DENY, X-Content-Type-Options: nosniff и Referrer-Policy: same-origin. GitHub Actions проверил SQLite, PostgreSQL, Docker и сценарии интерфейса. [Прогон CI](https://github.com/DarkSwordman999/flower-demand-planning/actions/runs/50182619947)

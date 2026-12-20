@@ -221,3 +221,43 @@ def test_send_order_smtp_failure_keeps_status(client, login, session, ready, mon
     r = client.post(f"/api/purchasing/orders/{o['id']}/send", headers=hb)
     assert r.status_code == 502 and "Почтовый сервер" in r.json()["detail"]
     assert client.get(f"/api/purchasing/orders/{o['id']}", headers=hb).json()["status"] == "approved"
+
+
+def test_forecast_purchase_receive_and_sell_fefo(client, login, session, ready):
+    ref = ready
+    buyer, director, warehouse, florist = (login(role) for role in ("buyer", "director", "storekeeper", "florist"))
+
+    def post(path, headers, body=None):
+        response = client.post(path, headers=headers, json=body)
+        assert response.status_code == 200, response.text
+        return response.json()
+
+    older = inv.create_batch(session, ref.chr, ref.salon.id, 1, 55, T - timedelta(days=2),
+                             T + timedelta(days=1), session.query(User).filter_by(login="storekeeper").one())
+    session.commit()
+    assert post("/api/forecast/run", buyer)["status"] == "ok"
+    order = post("/api/purchasing/orders", buyer, {"supplier_id": ref.ru.id})
+    assert order["status"] == "draft"
+    path = f"/api/purchasing/orders/{order['id']}"
+    target = next(line for line in order["lines"] if line["product_id"] == ref.chr.id)
+    assert target["ordered_qty"] >= 3
+    appsettings.set_many(session, {"weekly_budget": 1.0})
+    session.commit()
+    assert post(path + "/submit", buyer)["status"] == "approval"
+    assert post(path + "/approve", director, {"comment": "Тестовое согласование"})["status"] == "approved"
+    for action, expected in (("send", "sent"), ("confirm", "confirmed"), ("in_transit", "in_transit")):
+        assert post(path + "/" + action, buyer)["status"] == expected
+    receipt = post(f"/api/receiving/orders/{order['id']}", warehouse, {
+        "items": [{"line_id": line["id"], "received_qty": line["ordered_qty"]} for line in order["lines"]]
+    })
+    assert receipt["batches"]
+    assert client.get(path, headers=buyer).json()["status"] == "received"
+    moved = post("/api/inventory/transfer", warehouse, {
+        "product_id": ref.chr.id, "from_location_id": ref.wh.id, "to_location_id": ref.salon.id, "qty": 3
+    })["batches"]
+    assert len(moved) == 1
+    sale = post("/api/sales", florist, {"location_id": ref.salon.id, "lines": [{"product_id": ref.chr.id, "qty": 3}]})
+    assert {line["batch_id"]: line["qty"] for line in sale["lines"]} == {older.id: 1, moved[0]: 2}
+    session.expire_all()
+    assert session.get(Batch, older.id).qty == 0
+    assert session.get(Batch, moved[0]).qty == 1

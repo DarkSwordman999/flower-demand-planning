@@ -30,3 +30,10 @@ def test_split_and_model_roundtrip(tmp_path):
 def test_newsvendor_respects_pack_budget():
     r=newsvendor({"p50":15,"p80":26,"p95":31},price=150,cost=60,salvage=.1,stock=4,pack=5,budget=600)
     assert r["quantity"]%5==0 and r["cost"]<=600
+def test_replay_balance_and_expiry():
+    from ml.replay import simulate
+    q=[{"p50":10,"p80":12,"p95":14} for _ in range(10)]
+    r=simulate([0,5,0,0,6,0,0,0,0,0],q,shelf_life=2,pack=5)
+    assert r["ordered"]==r["sold"]+r["written_off"]+r["ending_stock"]
+    assert r["sold"]+r["shortage"]==11
+    assert r["written_off"]>0

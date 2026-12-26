@@ -1,0 +1,43 @@
+{
+  "source_days": 95,
+  "observed_days": 78,
+  "missing_days": 17,
+  "train_days": 27,
+  "test_days": 14,
+  "train_start": "2020-02-07",
+  "train_end": "2020-03-04",
+  "test_start": "2020-03-05",
+  "test_end": "2020-03-18",
+  "actual_units": 1981.0,
+  "models": {
+    "seasonal_naive": {
+      "n": 14,
+      "wape": 0.5093387178192832,
+      "bias": 0.37304391721352853,
+      "mae": 72.07142857142857,
+      "rmse": 111.62213042224198
+    },
+    "mean7": {
+      "n": 14,
+      "wape": 0.5684719117328909,
+      "bias": 0.3730439172135284,
+      "mae": 80.43877551020407,
+      "rmse": 103.56024570169731
+    },
+    "croston": {
+      "n": 14,
+      "wape": 0.5445429523072255,
+      "bias": 0.28929255922369945,
+      "mae": 77.0528277514724,
+      "rmse": 98.05130626462406
+    },
+    "ets": {
+      "n": 14,
+      "wape": 0.5183091836196668,
+      "bias": 0.2392113557430533,
+      "mae": 73.34074948218286,
+      "rmse": 118.31332132005446
+    }
+  },
+  "limitation": "One series, one season, one frozen 14-day test; no reliable model selection or ML training claim."
+}

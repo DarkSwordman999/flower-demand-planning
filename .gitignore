@@ -4,3 +4,6 @@ __pycache__/
 .venv/
 tools/report_generator/plantuml.jar
 tools/report_generator/out_test/
+
+# Local artifacts
+artifacts/

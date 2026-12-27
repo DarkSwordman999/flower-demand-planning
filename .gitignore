@@ -7,3 +7,6 @@ tools/report_generator/out_test/
 
 # Local artifacts
 artifacts/
+
+# Local official Tokyo source CSVs
+data/tokyo/

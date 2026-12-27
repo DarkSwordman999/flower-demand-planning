@@ -7,9 +7,10 @@ import pandas as pd
 from fastapi import FastAPI,Depends,HTTPException
 from pydantic import BaseModel,Field,ConfigDict
 from .lifecycle import load_active,drift,inspect
-from .predict_tokyo import predict_origin,prepare_origin
+from .predict_tokyo import predict_prepared,prepare_origin
 from .tune_tokyo import prediction,cost_proxy
 from .serving_common import access,ui
+from .runtime import install_runtime,read_key
 
 class Observation(BaseModel):
     model_config=ConfigDict(extra="forbid")
@@ -89,10 +90,11 @@ def grouped_shapley(a,row):
             "horizon":int(original["horizon"]),"base_stems":float(p[0,0]),"point_stems":float(p[0,-1]),
             "contributions_stems":phi,"causal":False}
 
-def create_app(root:Path,key:str):
+def create_app(root:Path,key:str,settings=None):
     check=access(key);app=FastAPI(title="FloraPlan research ML",version="1")
+    cache=install_runtime(app,root,"flower-tokyo",key,settings)
     def current():
-        try:return load_active(root,"flower-tokyo")
+        try:return cache.get()
         except RuntimeError as e:raise HTTPException(503,"No verified research model") from e
     @app.get("/",include_in_schema=False)
     def home():return ui("ФлораПлан ML — исследование","v1/predict")
@@ -115,7 +117,7 @@ def create_app(root:Path,key:str):
                     "research_only":True,"quantiles_available":False,"rows":rows}
         try:
             rows=prepare_origin(a,d,req.origin)
-            pred=predict_origin(a,d,req.origin)
+            pred=predict_prepared(a,rows)
         except ValueError as e:
             # Unknown or stale series never silently enter a model trained on different items.
             if not req.allow_seasonal_fallback:raise HTTPException(422,str(e)) from e
@@ -152,4 +154,4 @@ def create_app(root:Path,key:str):
              "cost_proxy":cost_proxy(y,p),"note":"Caller-supplied observed positive wholesale outcomes, hypothetical cost ratio; no real procurement saving"}
         return res
     return app
-def app():return create_app(Path(os.environ["ML_REGISTRY"]),os.environ["ML_RESEARCH_KEY"])
+def app():return create_app(Path(os.environ["ML_REGISTRY"]),read_key())

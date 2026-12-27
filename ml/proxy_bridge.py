@@ -6,7 +6,7 @@ import httpx
 from fastapi import FastAPI,HTTPException,Request
 from fastapi.responses import Response,JSONResponse
 
-ALLOWED_GET={"","health","v1/model","openapi.json"}
+ALLOWED_GET={"","health","health/live","health/ready","v1/model","openapi.json","metrics"}
 ALLOWED_POST={"v1/predict","v1/bki/raw","v1/monitor","v1/outcomes"}
 def create_proxy(upstream,transport=None):
     url=urlsplit(upstream)
@@ -31,7 +31,7 @@ def create_proxy(upstream,transport=None):
         except httpx.HTTPError:
             return JSONResponse(status_code=503,content={"research_available":False,"authoritative_system_unchanged":True})
         if 300<=r.status_code<400:raise HTTPException(502,"Unexpected upstream redirect")
-        return Response(content=r.content,status_code=r.status_code,media_type=r.headers.get("content-type","application/json").split(";")[0])
+        return Response(content=r.content,status_code=r.status_code,media_type=r.headers.get("content-type","application/json").split(";")[0],headers={k:r.headers[k] for k in ("retry-after","cache-control","x-request-id","x-content-type-options","referrer-policy","x-frame-options","content-security-policy") if k in r.headers})
     return app
 def mount_proxy(base,upstream,transport=None):
     proxy=create_proxy(upstream,transport=transport)

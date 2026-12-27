@@ -1,0 +1,28 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 150
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam monochrome true
+class ФормаПриёмки <<boundary>> {
+ товар
+ количество
+}
+class ОбработчикПриёмки <<control>> {
+ +receive()
+}
+class Товар <<entity>> {
+ наименование
+ срокРеализации
+}
+class Партия <<entity>> {
+ датаПриёмки
+ годенДо
+ количество
+ остаток
+}
+ФормаПриёмки --> ОбработчикПриёмки
+ОбработчикПриёмки --> Товар
+ОбработчикПриёмки --> Партия
+Товар "1" -- "0..*" Партия
+@enduml

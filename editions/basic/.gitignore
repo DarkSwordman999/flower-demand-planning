@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+~$*.docx
+.venv/
+tools/report_generator/plantuml.jar
+tools/report_generator/out_test/
+# приложение
+backend/data/
+backend/floraplan/static/
+backend/build/
+backend/dist/
+*.egg-info/
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+release/
+.env
+
+# курсовая версия
+app/floraplan.db
+
+# окружение и пакеты для запуска без интернета (кладутся только в архив релиза)
+app/wheels/
+app/secret.key
+tools/report_generator/.pngopt.json

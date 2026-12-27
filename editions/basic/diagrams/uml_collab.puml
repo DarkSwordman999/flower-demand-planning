@@ -1,0 +1,20 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 150
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam monochrome true
+left to right direction
+skinparam rectangle {
+ BorderColor black
+}
+rectangle ":ОбработчикПродаж" as C
+rectangle ":ПродажаFEFO" as L
+rectangle ":Товар" as T
+rectangle ":Партия" as P
+rectangle ":Продажа" as S
+C -- L : "1: sell(товар, кол-во) →\n7: ← готово"
+L -- P : "2: stock() →\n4: годные партии по сроку →\n5: уменьшить остаток →"
+L -- T : "3: цена() →"
+L -- S : "6: создать(партия, кол-во, цена) →"
+@enduml

@@ -50,3 +50,12 @@ CREATE TABLE IF NOT EXISTS writeoffs (
     quantity      INTEGER NOT NULL,
     reason        TEXT NOT NULL
 );
+
+
+-- Действуют и для существующих локальных баз (CREATE TABLE IF NOT EXISTS не добавляет CHECK).
+CREATE TRIGGER IF NOT EXISTS batch_remaining_nonnegative_insert BEFORE INSERT ON batches
+WHEN NEW.remaining < 0 OR NEW.remaining > NEW.quantity
+BEGIN SELECT RAISE(ABORT, 'incorrect batch stock'); END;
+CREATE TRIGGER IF NOT EXISTS batch_remaining_nonnegative_update BEFORE UPDATE OF remaining, quantity ON batches
+WHEN NEW.remaining < 0 OR NEW.remaining > NEW.quantity
+BEGIN SELECT RAISE(ABORT, 'incorrect batch stock'); END;

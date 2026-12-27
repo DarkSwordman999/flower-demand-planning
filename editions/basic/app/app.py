@@ -80,6 +80,7 @@ def stock():
 @login_required
 def writeoff(batch_id):
     conn = db.get_db()
+    conn.execute("BEGIN IMMEDIATE")
     batch = conn.execute("SELECT * FROM batches WHERE id = ?", (batch_id,)).fetchone()
     reason = request.form.get("reason", "").strip()
     if not reason:

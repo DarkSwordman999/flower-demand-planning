@@ -8,7 +8,7 @@ SCHEMA = Path(__file__).parent / "schema.sql"
 
 
 def connect(path):
-    conn = sqlite3.connect(path)
+    conn = sqlite3.connect(path, timeout=30)
     conn.row_factory = sqlite3.Row          # строки как словари: row["name"]
     conn.execute("PRAGMA foreign_keys = ON")
     return conn

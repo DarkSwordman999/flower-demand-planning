@@ -37,30 +37,39 @@ def sell(db, product_id, quantity, today):
     сначала берём товар из партии, у которой раньше кончается срок."""
     if quantity <= 0:
         raise ValueError("Количество должно быть больше нуля")
-    available = stock(db, product_id, today)
-    if quantity > available:
-        raise ValueError(f"Недостаточно товара: в наличии {available} шт.")
-
-    price = db.execute("SELECT price FROM products WHERE id = ?", (product_id,)).fetchone()["price"]
-    batches = db.execute(
-        "SELECT id, remaining FROM batches "
-        "WHERE product_id = ? AND remaining > 0 AND expiry_date >= ? "
-        "ORDER BY expiry_date, id",
-        (product_id, today.isoformat()),
-    ).fetchall()
-
-    left = quantity
-    for b in batches:
-        if left == 0:
-            break
-        take = min(left, b["remaining"])
-        db.execute("UPDATE batches SET remaining = remaining - ? WHERE id = ?", (take, b["id"]))
-        db.execute(
-            "INSERT INTO sales (product_id, batch_id, sale_date, quantity, price) VALUES (?, ?, ?, ?, ?)",
-            (product_id, b["id"], today.isoformat(), take, price),
-        )
-        left -= take
-    db.commit()
+    # BEGIN IMMEDIATE перед чтением остатка: второй кассир ждёт завершения первого.
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        available = stock(db, product_id, today)
+        if quantity > available:
+            raise ValueError(f"Недостаточно товара: в наличии {available} шт.")
+        price = db.execute("SELECT price FROM products WHERE id = ?", (product_id,)).fetchone()["price"]
+        batches = db.execute(
+            "SELECT id, remaining FROM batches "
+            "WHERE product_id = ? AND remaining > 0 AND expiry_date >= ? "
+            "ORDER BY expiry_date, id",
+            (product_id, today.isoformat()),
+        ).fetchall()
+        left = quantity
+        for b in batches:
+            if left == 0:
+                break
+            take = min(left, b["remaining"])
+            cur = db.execute("UPDATE batches SET remaining = remaining - ? WHERE id = ? AND remaining >= ?",
+                             (take, b["id"], take))
+            if cur.rowcount != 1:
+                raise ValueError("Остаток партии изменился, повторите продажу")
+            db.execute(
+                "INSERT INTO sales (product_id, batch_id, sale_date, quantity, price) VALUES (?, ?, ?, ?, ?)",
+                (product_id, b["id"], today.isoformat(), take, price),
+            )
+            left -= take
+        if left:
+            raise ValueError("Недостаточно товара")
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
 
 
 # ---------- прогноз ----------

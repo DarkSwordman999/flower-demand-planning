@@ -1,0 +1,15 @@
+# Inference-only Linux amd64 image. No offline trainer or pickle loader dependencies.
+FROM python:3.12-slim@sha256:c0f2c86bffc717a7b42cb53ff6022ff5f51f25f355ef496fca4b06b316e78fcd
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2
+RUN apt-get update && apt-get install -y --no-install-recommends libstdc++6 libgomp1 ca-certificates && rm -rf /var/lib/apt/lists/* \
+    && groupadd --system --gid 10001 ml && useradd --system --uid 10001 --gid 10001 --home-dir /tmp ml
+WORKDIR /app
+COPY requirements-portable-linux.lock /app/
+RUN python -m pip install --no-cache-dir --require-hashes --only-binary=:all: -r requirements-portable-linux.lock && python -m pip check
+COPY --chown=10001:10001 ml/__init__.py ml/portable.py ml/portable_serve.py ml/serve.py ml/runtime.py ml/lifecycle.py ml/serving_common.py ml/predict_tokyo.py ml/tokyo_features.py ml/predict_core.py /app/ml/
+RUN python -c "import importlib.util as u; assert all(u.find_spec(n) is None for n in ('lightgbm','catboost','PIL','joblib','sklearn')); import ml.portable_serve"
+USER 10001:10001
+EXPOSE 8012
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8012/health/ready',timeout=5).read()"
+CMD ["uvicorn","ml.portable_serve:app","--factory","--host","0.0.0.0","--port","8012","--workers","1","--no-proxy-headers","--no-access-log","--timeout-keep-alive","5","--timeout-graceful-shutdown","30"]

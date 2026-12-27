@@ -1,0 +1,36 @@
+services:
+  ml-portable:
+    platform: linux/amd64
+    build:
+      context: ..
+      dockerfile: deploy-ml/Dockerfile.portable
+    environment:
+      ML_REGISTRY: /models
+      ML_RESEARCH_KEY_FILE: /run/secrets/ml_research_key
+      ML_MAX_CONCURRENCY: "4"
+      ML_REQUESTS_PER_MINUTE: "120"
+      ML_MAX_BODY_BYTES: "33554432"
+      ML_MODEL_CACHE_TTL: "60"
+
+    ports:
+      - "127.0.0.1:8012:8012"
+    volumes:
+      - type: bind
+        source: ${ML_REGISTRY_HOST:?Set trusted registry absolute host path}
+        target: /models
+        read_only: true
+    secrets:
+      - ml_research_key
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,noexec,nosuid
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 128
+    mem_limit: 3g
+    cpus: 2.0
+    restart: unless-stopped
+    stop_grace_period: 35s
+secrets:
+  ml_research_key:
+    file: ${ML_SECRET_FILE:?Set absolute path of private secret file}

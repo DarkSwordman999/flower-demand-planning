@@ -7,7 +7,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libstdc++6 libg
 WORKDIR /app
 COPY requirements-portable-linux.lock /app/
 RUN python -m pip install --no-cache-dir --require-hashes --only-binary=:all: -r requirements-portable-linux.lock && python -m pip check
-COPY --chown=10001:10001 ml/__init__.py ml/portable.py ml/portable_serve.py ml/serve.py ml/runtime.py ml/lifecycle.py ml/serving_common.py ml/predict_tokyo.py ml/tokyo_features.py ml/predict_core.py /app/ml/
+COPY --chown=10001:10001 ml/__init__.py ml/portable.py ml/portable_serve.py ml/serve.py ml/runtime.py ml/lifecycle.py ml/serving_common.py ml/predict_tokyo.py ml/tokyo_features.py ml/predict_core.py ml/conditional_calibration.py /app/ml/
 RUN python -c "import importlib.util as u; assert all(u.find_spec(n) is None for n in ('lightgbm','catboost','PIL','joblib','sklearn')); import ml.portable_serve"
 USER 10001:10001
 EXPOSE 8012

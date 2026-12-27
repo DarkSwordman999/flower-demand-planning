@@ -129,6 +129,10 @@ def load_version(root,v,expected_domain):
         quantiles={float(q):graph("quantile_"+q) for q in spec["quantiles"]}
         a={"models":models,"quantiles":quantiles,"quantile_offsets":spec["offsets"],"selected":pd.DataFrame(spec["series"]),
            "features":cols,"ensemble_weights":spec["weights"],"selected_model":m["selection"],"reference":spec["reference"],"point_reference":spec["point_reference"]}
+        if "conditional_quantile_profile" in spec:
+            from .conditional_calibration import validate_profile
+            validate_profile(spec["conditional_quantile_profile"])
+            a["conditional_quantile_profile"]=spec["conditional_quantile_profile"]
     else:raise ValueError("Unsupported domain")
     return a,m
 def load_active(root,expected_domain):

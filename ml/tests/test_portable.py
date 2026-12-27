@@ -41,6 +41,11 @@ def test_portable_real(tmp_path,monkeypatch):
     else:
         assert len(result["rows"])==280
         assert all(row["p05_stems"]<=row["p50_stems"]<=row["p80_stems"]<=row["p95_stems"] for row in result["rows"])
+        outcomes=os.environ.get("PORTABLE_OUTCOMES")
+        if outcomes:
+            r=cli.post("/v1/outcomes",headers=HEADERS,json=json.loads(Path(outcomes).read_text()))
+            assert r.status_code==200,r.text
+            assert r.json()["n"]>0 and "pinball_stems" in r.json()
     assert "spec" not in cli.get("/v1/model",headers=HEADERS).json()
     assert not evaluate(root)["production_eligible"]
     with pytest.raises(ValueError):promote(root,s["active"])

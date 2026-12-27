@@ -48,7 +48,12 @@ def predict_prepared(artifact,rows):
     point=sum(w*predictions[name] for name,w in artifact['ensemble_weights'].items())
     qs=sorted(artifact['quantiles'])
     q=np.sort(np.maximum(0,np.column_stack([artifact['quantiles'][x].predict(X) for x in qs])),axis=1)
-    q=np.sort(np.maximum(0,q+artifact['quantile_offsets']),axis=1)
+    if artifact.get('conditional_quantile_profile') is not None:
+        from .conditional_calibration import apply
+        if tuple(qs)!=(.05,.5,.8,.95):raise ValueError("Conditional calibration quantile mismatch")
+        q=apply(rows,q,artifact['conditional_quantile_profile'])
+    else:
+        q=np.sort(np.maximum(0,q+artifact['quantile_offsets']),axis=1)
     result=rows[['series_id','origin','target','horizon']].merge(selected[['series_id','market','product']],on='series_id',validate='many_to_one')
     result['ensemble_stems']=point*scale
     for i,quantile in enumerate(qs):result[f'p{int(quantile*100):02d}_stems']=q[:,i]*scale

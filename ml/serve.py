@@ -90,7 +90,7 @@ def grouped_shapley(a,row):
             "horizon":int(original["horizon"]),"base_stems":float(p[0,0]),"point_stems":float(p[0,-1]),
             "contributions_stems":phi,"causal":False}
 
-def create_app(root:Path,key:str,settings=None,loader=None,signature=None):
+def create_app(root:Path,key:str,settings=None,loader=None,signature=None,inspector=inspect):
     check=access(key);app=FastAPI(title="FloraPlan research ML",version="1")
     cache=install_runtime(app,root,"flower-tokyo",key,settings,loader,signature)
     def current():
@@ -140,17 +140,22 @@ def create_app(root:Path,key:str,settings=None,loader=None,signature=None):
                 "warning":"Overlapping horizons correlated; PSI heuristic, not formal significance"}
     @app.post("/v1/outcomes",dependencies=[Depends(check)])
     def outcomes(req:Outcomes):
-        try:m=inspect(root,req.version)
+        try:m=inspector(root,req.version)
         except (ValueError,OSError,KeyError) as e:raise HTTPException(422,"Unknown or invalid version") from e
         if m["domain"]!="flower-tokyo":raise HTTPException(422,"Wrong version domain")
         keys=set()
+        published=m.get("spec",{}).get("series")
+        allowed={(str(item["market"]),str(item["product"])) for item in published} if published else None
         for r in req.records:
             k=(r.market,r.product,r.origin,r.target)
-            if k in keys or not 1<=(r.target-r.origin).days<=14 or not r.p05<=r.p50<=r.p80<=r.p95:raise HTTPException(422,"Misaligned or unordered forecast outcomes")
+            if k in keys or not 1<=(r.target-r.origin).days<=14 or not r.p05<=r.p50<=r.p80<=r.p95 or (allowed is not None and (r.market,r.product) not in allowed):raise HTTPException(422,"Misaligned or unordered forecast outcomes")
             keys.add(k)
         y=np.array([r.actual for r in req.records]);p=np.array([r.point for r in req.records])
         res={"model_version":req.version,"n":len(y),"wape":float(abs(p-y).sum()/y.sum()),"bias":float((p-y).sum()/y.sum()),
              "coverage":{name:float(np.mean(y<=np.array([getattr(r,name) for r in req.records]))) for name in ("p05","p50","p80","p95")},
+             "pinball_stems":{name:float(np.mean(np.maximum(level*(y-q),(level-1)*(y-q))))
+                 for name,level in (("p05",.05),("p50",.5),("p80",.8),("p95",.95))
+                 for q in [np.array([getattr(r,name) for r in req.records])]},
              "cost_proxy":cost_proxy(y,p),"note":"Caller-supplied observed positive wholesale outcomes, hypothetical cost ratio; no real procurement saving"}
         return res
     return app

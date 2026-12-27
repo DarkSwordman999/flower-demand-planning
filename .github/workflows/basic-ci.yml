@@ -1,0 +1,22 @@
+name: Basic edition CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  basic:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: editions/basic/app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt pytest==8.3.4
+      - run: python -m pytest -q test_guard.py
+        env:
+          SECRET_KEY: test-only-key

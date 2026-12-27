@@ -1,0 +1,20 @@
+{
+  "requests": 12,
+  "concurrency": 2,
+  "successful": 12,
+  "statuses": {
+    "200": 12
+  },
+  "warmup_model_version": "tokyo-tuned-v1",
+  "payload_bytes": 324245,
+  "elapsed_seconds": 1.153707218999898,
+  "requests_per_second": 10.401252416884686,
+  "success_latency_ms_p50": 188.10812149990852,
+  "success_latency_ms_p95": 217.7073029497933,
+  "note": "Short local research benchmark on an explicitly supplied real request; no business or production SLO claim",
+  "actual_http_server": true,
+  "hash_locked_environment": true,
+  "authenticated_metrics": true,
+  "unauthenticated_denied": true,
+  "omp_threads": 2
+}

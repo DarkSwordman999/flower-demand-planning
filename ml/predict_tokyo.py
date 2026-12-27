@@ -16,7 +16,7 @@ def read_history(paths):
         raise ValueError('History must have unique positive observations')
     return d
 
-def predict_origin(artifact,history,origin):
+def prepare_origin(artifact,history,origin):
     origin=pd.Timestamp(origin).normalize()
     history=history.loc[history.date<=origin].copy()
     if history.empty or history.date.min()>origin-pd.Timedelta(days=56):
@@ -31,6 +31,11 @@ def predict_origin(artifact,history,origin):
     rows=rows.loc[rows.origin==origin].copy()
     if features!=artifact['features'] or len(rows)!=14*len(selected):
         raise ValueError('Feature contract or horizon mismatch')
+    return rows
+
+def predict_origin(artifact,history,origin):
+    rows=prepare_origin(artifact,history,origin)
+    features=artifact['features']; selected=artifact['selected']
     X=rows[features]; scale=rows.scale.to_numpy()
     predictions={}
     for name in artifact['ensemble_weights']:

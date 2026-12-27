@@ -10,3 +10,6 @@ artifacts/
 
 # Local official Tokyo source CSVs
 data/tokyo/
+
+# Local real-data pipeline work directories
+work/

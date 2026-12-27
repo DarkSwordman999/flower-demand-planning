@@ -1,0 +1,8 @@
+**
+!requirements-service-linux.lock
+!ml/
+!ml/**
+ml/**/__pycache__/
+ml/tests/
+ml/**/*.pyc
+!requirements-portable-linux.lock

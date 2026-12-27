@@ -1,0 +1,8 @@
+{
+  "checked_utc": "2026-12-27T17:30:00Z",
+  "tool": "pip-audit 2.10.1",
+  "locked_dependencies": 25,
+  "vulnerabilities": [],
+  "lock_sha256": "c2ea6d31d9121e1b98abe136dfe526d5a53ba108df57ec81d652584f95f64d60",
+  "note": "No known advisories in this inference-only locked dependency set on the audit date; does not establish absolute safety."
+}

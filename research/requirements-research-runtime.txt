@@ -1,0 +1,13 @@
+# Constraints from tested ML artifact runtime and pinned FastAPI integration.
+# Use: python -m pip install -r requirements.txt -c requirements-research-runtime.txt
+numpy==2.3.5
+pandas==2.2.3
+scikit-learn==1.8.0
+joblib==1.5.3
+catboost==1.2.10
+lightgbm==4.7.0
+xgboost-cpu==3.5.0
+fastapi==0.115.6
+starlette==0.41.3
+httpx==0.28.1
+pytest==8.3.4

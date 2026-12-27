@@ -1,0 +1,68 @@
+{
+  "checked_utc": "2026-12-27T20:41:41.202671+00:00",
+  "scope": "isolated numerical research training, not legacy service or production release",
+  "lock_sha256": "ebaa29a3182919f4b2fc9a6e9c9c5d78b503c82c13f130f345d9dfdbabbc1d89",
+  "dependencies": [
+    {
+      "name": "joblib",
+      "version": "1.5.3",
+      "vulns": []
+    },
+    {
+      "name": "numpy",
+      "version": "2.3.5",
+      "vulns": []
+    },
+    {
+      "name": "pandas",
+      "version": "2.2.3",
+      "vulns": []
+    },
+    {
+      "name": "pyarrow",
+      "version": "25.0.1",
+      "vulns": []
+    },
+    {
+      "name": "python-dateutil",
+      "version": "4.0.0",
+      "vulns": []
+    },
+    {
+      "name": "pytz",
+      "version": "2026.6",
+      "vulns": []
+    },
+    {
+      "name": "scikit-learn",
+      "version": "1.8.0",
+      "vulns": []
+    },
+    {
+      "name": "scipy",
+      "version": "1.17.0",
+      "vulns": []
+    },
+    {
+      "name": "six",
+      "version": "1.17.0",
+      "vulns": []
+    },
+    {
+      "name": "threadpoolctl",
+      "version": "3.8.0",
+      "vulns": []
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.6",
+      "vulns": []
+    },
+    {
+      "name": "xgboost-cpu",
+      "version": "3.5.0",
+      "vulns": []
+    }
+  ],
+  "vulnerabilities": []
+}

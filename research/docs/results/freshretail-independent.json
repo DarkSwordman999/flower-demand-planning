@@ -1,0 +1,236 @@
+{
+  "description": "disjoint hash residue 1; stage8 residue 0; actual observed no-stockout retail targets; selection before official eval",
+  "source_sha256": {
+    "train": "e744c537ed16a8254c50f8456de7c5614866d4d8b6787e3cc3b67be02ea2f1e3",
+    "eval": "370ca7f995d2a059744e1659eb681e60db694bec2f80a84252426afdd2b6d626",
+    "frozen_model": "428ed6a5af91862ec18fd808e2eedf4e61f7288cd296767afded311a02c7a0a8"
+  },
+  "sample": {
+    "sampled_series_before_history_filter": 1022,
+    "sampled_train_rows": 474384,
+    "sampled_eval_rows": 7154,
+    "series": 764,
+    "rows": 481538
+  },
+  "counts": {
+    "training_uncensored": 612469,
+    "validation_uncensored": 7452,
+    "calibration_fit_uncensored": 7452,
+    "calibration_selection_uncensored": 7719,
+    "official_eval_all": 16044,
+    "official_eval_uncensored": 8385
+  },
+  "point_selection": "xgb",
+  "point_validation": {
+    "hgb": {
+      "n": 7452,
+      "series_dates": 2484,
+      "wape": 0.27737766316518286,
+      "bias": -0.11828343388354895,
+      "mae_normalized_units": 0.4570445778513936
+    },
+    "xgb": {
+      "n": 7452,
+      "series_dates": 2484,
+      "wape": 0.27469686546427285,
+      "bias": -0.10541830253010677,
+      "mae_normalized_units": 0.4526273366087642
+    },
+    "seasonal_known": {
+      "n": 7452,
+      "series_dates": 2484,
+      "wape": 0.34541498575960106,
+      "bias": -0.12991098191996406,
+      "mae_normalized_units": 0.5691519805472867
+    },
+    "frozen_stage8": {
+      "n": 7452,
+      "series_dates": 2484,
+      "wape": 0.27830048090265513,
+      "bias": -0.11502762412317193,
+      "mae_normalized_units": 0.4585651359181246
+    }
+  },
+  "point_test": {
+    "hgb": {
+      "n": 8385,
+      "series_dates": 2795,
+      "wape": 0.24169523565136988,
+      "bias": -0.004332293050463892,
+      "mae_normalized_units": 0.4547904449116285
+    },
+    "xgb": {
+      "n": 8385,
+      "series_dates": 2795,
+      "wape": 0.2421567232058218,
+      "bias": 0.007676970527587658,
+      "mae_normalized_units": 0.4556588117606677
+    },
+    "seasonal_known": {
+      "n": 8385,
+      "series_dates": 2795,
+      "wape": 0.29835534770543276,
+      "bias": -0.04259297054286598,
+      "mae_normalized_units": 0.5614060242397183
+    },
+    "frozen_stage8": {
+      "n": 8385,
+      "series_dates": 2795,
+      "wape": 0.23931127826184606,
+      "bias": -0.010499056999017084,
+      "mae_normalized_units": 0.4503046260707648
+    }
+  },
+  "quantile_mode": "global",
+  "quantile_validation": {
+    "global": {
+      "0.5": {
+        "coverage": 0.7182277497085114,
+        "pinball": 0.30392537526876806
+      },
+      "0.8": {
+        "coverage": 0.9266744396942609,
+        "pinball": 0.2309931724566183
+      },
+      "0.95": {
+        "coverage": 0.9897655136675735,
+        "pinball": 0.09333111294379491
+      }
+    },
+    "horizon": {
+      "0.5": {
+        "coverage": 0.717709547868895,
+        "pinball": 0.30508310744106243
+      },
+      "0.8": {
+        "coverage": 0.9255084855551238,
+        "pinball": 0.23259085408034333
+      },
+      "0.95": {
+        "coverage": 0.9901541650472859,
+        "pinball": 0.09362951715150075
+      }
+    },
+    "horizon_stockout": {
+      "0.5": {
+        "coverage": 0.7182277497085114,
+        "pinball": 0.30567992915746095
+      },
+      "0.8": {
+        "coverage": 0.9283585956730146,
+        "pinball": 0.23512512440557576
+      },
+      "0.95": {
+        "coverage": 0.9909314678067107,
+        "pinball": 0.09835213436555887
+      }
+    }
+  },
+  "quantile_test": {
+    "global": {
+      "0.5": {
+        "coverage": 0.48264758497316634,
+        "pinball": 0.2245520527266676
+      },
+      "0.8": {
+        "coverage": 0.807036374478235,
+        "pinball": 0.17076690197070235
+      },
+      "0.95": {
+        "coverage": 0.9604054859868814,
+        "pinball": 0.07329180632860513
+      }
+    },
+    "horizon": {
+      "0.5": {
+        "coverage": 0.4815742397137746,
+        "pinball": 0.22470105990594086
+      },
+      "0.8": {
+        "coverage": 0.8069171138938581,
+        "pinball": 0.17116308687711965
+      },
+      "0.95": {
+        "coverage": 0.960644007155635,
+        "pinball": 0.07321097746075113
+      }
+    },
+    "horizon_stockout": {
+      "0.5": {
+        "coverage": 0.46344663088849136,
+        "pinball": 0.2239766410896411
+      },
+      "0.8": {
+        "coverage": 0.7974955277280859,
+        "pinball": 0.1701218079786027
+      },
+      "0.95": {
+        "coverage": 0.9577817531305903,
+        "pinball": 0.07267624169475533
+      }
+    },
+    "frozen_stage8": {
+      "0.5": {
+        "coverage": 0.3584973166368515,
+        "pinball": 0.2285108646590017
+      },
+      "0.8": {
+        "coverage": 0.6810971973762672,
+        "pinball": 0.17302144521358392
+      },
+      "0.95": {
+        "coverage": 0.90304114490161,
+        "pinball": 0.06970660749321356
+      }
+    }
+  },
+  "chosen_by_horizon": {
+    "1": {
+      "0.5": {
+        "coverage": 0.49445438282647586,
+        "pinball": 0.20712700198758227
+      },
+      "0.8": {
+        "coverage": 0.8228980322003577,
+        "pinball": 0.15270148136349407
+      },
+      "0.95": {
+        "coverage": 0.9692307692307692,
+        "pinball": 0.06565267409464533
+      }
+    },
+    "7": {
+      "0.5": {
+        "coverage": 0.4966010733452594,
+        "pinball": 0.22483666899487098
+      },
+      "0.8": {
+        "coverage": 0.8128801431127013,
+        "pinball": 0.16791236816320507
+      },
+      "0.95": {
+        "coverage": 0.9663685152057245,
+        "pinball": 0.07237490628661795
+      }
+    },
+    "14": {
+      "0.5": {
+        "coverage": 0.45688729874776385,
+        "pinball": 0.24169248719754954
+      },
+      "0.8": {
+        "coverage": 0.7853309481216458,
+        "pinball": 0.19168685638540786
+      },
+      "0.95": {
+        "coverage": 0.9456171735241503,
+        "pinball": 0.08184783860455211
+      }
+    }
+  },
+  "limitations": [
+    "not flowers; normalized sales units",
+    "latent stockout demand unobservable",
+    "conditional coverage not guaranteed under drift; no production promotion"
+  ]
+}

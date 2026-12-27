@@ -1,0 +1,145 @@
+{
+  "source": "Dingdong-Inc/FreshRetailNet-LT; CC BY 4.0; normalized sales quantities, not stems",
+  "source_sha256": {
+    "train": "e744c537ed16a8254c50f8456de7c5614866d4d8b6787e3cc3b67be02ea2f1e3",
+    "eval": "370ca7f995d2a059744e1659eb681e60db694bec2f80a84252426afdd2b6d626"
+  },
+  "sample": {
+    "sampled_series_before_history_filter": 1044,
+    "sampled_train_rows": 471331,
+    "sampled_eval_rows": 7308,
+    "used_series": 775,
+    "rows": 478639,
+    "key_hash_modulus": 10
+  },
+  "train": {
+    "all": 1066463,
+    "uncensored": 588170
+  },
+  "validation": {
+    "all": 48825,
+    "uncensored": 19695
+  },
+  "calibration": {
+    "all": 20925,
+    "uncensored": 10437
+  },
+  "official_test": {
+    "all": 16275,
+    "uncensored": 8562,
+    "censored": 7713,
+    "horizons": [
+      1,
+      7,
+      14
+    ]
+  },
+  "selected": "uncensored_only",
+  "models": {
+    "all_sales": {
+      "validation": {
+        "n": 19695,
+        "series_dates": 6565,
+        "wape": 0.2889691505226007,
+        "bias": -0.07843225332280873,
+        "mae_normalized_units": 0.4745537222303096
+      },
+      "official_test_uncensored": {
+        "n": 8562,
+        "series_dates": 2854,
+        "wape": 0.24685488241456163,
+        "bias": -0.04215106810591946,
+        "mae_normalized_units": 0.4325725290857817
+      }
+    },
+    "uncensored_only": {
+      "validation": {
+        "n": 19695,
+        "series_dates": 6565,
+        "wape": 0.2859211190625009,
+        "bias": -0.06586640436703989,
+        "mae_normalized_units": 0.4695481544309457
+      },
+      "official_test_uncensored": {
+        "n": 8562,
+        "series_dates": 2854,
+        "wape": 0.25319992900939337,
+        "bias": -0.005449892326374543,
+        "mae_normalized_units": 0.44369117833365895
+      }
+    },
+    "seasonal_sales": {
+      "validation": {
+        "n": 19695,
+        "series_dates": 6565,
+        "wape": 0.3642047627658079,
+        "bias": -0.09243471536676956,
+        "mae_normalized_units": 0.5981078793772602
+      },
+      "official_test_uncensored": {
+        "n": 8562,
+        "series_dates": 2854,
+        "wape": 0.3204888607990623,
+        "bias": -0.0297259402523615,
+        "mae_normalized_units": 0.5616039500764339
+      }
+    },
+    "seasonal_known": {
+      "validation": {
+        "n": 19695,
+        "series_dates": 6565,
+        "wape": 0.34917531752834724,
+        "bias": -0.10563525018474716,
+        "mae_normalized_units": 0.5734260779891369
+      },
+      "official_test_uncensored": {
+        "n": 8562,
+        "series_dates": 2854,
+        "wape": 0.30924532564738055,
+        "bias": -0.03197739558973936,
+        "mae_normalized_units": 0.5419015063214022
+      }
+    }
+  },
+  "quantile": {
+    "0.5": {
+      "offset": -0.12313863136966607,
+      "coverage": 0.3875262789067975,
+      "pinball": 0.22312403278614507
+    },
+    "0.8": {
+      "offset": -0.18156321179070933,
+      "coverage": 0.6908432609203458,
+      "pinball": 0.1706722300192634
+    },
+    "0.95": {
+      "offset": -0.213371563453987,
+      "coverage": 0.9081990189208129,
+      "pinball": 0.06814202144852365
+    }
+  },
+  "censored_lower_bound_only": {
+    "all_sales": {
+      "n": 7713,
+      "prediction_below_observed_sales_fraction": 0.5278101905873201
+    },
+    "uncensored_only": {
+      "n": 7713,
+      "prediction_below_observed_sales_fraction": 0.4948787760923117
+    },
+    "seasonal_sales": {
+      "n": 7713,
+      "prediction_below_observed_sales_fraction": 0.534552054972125
+    },
+    "seasonal_known": {
+      "n": 7713,
+      "prediction_below_observed_sales_fraction": 0.5442758978348243
+    }
+  },
+  "limitations": [
+    "normalized units; no flower product identity or actual lot costs",
+    "censored demand unobservable; lower-bound diagnostic only",
+    "research only"
+  ],
+  "feature_count": 37
+}

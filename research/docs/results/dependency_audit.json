@@ -1,0 +1,28 @@
+{
+  "checked_utc": "2026-12-27T17:00:00Z",
+  "tool": "pip-audit 2.10.1",
+  "locked_dependencies": 42,
+  "vulnerabilities": [
+    {
+      "package": "lightgbm",
+      "version": "4.7.0",
+      "id": "CVE-2026-92786",
+      "aliases": [
+        "GHSA-fhjh-xqqj-cjf5"
+      ],
+      "fix_versions": []
+    },
+    {
+      "package": "pillow",
+      "version": "13.0.0",
+      "id": "CVE-2026-137940",
+      "aliases": [
+        "GHSA-rr9w-vmjp-9cg9"
+      ],
+      "fix_versions": []
+    }
+  ],
+  "release_blocked": true,
+  "note": "No published fixes in checked advisory database; research service does not accept model/image uploads. No exception granted.",
+  "lock_sha256": "7504ef24f8d4fc18dd06f8656f0e1cb5b88e0ba3b3d4d9cac99c853c837d27e6"
+}

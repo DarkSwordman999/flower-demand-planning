@@ -1,0 +1,28 @@
+{
+  "requests": 12,
+  "concurrency": 2,
+  "successful": 12,
+  "statuses": {
+    "200": 12
+  },
+  "warmup_model_version": "tokyo-onnx-v1",
+  "payload_bytes": 324245,
+  "elapsed_seconds": 1.4006352349997542,
+  "requests_per_second": 8.567541141432235,
+  "success_latency_ms_p50": 230.02847850011676,
+  "success_latency_ms_p95": 288.8899897997817,
+  "note": "Short local research benchmark on an explicitly supplied real request; no business or production SLO claim",
+  "actual_http_server": true,
+  "hash_locked_environment": true,
+  "authenticated_metrics": true,
+  "unauthenticated_denied": true,
+  "explanation_available": true,
+  "training_libraries_absent": [
+    "lightgbm",
+    "catboost",
+    "PIL",
+    "joblib",
+    "sklearn"
+  ],
+  "omp_threads": 2
+}

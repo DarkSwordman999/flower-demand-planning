@@ -1,0 +1,22 @@
+{
+  "version": "tokyo-tuned-v1",
+  "domain": "flower-tokyo",
+  "metrics": {
+    "wape": 0.14477458075148134,
+    "mae_stems": 4068.256831760393,
+    "rmse_stems": 8416.56887215973,
+    "bias": 0.020839708531498722,
+    "macro_wape": 0.1684750075534201
+  },
+  "research_usable": true,
+  "production_eligible": false,
+  "blockers": [
+    "conditional on reported wholesale sales, not florist retail demand",
+    "no inventory or realized business savings",
+    "only trained series",
+    "local retail SKU/store demand and closure/stockout records missing",
+    "actual batch, cost, spoilage and procurement policy validation missing",
+    "unresolved dependency advisories: lightgbm:CVE-2026-92786, pillow:CVE-2026-137940",
+    "operator-approved production release and real environment acceptance not available"
+  ]
+}

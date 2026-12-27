@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+~$*.docx
+.venv/
+tools/report_generator/plantuml.jar
+tools/report_generator/out_test/
+
+# Local artifacts
+artifacts/
+
+# Local official Tokyo source CSVs
+data/tokyo/
+
+# Local real-data pipeline work directories
+work/
+
+# Local deployment configuration and secret files
+deploy-ml/.env
+deploy-ml/secrets/

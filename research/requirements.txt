@@ -1,0 +1,13 @@
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.5
+lightgbm>=4.5,<5
+joblib>=1.4,<2
+pytest>=8,<9
+catboost>=1.2,<2
+xgboost-cpu>=2.1,<4
+statsmodels>=0.14,<1
+pyarrow>=16,<25
+fastapi>=0.115,<1
+uvicorn>=0.32,<1
+httpx>=0.28,<1

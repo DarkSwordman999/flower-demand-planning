@@ -1,0 +1,9 @@
+# Inference-only: no training packages, no joblib/Pillow/LightGBM/CatBoost.
+numpy==2.3.5
+pandas==2.2.3
+onnxruntime==1.32.0
+fastapi==0.141.1
+starlette==1.6.0
+uvicorn==0.52.1
+pydantic==2.13.4
+httpx==0.28.1

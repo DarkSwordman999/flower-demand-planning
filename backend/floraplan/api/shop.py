@@ -31,8 +31,8 @@ def site(x_api_key: str | None = Header(default=None), db: Session = Depends(get
 
 
 @router.get("/api/shop/stock", summary="Остатки, доступные для продажи на сайте или в канале")
-def stock(ch: shop.Channel = Depends(site), db: Session = Depends(get_db)):
-    return shop.stock(db, ch)
+def stock(delivery_date: date | None = None, ch: shop.Channel = Depends(site), db: Session = Depends(get_db)):
+    return shop.stock(db, ch, delivery_date)
 
 
 @router.get("/api/shop/prices", summary="Цены для сайта или канала")
@@ -52,7 +52,7 @@ class ShopOrderIn(BaseModel):
     customer_name: str = ""
     phone: str = ""
     comment: str = ""
-    allow_preorder: bool = True
+    allow_preorder: bool = False
     lines: list[ShopLine]
 
 

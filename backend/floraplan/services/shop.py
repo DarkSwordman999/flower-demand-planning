@@ -1,6 +1,8 @@
 """Интернет-магазин (П-11, С-14): остатки и цены для сайта, заказы с резервированием, предзаказы.
 Каналы продаж (Р-4): маркетплейсы и другие сайты работают через тот же API со своим ключом."""
 import hashlib
+import math
+from collections import defaultdict
 import re
 import secrets
 from dataclasses import dataclass
@@ -13,6 +15,7 @@ from .. import appsettings, audit
 from ..errors import Conflict, DomainError, NotFound
 from ..models import Batch, Location, OnlineOrder, OnlineOrderLine, Product, Reservation, SalesChannel, User
 from .sales import record_sale
+from .inventory import lock_stock
 
 
 @dataclass(frozen=True)
@@ -65,25 +68,28 @@ def online_location(db: Session) -> Location:
 def _free_batches(db: Session, product_id: int, location_id: int, fresh_on: date):
     """Партии, годные на дату доставки, по FEFO."""
     return (db.query(Batch).filter(Batch.product_id == product_id, Batch.location_id == location_id,
-                                   Batch.expiry_date >= fresh_on, Batch.qty - Batch.reserved > 1e-9)
-            .order_by(Batch.expiry_date, Batch.id).all())
+                                   Batch.expiry_date > fresh_on, Batch.qty - Batch.reserved > 1e-9)
+            .populate_existing().order_by(Batch.expiry_date, Batch.id).all())
 
 
 def free_qty(db: Session, product_id: int, location_id: int, fresh_on: date) -> float:
     v = db.query(func.coalesce(func.sum(Batch.qty - Batch.reserved), 0.0)).filter(
-        Batch.product_id == product_id, Batch.location_id == location_id, Batch.expiry_date >= fresh_on).scalar()
+        Batch.product_id == product_id, Batch.location_id == location_id, Batch.expiry_date > fresh_on).scalar()
     return max(0.0, float(v))
 
 
-def stock(db: Session, ch: Channel = SITE) -> dict:
+def stock(db: Session, ch: Channel = SITE, delivery_date: date | None = None) -> dict:
     loc = channel_location(db, ch)
     today = date.today()
+    fresh_on = delivery_date or today
+    if fresh_on < today:
+        raise DomainError("Дата доставки уже прошла")
     rows = (db.query(Batch.product_id, func.sum(Batch.qty - Batch.reserved))
-            .filter(Batch.location_id == loc.id, Batch.expiry_date >= today).group_by(Batch.product_id).all())
+            .filter(Batch.location_id == loc.id, Batch.expiry_date > fresh_on).group_by(Batch.product_id).all())
     free = {pid: max(0.0, float(q or 0)) for pid, q in rows}
     items = [{"product_id": p.id, "barcode": p.barcode, "name": p.name, "available": free.get(p.id, 0.0),
               "unit": p.unit} for p in db.query(Product).filter(Product.active.is_(True)).order_by(Product.id)]
-    return {"updated_at": datetime.now().replace(microsecond=0), "location": loc.name, "items": items}
+    return {"updated_at": datetime.now().replace(microsecond=0), "location": loc.name, "delivery_date": fresh_on, "items": items}
 
 
 def prices(db: Session, ch: Channel = SITE) -> dict:
@@ -93,6 +99,13 @@ def prices(db: Session, ch: Channel = SITE) -> dict:
 
 
 def _reserve(db: Session, order: OnlineOrder) -> None:
+    lock_stock(db)
+    if order.delivery_date < date.today():
+        raise Conflict("Дата доставки уже прошла")
+    # Полная корзина — один резерв; повторяющиеся товарные строки суммируются.
+    short = shortage(db, [(ln.product, ln.qty) for ln in order.lines], order.location_id, order.delivery_date)
+    if short:
+        raise Conflict("Недостаточно товара для заказа", data={"shortage": short})
     for ln in order.lines:
         left = ln.qty
         for b in _free_batches(db, ln.product_id, order.location_id, order.delivery_date):
@@ -102,12 +115,21 @@ def _reserve(db: Session, order: OnlineOrder) -> None:
             left -= t
             if left <= 1e-9:
                 break
+        if left > 1e-9:
+            raise Conflict("Недостаточный резерв; повторите заказ")
+        db.flush()
     order.status = "reserved"
 
 
 def shortage(db: Session, order_lines: list[tuple[Product, float]], location_id: int, on: date) -> list[dict]:
     out = []
+    totals = defaultdict(float)
+    products = {}
     for p, q in order_lines:
+        totals[p.id] += q
+        products[p.id] = p
+    for pid, q in totals.items():
+        p = products[pid]
         free = free_qty(db, p.id, location_id, on)
         if free + 1e-9 < q:
             out.append({"product_id": p.id, "name": p.name, "requested": q, "available": free})
@@ -115,8 +137,9 @@ def shortage(db: Session, order_lines: list[tuple[Product, float]], location_id:
 
 
 def create_order(db: Session, external_id: str, delivery_date: date, lines: list[dict], customer_name: str = "",
-                 phone: str = "", comment: str = "", allow_preorder: bool = True,
+                 phone: str = "", comment: str = "", allow_preorder: bool = False,
                  ch: Channel = SITE) -> tuple[OnlineOrder, bool]:
+    lock_stock(db)
     external_id = ch.order_id(external_id)
     old = db.query(OnlineOrder).filter(OnlineOrder.external_id == external_id).first()
     if old is not None:
@@ -130,7 +153,7 @@ def create_order(db: Session, external_id: str, delivery_date: date, lines: list
              else db.query(Product).filter(Product.barcode == str(ln.get("barcode", ""))).first())
         if p is None or not p.active:
             raise NotFound(f"Товар не найден: {ln.get('product_id') or ln.get('barcode')}")
-        if float(ln["qty"]) <= 0:
+        if not math.isfinite(float(ln["qty"])) or float(ln["qty"]) <= 0:
             raise DomainError("Количество должно быть больше нуля")
         resolved.append((p, float(ln["qty"])))
     if not resolved:
@@ -157,6 +180,8 @@ def create_order(db: Session, external_id: str, delivery_date: date, lines: list
 
 
 def reserve_preorder(db: Session, order: OnlineOrder, user: User) -> OnlineOrder:
+    lock_stock(db)
+    db.refresh(order)
     if order.status != "preorder":
         raise DomainError("Резервировать можно только предзаказ")
     short = shortage(db, [(ln.product, ln.qty) for ln in order.lines], order.location_id, order.delivery_date)
@@ -170,6 +195,7 @@ def reserve_preorder(db: Session, order: OnlineOrder, user: User) -> OnlineOrder
 def reserve_waiting(db: Session, location_id: int, user: User | None = None) -> list[str]:
     """С-14: товар поступил в место хранения (приёмка, перемещение) — предзаказы этого места, которые теперь
     можно собрать, резервируются сами; первыми — с ближайшей датой доставки. Возвращает номера заказов."""
+    lock_stock(db)
     done = []
     waiting = (db.query(OnlineOrder).filter(OnlineOrder.status == "preorder", OnlineOrder.location_id == location_id,
                                             OnlineOrder.delivery_date >= date.today())
@@ -187,21 +213,45 @@ def reserve_waiting(db: Session, location_id: int, user: User | None = None) -> 
 def _release(db: Session, order: OnlineOrder) -> None:
     for ln in order.lines:
         for r in db.query(Reservation).filter(Reservation.line_id == ln.id).all():
-            b = db.get(Batch, r.batch_id)
+            b = db.get(Batch, r.batch_id, populate_existing=True)
+            if b is None or b.reserved + 1e-9 < r.qty:
+                raise Conflict("Нарушена целостность резерва; требуется сверка")
             b.reserved = max(0.0, b.reserved - r.qty)
             db.delete(r)
+            db.flush()
 
 
 def complete(db: Session, order: OnlineOrder, user: User) -> OnlineOrder:
+    lock_stock(db)
+    db.refresh(order)
     if order.status != "reserved":
         raise DomainError("Выполнить можно только заказ с резервом")
-    lines = []
+    # Не выдаём просроченную партию в день доставки или после переноса/задержки.
+    date_of_use = max(order.delivery_date, date.today())
+    lines, reservations = [], []
+    totals = defaultdict(float)
     for ln in order.lines:
-        for r in db.query(Reservation).filter(Reservation.line_id == ln.id).all():
+        reserved = db.query(Reservation).filter(Reservation.line_id == ln.id).all()
+        if not reserved or abs(sum(r.qty for r in reserved) - ln.qty) > 1e-9:
+            raise Conflict("Резерв неполный; требуется сверка заказа")
+        for r in reserved:
+            b = db.get(Batch, r.batch_id, populate_existing=True)
+            if (b is None or b.product_id != ln.product_id or b.location_id != order.location_id
+                    or r.qty <= 0 or b.expiry_date <= date_of_use):
+                raise Conflict("Партия не годна к доставке; отмените резерв и оформите заказ на свежую партию")
+            totals[b.id] += r.qty
+            if totals[b.id] > min(b.qty, b.reserved) + 1e-9:
+                raise Conflict("Недостаточный резерв; требуется сверка заказа")
             lines.append({"product_id": ln.product_id, "qty": r.qty, "price": ln.price, "batch_id": r.batch_id})
-            db.delete(r)
-    sale, _ = record_sale(db, order.location_id, lines, channel="online", external_id=f"shop:{order.external_id}",
-                          user=user, use_reserved=True)
+            reservations.append(r)
+    if not lines:
+        raise Conflict("Резерв пуст")
+    sale, created = record_sale(db, order.location_id, lines, channel="online", external_id=f"shop:{order.external_id}",
+                               user=user, use_reserved=True)
+    if not created:
+        raise Conflict("Чек уже существует; требуется сверка заказа")
+    for r in reservations:
+        db.delete(r)
     order.sale_id = sale.id
     order.status = "completed"
     audit.log(db, user, "Онлайн-заказ выполнен", "online_order", order.id, order.external_id)
@@ -209,6 +259,8 @@ def complete(db: Session, order: OnlineOrder, user: User) -> OnlineOrder:
 
 
 def cancel(db: Session, order: OnlineOrder, user: User | None) -> OnlineOrder:
+    lock_stock(db)
+    db.refresh(order)
     if order.status in ("completed", "cancelled"):
         raise DomainError("Заказ уже закрыт")
     _release(db, order)

@@ -1,7 +1,7 @@
 """Информационная модель системы (ПР 4, рисунок 4.3; ПР 7-8, диаграмма классов)."""
 from datetime import date, datetime
 
-from sqlalchemy import (JSON, Boolean, Date, DateTime, Float, ForeignKey, Integer, String, Text,
+from sqlalchemy import (JSON, Boolean, CheckConstraint, Date, DateTime, Float, ForeignKey, Integer, String, Text,
                         UniqueConstraint, func)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -251,6 +251,10 @@ class DiscrepancyAct(Base):
 class Batch(Base):
     """Партия: количество товара одной поставки с общим сроком реализации."""
     __tablename__ = "batches"
+    __table_args__ = (
+        CheckConstraint("qty >= 0 AND reserved >= 0 AND reserved <= qty + 0.000000001",
+                        name="ck_batches_stock_bounds"),
+    )
     id: Mapped[int] = mapped_column(primary_key=True)
     product_id: Mapped[int] = mapped_column(ForeignKey("products.id"), index=True)
     location_id: Mapped[int] = mapped_column(ForeignKey("locations.id"), index=True)

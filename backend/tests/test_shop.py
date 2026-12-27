@@ -50,7 +50,7 @@ def test_shortage_preorder_or_conflict(client, login, session):
     _stock(session, ref)
     r = client.post("/api/shop/orders", headers=KEY, json=_order("W-2", 50, allow_preorder=False))
     assert r.status_code == 409 and r.json()["shortage"][0]["available"] == 20
-    r = client.post("/api/shop/orders", headers=KEY, json=_order("W-3", 50))
+    r = client.post("/api/shop/orders", headers=KEY, json=_order("W-3", 50, allow_preorder=True))
     assert r.json()["status"] == "preorder"
     oid = r.json()["order_id"]
     h = login("shop_manager")
@@ -169,10 +169,10 @@ def test_sales_channel_marketplace(client, login, session):
 def test_preorder_reserved_when_goods_arrive(client, login, session):
     """С-14: предзаказ резервируется сам, когда товар перемещён на место интернет-магазина."""
     ref = reference(session)
-    r = client.post("/api/shop/orders", headers=KEY, json=_order("W-PRE", 25))
+    r = client.post("/api/shop/orders", headers=KEY, json=_order("W-PRE", 25, allow_preorder=True))
     assert r.json()["status"] == "preorder"
     oid = r.json()["order_id"]
-    late = client.post("/api/shop/orders", headers=KEY, json=_order("W-PRE2", 25, days=5)).json()["order_id"]
+    late = client.post("/api/shop/orders", headers=KEY, json=_order("W-PRE2", 25, days=5, allow_preorder=True)).json()["order_id"]
     u = session.query(User).filter_by(login="storekeeper").one()
     inv.create_batch(session, ref.rose, ref.wh.id, 30, 60, T, T + timedelta(days=8), u)
     session.commit()
@@ -190,3 +190,94 @@ def test_mask_phone():
     from floraplan.api.shop import mask_phone
     assert mask_phone("+79001234567") == "+7********67"
     assert mask_phone("1234") == "****" and mask_phone("") == ""
+
+
+def test_concurrent_orders_one_last_batch(client, session):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+    from floraplan.models import Reservation
+    ref = reference(session)
+    b = inv.create_batch(session, ref.rose, ref.online.id, 5, 60, T, T + timedelta(days=5))
+    session.commit()
+    gate = Barrier(2)
+    def buy(i):
+        gate.wait(timeout=10)
+        return client.post("/api/shop/orders", headers=KEY, json=_order(f"RACE-{i}", 5))
+    with ThreadPoolExecutor(2) as pool:
+        results = list(pool.map(buy, range(2)))
+    assert sorted([r.status_code for r in results]) == [200, 409]
+    session.expire_all()
+    assert session.get(Batch, b.id).reserved == 5
+    assert session.query(Reservation).one().qty == 5
+    assert session.query(OnlineOrder).one().status == "reserved"
+
+
+def test_duplicate_cart_lines_and_expiry_day(client, session):
+    ref = reference(session)
+    old = inv.create_batch(session, ref.rose, ref.online.id, 10, 60, T, T + timedelta(days=3))
+    fresh = inv.create_batch(session, ref.rose, ref.online.id, 5, 60, T, T + timedelta(days=4))
+    session.commit()
+    assert client.get(f"/api/shop/stock?delivery_date={T + timedelta(days=3)}", headers=KEY).json()["items"][0]["available"] == 5
+    body = _order("DUP", 3)
+    body["lines"].append(dict(body["lines"][0]))
+    r = client.post("/api/shop/orders", headers=KEY, json=body)
+    assert r.status_code == 409 and r.json()["shortage"][0]["requested"] == 6
+    session.expire_all()
+    assert session.get(Batch, old.id).reserved == session.get(Batch, fresh.id).reserved == 0
+    assert session.query(OnlineOrder).count() == 0
+
+
+def test_expiry_rechecked_at_completion(client, login, session):
+    ref = reference(session)
+    b = inv.create_batch(session, ref.rose, ref.online.id, 5, 60, T, T + timedelta(days=4))
+    session.commit()
+    oid = client.post("/api/shop/orders", headers=KEY, json=_order("EXPIRE", 5)).json()["order_id"]
+    # Model a legacy reserve or late delivery: new date is no longer safe.
+    session.expire_all()
+    session.get(OnlineOrder, oid).delivery_date = T + timedelta(days=4)
+    session.commit()
+    r = client.post(f"/api/online-orders/{oid}/complete", headers=login("shop_manager"))
+    assert r.status_code == 409
+    session.expire_all()
+    assert session.get(Batch, b.id).qty == 5 and session.get(Batch, b.id).reserved == 5
+    assert session.query(Sale).count() == 0
+    assert session.get(OnlineOrder, oid).status == "reserved"
+
+
+def test_database_rejects_reserve_above_stock(session):
+    import pytest
+    from sqlalchemy.exc import IntegrityError
+    from floraplan import db
+    ref = reference(session)
+    b = inv.create_batch(session, ref.rose, ref.online.id, 5, 60, T, T + timedelta(days=5))
+    session.commit()
+    with db.session("immediate") as s:
+        item = s.get(Batch, b.id)
+        item.reserved = 6
+        with pytest.raises(IntegrityError):
+            s.flush()
+        s.rollback()
+
+
+def test_online_reserve_races_with_pos_sale(client, login, session):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+    ref = reference(session)
+    b = inv.create_batch(session, ref.rose, ref.online.id, 5, 60, T, T + timedelta(days=5))
+    session.commit()
+    h = login("florist")
+    gate = Barrier(2)
+    def online():
+        gate.wait(timeout=10)
+        return client.post("/api/shop/orders", headers=KEY, json=_order("MIXED", 5))
+    def pos():
+        gate.wait(timeout=10)
+        return client.post("/api/sales", headers=h, json={"location_id": ref.online.id,
+                         "lines": [{"product_id": ref.rose.id, "qty": 5}]})
+    with ThreadPoolExecutor(2) as pool:
+        a, c = pool.submit(online), pool.submit(pos)
+        assert sorted([a.result().status_code, c.result().status_code]) == [200, 409]
+    session.expire_all()
+    batch = session.get(Batch, b.id)
+    assert batch.available == 0
+    assert (batch.qty, batch.reserved) in ((0, 0), (5, 5))

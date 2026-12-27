@@ -2,13 +2,14 @@
 import csv
 import io
 import json
+import math
 from collections import OrderedDict
 from datetime import date, datetime
 
 from sqlalchemy.orm import Session
 
 from .. import audit
-from ..errors import DomainError, NotFound
+from ..errors import Conflict, DomainError, NotFound
 from ..models import Batch, DailySales, Location, Product, Sale, SaleLine, User
 from . import inventory as inv
 
@@ -34,9 +35,11 @@ def _product(db: Session, line: dict) -> Product:
 
 
 def record_sale(db: Session, location_id: int, lines: list[dict], ts: datetime | None = None, channel: str = "pos",
-                external_id: str | None = None, user: User | None = None, use_reserved: bool = False) -> tuple[Sale, bool]:
+                external_id: str | None = None, user: User | None = None, use_reserved: bool = False,
+                historical: bool = False) -> tuple[Sale, bool]:
     """Записывает чек. Возвращает (чек, создан_ли). Повтор external_id не создаёт дубликат (С-5).
     Строка: product_id или barcode, qty (< 0 — возврат), price (по умолчанию цена партии), discount (сумма), batch_id."""
+    inv.lock_stock(db)
     if external_id:
         old = db.query(Sale).filter(Sale.external_id == external_id).first()
         if old is not None:
@@ -56,13 +59,15 @@ def record_sale(db: Session, location_id: int, lines: list[dict], ts: datetime |
     for ln in lines:
         p = _product(db, ln)
         qty = float(ln["qty"])
+        if not math.isfinite(qty):
+            raise DomainError("Некорректное количество")
         if abs(qty) < 1e-9:
             continue
         discount = float(ln.get("discount") or 0)
         if qty < 0:   # возврат покупателя — в последнюю партию товара в точке
             price = float(ln.get("price") or p.price)
             b = (db.query(Batch).filter(Batch.product_id == p.id, Batch.location_id == location_id)
-                 .order_by(Batch.received_at.desc(), Batch.id.desc()).first())
+                 .populate_existing().order_by(Batch.received_at.desc(), Batch.id.desc()).first())
             if b is not None:
                 b.qty += -qty
                 inv.move(db, "return", b, -qty, day, user, ref)
@@ -70,9 +75,13 @@ def record_sale(db: Session, location_id: int, lines: list[dict], ts: datetime |
                             discount=-discount, cost=b.cost if b else 0))
             total += qty * price + discount
             add_daily(db, p.id, location_id, day, qty, qty * price + discount)
+            db.flush()
             continue
         taken, short = inv.consume(db, p.id, location_id, qty, day, "sale", ref, user,
-                                   batch_id=ln.get("batch_id"), use_reserved=use_reserved)
+                                   batch_id=ln.get("batch_id"), use_reserved=use_reserved, historical=historical)
+        if short > 1e-9 and not historical:
+            raise Conflict(f"Недостаточно годного свободного товара «{p.name}»",
+                           data={"product_id": p.id, "requested": qty, "available": qty - short})
         parts = [(t.batch, t.qty) for t in taken] + ([(None, short)] if short > 1e-9 else [])
         revenue = 0.0
         for b, q in parts:
@@ -85,6 +94,7 @@ def record_sale(db: Session, location_id: int, lines: list[dict], ts: datetime |
         if short > 1e-9:
             shortages.append(f"{p.name}: {short:g}")
         add_daily(db, p.id, location_id, day, qty, revenue)
+        db.flush()
     sale.total = round(total, 2)
     if shortages:
         audit.log(db, user, "Продажа сверх учётного остатка", "sale", sale.id, "; ".join(shortages))
@@ -157,7 +167,8 @@ def import_receipts(db: Session, receipts: list[dict], user: User | None = None,
                 if ext:
                     ext = f"{source}:{ext}"
                 loc = _location(db, rc.get("store") if rc.get("store") is not None else rc.get("location_id"))
-                _, new = record_sale(db, loc.id, rc.get("lines", []), _ts(rc.get("datetime")), "pos", ext, user)
+                _, new = record_sale(db, loc.id, rc.get("lines", []), _ts(rc.get("datetime")), "pos", ext, user,
+                                     historical=True)
                 created += new
                 skipped += not new
         except (DomainError, KeyError, ValueError, TypeError) as e:

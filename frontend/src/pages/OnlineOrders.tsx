@@ -129,7 +129,7 @@ function CreateModal({ open, onClose }: { open: boolean; onClose: (ok: boolean) 
   };
   return (
     <Modal open={open} title="Новый заказ покупателя" onCancel={() => onClose(false)} onOk={submit} okText="Принять" okButtonProps={{ loading: busy }} width={640} destroyOnClose>
-      <Form form={form} layout="vertical" preserve={false} initialValues={{ delivery_date: dayjs().add(1, "day"), allow_preorder: true, lines: [{}] }}>
+      <Form form={form} layout="vertical" preserve={false} initialValues={{ delivery_date: dayjs().add(1, "day"), allow_preorder: false, lines: [{}] }}>
         <Space wrap>
           <Form.Item name="customer_name" label="Покупатель" rules={[{ required: true }]}>
             <Input style={{ width: 240 }} />

@@ -481,7 +481,7 @@ def _current_state(db: Session, today: date, prods, cond, sups, locs, u, rng, sp
         p for p in prods if p.name == "Эвкалипт Цинерея").id, "qty": 10}], "Покупатель 2", "+70000000002")
     shop.create_order(db, "SITE-10023", today + timedelta(days=5), [{"product_id": next(
         p for p in prods if p.name == "Тюльпан пионовидный").id, "qty": 51}], "Покупатель 3", "+70000000003",
-        comment="предзаказ к празднику")
+        comment="предзаказ к празднику", allow_preorder=True)
     # заказ в пути — для приёмки
     s_ru = next(s for s in sups if s.name.startswith("ООО «Тепличный"))
     o = PurchaseOrder(number=next_number(db, "ЗП", PurchaseOrder.number, today), supplier_id=s_ru.id,

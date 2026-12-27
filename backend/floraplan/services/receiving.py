@@ -13,6 +13,8 @@ from .numbering import next_number
 def receive(db: Session, o: PurchaseOrder, items: list[dict], user: User, day: date | None = None) -> dict:
     """items: [{line_id, received_qty, defect_qty, shelf_reduction_days, phyto_ok, quality}].
     Строки без данных считаются не поступившими."""
+    inv.lock_stock(db)
+    db.refresh(o)
     day = day or date.today()
     if o.status != "in_transit":
         raise DomainError("Принять можно только заказ в статусе «В пути»")

@@ -103,3 +103,21 @@ def test_inbox_folder_and_prices(client, login, session):
     assert (inbox / "processed" / "day1.json").exists()
     p = client.get("/api/onec/prices", headers=KEY).json()
     assert any(x["barcode"] == ref.rose.barcode for x in p["prices"])
+
+
+def test_new_pos_sale_cannot_exceed_stock_or_use_expired(client, login, session):
+    ref = reference(session)
+    b = inv.create_batch(session, ref.rose, ref.salon.id, 5, 60, T, T + timedelta(days=2))
+    expired = inv.create_batch(session, ref.rose, ref.salon.id, 10, 60, T - timedelta(days=3), T - timedelta(days=1))
+    session.commit()
+    h = login("florist")
+    body = {"location_id": ref.salon.id, "lines": [{"product_id": ref.rose.id, "qty": 6}]}
+    assert client.post("/api/sales", headers=h, json=body).status_code == 409
+    session.expire_all()
+    assert session.get(Batch, b.id).qty == 5 and session.get(Batch, expired.id).qty == 10
+    assert session.query(Sale).count() == 0
+    body["lines"][0]["qty"] = 5
+    assert client.post("/api/sales", headers=h, json=body).status_code == 200
+    assert client.post("/api/sales", headers=h, json=body).status_code == 409
+    session.expire_all()
+    assert session.query(Sale).count() == 1 and session.get(Batch, b.id).qty == 0

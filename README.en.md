@@ -96,7 +96,9 @@ The React and TypeScript client lives in [frontend](frontend/). The [backend](ba
 
 - `main` is the full multi-user edition (releases tagged `v*`).
 - The [basic releases](../../releases) provide an offline edition for one flower shop with Flask and SQLite (`basic-v*`).
-- [ml](../../tree/ml) explores machine learning separately from the statistical forecasting models in `main`.
+- Concurrent purchase and reservation safety: atomic reservations, no overselling, delivery-date expiry rechecks.
+- [Basic source edition](editions/basic/README.md) and [operating modes and comparison](docs/editions-and-ml.md) are now part of the same repository.
+- [Machine learning research](research/README.md) is integrated in the repository and isolated from the statistical forecasting models in `main`.
 
 See the [design documentation](reports/README.md) for requirements, process models, UML and delivery planning. [Diagrams](diagrams/) are available separately.
 

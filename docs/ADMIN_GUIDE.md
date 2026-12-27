@@ -6,7 +6,7 @@
 
 Скачайте `FloraPlan-<версия>-windows-x64.zip` со страницы [Releases](https://github.com/DarkSwordman999/flower-demand-planning/releases), распакуйте и запустите `ФлораПлан.exe`. База — SQLite в папке `data` рядом с программой, планировщик задач работает внутри программы. Для доступа с других компьютеров и ТСД задайте `FLORAPLAN_HOST=0.0.0.0` (файл `.env` рядом с exe) и откройте порт в брандмауэре. Для HTTPS укажите там же сертификат и ключ в формате PEM: `FLORAPLAN_SSL_CERTFILE=C:\ФлораПлан\cert.pem`, `FLORAPLAN_SSL_KEYFILE=C:\ФлораПлан\key.pem`.
 
-### 2. Сервер в Docker (ПР 7-8, диаграмма размещения)
+### 2. Сервер в Docker ([архитектура](../reports/architecture.md), диаграмма размещения)
 
 ```bash
 git clone https://github.com/DarkSwordman999/flower-demand-planning.git

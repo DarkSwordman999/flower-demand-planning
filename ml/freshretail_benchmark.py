@@ -11,12 +11,13 @@ KEYS=["store_id","product_id"]
 COLS=["city_id",*KEYS,"dt","sale_amount","stock_hour6_22_cnt","discount"]
 HORIZONS=(1,7,14)
 CUT=pd.Timestamp("2025-05-15")
-def load(train,eval_,mod=10):
+def load(train,eval_,mod=10,remainder=0):
+    if mod<1 or not 0<=remainder<mod:raise ValueError("Invalid hash selection")
     t=pd.read_parquet(train,columns=COLS);e=pd.read_parquet(eval_,columns=COLS)
     if len(t)!=7869549 or len(e)!=70000:raise ValueError("Unexpected source snapshot")
     # Select official eval series by key only, never by target/stockout or post-test quality.
     choices=e[KEYS].drop_duplicates()
-    chosen=choices[pd.util.hash_pandas_object(choices,index=False)%mod==0]
+    chosen=choices[pd.util.hash_pandas_object(choices,index=False)%mod==remainder]
     a=t.merge(chosen,on=KEYS,validate="many_to_one");b=e.merge(chosen,on=KEYS,validate="many_to_one")
     a["official_eval"]=False;b["official_eval"]=True
     d=pd.concat([a,b],ignore_index=True);d.dt=pd.to_datetime(d.dt,errors="raise")

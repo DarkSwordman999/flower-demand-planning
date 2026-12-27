@@ -1,0 +1,793 @@
+{
+  "metadata": {
+    "sources": [
+      {
+        "url": "https://www.opendata.metro.tokyo.lg.jp/shijyou/2023/result_quantity_flower.csv",
+        "rows": 112209,
+        "sha256": "5df100d8b69a7a6486c1acdadb190f6c0a35b0f125706954bd256026aa1fe67d",
+        "date_min": "2023-04-01",
+        "date_max": "2024-03-30"
+      },
+      {
+        "url": "https://www.opendata.metro.tokyo.lg.jp/shijyou/2024/result_quantity_flower.csv",
+        "rows": 107923,
+        "sha256": "846dc7616321aa61051826501b06a9052c725c91f25bf2906790b6bcdcdb1c44",
+        "date_min": "2024-04-01",
+        "date_max": "2025-03-31"
+      },
+      {
+        "url": "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "rows": 108895,
+        "sha256": "2ae94957f15feec37abc59a2269360dbb4a137748bf0fcfac99eae69d6704a52",
+        "date_min": "2025-04-01",
+        "date_max": "2026-03-31"
+      }
+    ],
+    "raw_rows": 329027,
+    "negotiated_observed_rows": 89471,
+    "negotiated_missing_rows": 3476,
+    "series": [
+      {
+        "market": "Kak_K1",
+        "product": "輪菊(黄)",
+        "count": 153,
+        "mean": 22547.777777777777,
+        "coverage": 1.0,
+        "series_id": 0
+      },
+      {
+        "market": "Kak_K1",
+        "product": "シニュアータ系",
+        "count": 153,
+        "mean": 15091.555555555555,
+        "coverage": 1.0,
+        "series_id": 1
+      },
+      {
+        "market": "Kak_K1",
+        "product": "カーネーション(赤)",
+        "count": 153,
+        "mean": 12482.692810457516,
+        "coverage": 1.0,
+        "series_id": 2
+      },
+      {
+        "market": "Kak_K1",
+        "product": "スプレー菊(白)",
+        "count": 153,
+        "mean": 11918.039215686274,
+        "coverage": 1.0,
+        "series_id": 3
+      },
+      {
+        "market": "Kak_K1",
+        "product": "ガーベラ",
+        "count": 153,
+        "mean": 11049.40522875817,
+        "coverage": 1.0,
+        "series_id": 4
+      },
+      {
+        "market": "Kak_K2",
+        "product": "ガーベラ",
+        "count": 154,
+        "mean": 107148.02597402598,
+        "coverage": 0.9808917197452229,
+        "series_id": 5
+      },
+      {
+        "market": "Kak_K2",
+        "product": "シニュアータ系",
+        "count": 154,
+        "mean": 100945.47402597402,
+        "coverage": 0.9808917197452229,
+        "series_id": 6
+      },
+      {
+        "market": "Kak_K2",
+        "product": "輪菊(黄)",
+        "count": 153,
+        "mean": 90129.20261437909,
+        "coverage": 0.9745222929936306,
+        "series_id": 7
+      },
+      {
+        "market": "Kak_K2",
+        "product": "スプレー菊(白)",
+        "count": 154,
+        "mean": 73105.38961038961,
+        "coverage": 0.9808917197452229,
+        "series_id": 8
+      },
+      {
+        "market": "Kak_K2",
+        "product": "小菊(黄)",
+        "count": 153,
+        "mean": 71062.09803921569,
+        "coverage": 0.9745222929936306,
+        "series_id": 9
+      },
+      {
+        "market": "Kak_K4",
+        "product": "輪菊(黄)",
+        "count": 153,
+        "mean": 14824.313725490196,
+        "coverage": 0.9870967741935484,
+        "series_id": 10
+      },
+      {
+        "market": "Kak_K4",
+        "product": "ガーベラ",
+        "count": 154,
+        "mean": 14519.077922077922,
+        "coverage": 0.9935483870967742,
+        "series_id": 11
+      },
+      {
+        "market": "Kak_K4",
+        "product": "カーネーション(赤)",
+        "count": 154,
+        "mean": 10429.344155844155,
+        "coverage": 0.9935483870967742,
+        "series_id": 12
+      },
+      {
+        "market": "Kak_K4",
+        "product": "シニュアータ系",
+        "count": 150,
+        "mean": 8992.206666666667,
+        "coverage": 0.967741935483871,
+        "series_id": 13
+      },
+      {
+        "market": "Kak_K4",
+        "product": "スプレー菊(白)",
+        "count": 153,
+        "mean": 7199.771241830065,
+        "coverage": 0.9870967741935484,
+        "series_id": 14
+      },
+      {
+        "market": "Kak_K5",
+        "product": "ガーベラ",
+        "count": 154,
+        "mean": 21155.077922077922,
+        "coverage": 0.9871794871794872,
+        "series_id": 15
+      },
+      {
+        "market": "Kak_K5",
+        "product": "バラ(ピ)",
+        "count": 155,
+        "mean": 12773.993548387096,
+        "coverage": 0.9935897435897436,
+        "series_id": 16
+      },
+      {
+        "market": "Kak_K5",
+        "product": "ハイブリッド",
+        "count": 154,
+        "mean": 12735.233766233767,
+        "coverage": 0.9871794871794872,
+        "series_id": 17
+      },
+      {
+        "market": "Kak_K5",
+        "product": "スプレーバラ",
+        "count": 154,
+        "mean": 12254.16883116883,
+        "coverage": 0.9871794871794872,
+        "series_id": 18
+      },
+      {
+        "market": "Kak_K5",
+        "product": "シニュアータ系",
+        "count": 154,
+        "mean": 12216.876623376624,
+        "coverage": 0.9871794871794872,
+        "series_id": 19
+      }
+    ]
+  },
+  "fresh_2026": {
+    "url": "https://www.opendata.metro.tokyo.lg.jp/shijyou/2026/result_quantity_flower.csv",
+    "sha256": "621d535d54d42f47013e68cd54bd3c9f2ae0e951676f6e7e4239b39fc6cef2b1",
+    "observations": 19998,
+    "date_min": "2026-04-01",
+    "date_max": "2026-11-30"
+  },
+  "selected": "ensemble",
+  "weights": {
+    "cat_d7": 0.33791274698273194,
+    "cat_d9": 0.33781339683260647,
+    "cat_d5": 0.32427385618466165
+  },
+  "folds": [
+    {
+      "train": {
+        "n_forecasts": 35170,
+        "n_series_dates": 2565,
+        "target_min": "2023-05-31",
+        "target_max": "2024-03-29"
+      },
+      "validation": {
+        "n_forecasts": 21010,
+        "n_series_dates": 1565,
+        "target_min": "2024-04-01",
+        "target_max": "2024-09-30"
+      }
+    },
+    {
+      "train": {
+        "n_forecasts": 57080,
+        "n_series_dates": 4130,
+        "target_min": "2023-05-31",
+        "target_max": "2024-09-30"
+      },
+      "validation": {
+        "n_forecasts": 20496,
+        "n_series_dates": 1516,
+        "target_min": "2024-10-02",
+        "target_max": "2025-03-31"
+      }
+    },
+    {
+      "train": {
+        "n_forecasts": 78304,
+        "n_series_dates": 5646,
+        "target_min": "2023-05-31",
+        "target_max": "2025-03-31"
+      },
+      "validation": {
+        "n_forecasts": 20778,
+        "n_series_dates": 1537,
+        "target_min": "2025-04-02",
+        "target_max": "2025-09-29"
+      }
+    }
+  ],
+  "final_train": {
+    "n_forecasts": 99822,
+    "n_series_dates": 7183,
+    "target_min": "2023-05-31",
+    "target_max": "2025-09-29"
+  },
+  "calibration": {
+    "n_forecasts": 20420,
+    "n_series_dates": 1520,
+    "target_min": "2025-10-01",
+    "target_max": "2026-03-30"
+  },
+  "fresh_test": {
+    "n_forecasts": 28274,
+    "n_series_dates": 2081,
+    "target_min": "2026-04-01",
+    "target_max": "2026-11-30"
+  },
+  "candidate_results": {
+    "cat_d5": {
+      "folds": [
+        {
+          "wape": 0.21817152578923826,
+          "mae_stems": 6924.7204488668085,
+          "rmse_stems": 13577.403466217831,
+          "bias": 0.0375145341647851,
+          "macro_wape": 0.24091335220122048
+        },
+        {
+          "wape": 0.18775525739336343,
+          "mae_stems": 5895.949742534519,
+          "rmse_stems": 12332.327992670836,
+          "bias": 0.0004021529526687289,
+          "macro_wape": 0.2044324717901617
+        },
+        {
+          "wape": 0.14103860600358883,
+          "mae_stems": 4348.505307334245,
+          "rmse_stems": 8647.070003830559,
+          "bias": 0.029589706947205613,
+          "macro_wape": 0.1683816887715629
+        }
+      ],
+      "mean_wape": 0.18232179639539683
+    },
+    "cat_d7": {
+      "folds": [
+        {
+          "wape": 0.20515461774540478,
+          "mae_stems": 6511.566399610951,
+          "rmse_stems": 12495.514253595824,
+          "bias": 0.033219439700610205,
+          "macro_wape": 0.2321166482514924
+        },
+        {
+          "wape": 0.19603816064668864,
+          "mae_stems": 6156.052079917095,
+          "rmse_stems": 13386.295925764573,
+          "bias": -0.03567519873093412,
+          "macro_wape": 0.21207386095613118
+        },
+        {
+          "wape": 0.13462056738343964,
+          "mae_stems": 4150.624203761194,
+          "rmse_stems": 8259.33606502932,
+          "bias": 0.034812060521847474,
+          "macro_wape": 0.1657588805517136
+        }
+      ],
+      "mean_wape": 0.17860444859184435
+    },
+    "cat_d9": {
+      "folds": [
+        {
+          "wape": 0.185286750959551,
+          "mae_stems": 5880.964294640249,
+          "rmse_stems": 11186.150295537547,
+          "bias": 0.021627500429321423,
+          "macro_wape": 0.21160493602551878
+        },
+        {
+          "wape": 0.21611916630129982,
+          "mae_stems": 6786.642145744589,
+          "rmse_stems": 15380.30735538,
+          "bias": -0.05575032045728505,
+          "macro_wape": 0.23393398936627538
+        },
+        {
+          "wape": 0.13448621346442144,
+          "mae_stems": 4146.481800865514,
+          "rmse_stems": 8209.419106199193,
+          "bias": 0.029631727016246837,
+          "macro_wape": 0.16739207325983252
+        }
+      ],
+      "mean_wape": 0.17863071024175745
+    },
+    "lgb_leaves15": {
+      "folds": [
+        {
+          "wape": 0.25296107814752006,
+          "mae_stems": 8028.933859626205,
+          "rmse_stems": 17800.050474470034,
+          "bias": 0.0789493977680085,
+          "macro_wape": 0.28511575137258444
+        },
+        {
+          "wape": 0.2033663833949856,
+          "mae_stems": 6386.175239321015,
+          "rmse_stems": 15031.138834955475,
+          "bias": 0.029958720336791787,
+          "macro_wape": 0.2079345306060813
+        },
+        {
+          "wape": 0.1400401674146254,
+          "mae_stems": 4317.721427471987,
+          "rmse_stems": 8544.138747043738,
+          "bias": 0.026635406552935944,
+          "macro_wape": 0.1658924727973287
+        }
+      ],
+      "mean_wape": 0.19878920965237704
+    },
+    "lgb_leaves31": {
+      "folds": [
+        {
+          "wape": 0.25524624866428847,
+          "mae_stems": 8101.46471327161,
+          "rmse_stems": 18253.749577377686,
+          "bias": 0.07720279013742935,
+          "macro_wape": 0.2889237876304599
+        },
+        {
+          "wape": 0.18747048260140595,
+          "mae_stems": 5887.007154802851,
+          "rmse_stems": 13435.35914326837,
+          "bias": 0.011457011516869372,
+          "macro_wape": 0.19766620972371168
+        },
+        {
+          "wape": 0.1389451129641706,
+          "mae_stems": 4283.9586853083165,
+          "rmse_stems": 8627.483533020913,
+          "bias": 0.032806131547710685,
+          "macro_wape": 0.1682250205963596
+        }
+      ],
+      "mean_wape": 0.193887281409955
+    },
+    "lgb_leaves63": {
+      "folds": [
+        {
+          "wape": 0.24968923108375585,
+          "mae_stems": 7925.086090371935,
+          "rmse_stems": 18025.634623577094,
+          "bias": 0.06416867028919651,
+          "macro_wape": 0.28549658673000106
+        },
+        {
+          "wape": 0.18846517362482948,
+          "mae_stems": 5918.2427556849525,
+          "rmse_stems": 13319.142766558107,
+          "bias": -0.010301769580429214,
+          "macro_wape": 0.20244355571614112
+        },
+        {
+          "wape": 0.13746862513801905,
+          "mae_stems": 4238.435581172765,
+          "rmse_stems": 8401.827620316033,
+          "bias": 0.03160320472228514,
+          "macro_wape": 0.16781788324362487
+        }
+      ],
+      "mean_wape": 0.19187434328220146
+    },
+    "hist_leaves15": {
+      "folds": [
+        {
+          "wape": 0.26349426799105813,
+          "mae_stems": 8363.25519160335,
+          "rmse_stems": 19130.714113341302,
+          "bias": 0.08545614913668408,
+          "macro_wape": 0.2908690800654571
+        },
+        {
+          "wape": 0.21183629867863582,
+          "mae_stems": 6652.150187395581,
+          "rmse_stems": 16267.788976897808,
+          "bias": 0.03813300043186472,
+          "macro_wape": 0.21899825428913405
+        },
+        {
+          "wape": 0.1381365764809576,
+          "mae_stems": 4259.029871219387,
+          "rmse_stems": 8287.505996633286,
+          "bias": 0.02351091609601518,
+          "macro_wape": 0.16646438524782853
+        }
+      ],
+      "mean_wape": 0.20448904771688384
+    },
+    "hist_leaves31": {
+      "folds": [
+        {
+          "wape": 0.23091585439438406,
+          "mae_stems": 7329.22288143624,
+          "rmse_stems": 15953.4953121851,
+          "bias": 0.04774183173501394,
+          "macro_wape": 0.26217279577607794
+        },
+        {
+          "wape": 0.1991373808836152,
+          "mae_stems": 6253.374770166358,
+          "rmse_stems": 14743.187957226393,
+          "bias": 0.02240995049221545,
+          "macro_wape": 0.20790616664030495
+        },
+        {
+          "wape": 0.13585428547035514,
+          "mae_stems": 4188.662226120616,
+          "rmse_stems": 8219.342733857726,
+          "bias": 0.02753868061878457,
+          "macro_wape": 0.16562732606154856
+        }
+      ],
+      "mean_wape": 0.18863584024945146
+    },
+    "ensemble": {
+      "folds": [
+        {
+          "wape": 0.19805422469786435,
+          "mae_stems": 6286.20134909197,
+          "rmse_stems": 12080.987521812216,
+          "bias": 0.030696314164074295,
+          "macro_wape": 0.22419710899886613
+        },
+        {
+          "wape": 0.19165138897993497,
+          "mae_stems": 6018.297294041958,
+          "rmse_stems": 12927.09559703205,
+          "bias": -0.03075790184176864,
+          "macro_wape": 0.20894086463361905
+        },
+        {
+          "wape": 0.13409866380995983,
+          "mae_stems": 4134.532861656352,
+          "rmse_stems": 8218.345740296914,
+          "bias": 0.03136860173158595,
+          "macro_wape": 0.16498460974969517
+        }
+      ],
+      "mean_wape": 0.17460142582925306
+    }
+  },
+  "test": {
+    "ensemble": {
+      "wape": 0.14477458075148134,
+      "mae_stems": 4068.256831760393,
+      "rmse_stems": 8416.56887215973,
+      "bias": 0.020839708531498722,
+      "macro_wape": 0.1684750075534201
+    },
+    "seasonal": {
+      "wape": 0.32725109208481984,
+      "mae_stems": 9195.961640258423,
+      "rmse_stems": 24139.342315381517,
+      "bias": 0.005435891695336511,
+      "macro_wape": 0.341472541452973
+    },
+    "cat_d5": {
+      "wape": 0.14836169844180228,
+      "mae_stems": 4169.05709638024,
+      "rmse_stems": 8577.34011976862,
+      "bias": 0.016153826579972837,
+      "macro_wape": 0.17156732526141463
+    },
+    "cat_d7": {
+      "wape": 0.1454693264426993,
+      "mae_stems": 4087.779622915875,
+      "rmse_stems": 8502.218352643009,
+      "bias": 0.023921357284088382,
+      "macro_wape": 0.1697895190594911
+    },
+    "cat_d9": {
+      "wape": 0.14631481714066702,
+      "mae_stems": 4111.538443631105,
+      "rmse_stems": 8500.167577566312,
+      "bias": 0.022255225557488125,
+      "macro_wape": 0.1702601235862741
+    },
+    "frozen_previous_ensemble": {
+      "wape": 0.21289657438151216,
+      "mae_stems": 5982.527724758129,
+      "rmse_stems": 12311.302996112532,
+      "bias": 0.07023468453819466,
+      "macro_wape": 0.23901679259767775
+    }
+  },
+  "quantiles": {
+    "coverage": {
+      "0.05": 0.05927707434392021,
+      "0.5": 0.49614486807667824,
+      "0.8": 0.8009124991157954,
+      "0.95": 0.9617316262290444
+    },
+    "offsets": [
+      -0.04593407161908458,
+      -0.01569295858774644,
+      0.012276805742959973,
+      0.0656715464868729
+    ]
+  },
+  "drift": {
+    "lag0": {
+      "psi": 0.032092842496215405,
+      "level": "stable"
+    },
+    "lag1": {
+      "psi": 0.03121309015717648,
+      "level": "stable"
+    },
+    "lag2": {
+      "psi": 0.030722573568934385,
+      "level": "stable"
+    },
+    "lag3": {
+      "psi": 0.030556390075554545,
+      "level": "stable"
+    },
+    "lag7": {
+      "psi": 0.028967036673188794,
+      "level": "stable"
+    },
+    "lag14": {
+      "psi": 0.021221982026346436,
+      "level": "stable"
+    },
+    "lag21": {
+      "psi": 0.0165672627097146,
+      "level": "stable"
+    },
+    "lag28": {
+      "psi": 0.01633543910866809,
+      "level": "stable"
+    },
+    "lag56": {
+      "psi": 0.012518521978636198,
+      "level": "stable"
+    },
+    "lag364": {
+      "psi": 0.12676666525859737,
+      "level": "warning"
+    },
+    "mean7": {
+      "psi": 0.1069979141233359,
+      "level": "warning"
+    },
+    "std7": {
+      "psi": 0.11878406905819408,
+      "level": "warning"
+    },
+    "count7": {
+      "psi": 0.01616930752014455,
+      "level": "stable"
+    },
+    "mean14": {
+      "psi": 0.10929955752262649,
+      "level": "warning"
+    },
+    "std14": {
+      "psi": 0.08207136684158833,
+      "level": "stable"
+    },
+    "count14": {
+      "psi": 0.14072223553805155,
+      "level": "warning"
+    },
+    "mean28": {
+      "psi": 0.09290991577705632,
+      "level": "stable"
+    },
+    "std28": {
+      "psi": 0.05996923461503573,
+      "level": "stable"
+    },
+    "count28": {
+      "psi": 0.3127724716516696,
+      "level": "high"
+    },
+    "mean56": {
+      "psi": 0.08567137757020418,
+      "level": "stable"
+    },
+    "std56": {
+      "psi": 0.12528658590647346,
+      "level": "warning"
+    },
+    "count56": {
+      "psi": 0.7360197099228311,
+      "level": "high"
+    },
+    "last": {
+      "psi": 0.07528366557877911,
+      "level": "stable"
+    },
+    "horizon": {
+      "psi": 0.0001691521506121873,
+      "level": "stable"
+    },
+    "target_dow": {
+      "psi": 0.00010449496589064158,
+      "level": "stable"
+    },
+    "month": {
+      "psi": 1.235497395096072,
+      "level": "high"
+    },
+    "year_sin": {
+      "psi": 0.09044152074902644,
+      "level": "stable"
+    },
+    "year_cos": {
+      "psi": 0.9646301503178905,
+      "level": "high"
+    },
+    "seasonal": {
+      "psi": 0.07658933906544445,
+      "level": "stable"
+    },
+    "annual": {
+      "psi": 1.3722078559044317,
+      "level": "high"
+    },
+    "series_0": {
+      "psi": 3.1975599328763136e-05,
+      "level": "stable"
+    },
+    "series_1": {
+      "psi": 3.1975599328763136e-05,
+      "level": "stable"
+    },
+    "series_2": {
+      "psi": 3.1975599328763136e-05,
+      "level": "stable"
+    },
+    "series_3": {
+      "psi": 3.1975599328763136e-05,
+      "level": "stable"
+    },
+    "series_4": {
+      "psi": 3.1975599328763136e-05,
+      "level": "stable"
+    },
+    "series_5": {
+      "psi": 3.1975599328763136e-05,
+      "level": "stable"
+    },
+    "series_6": {
+      "psi": 3.1975599328763136e-05,
+      "level": "stable"
+    },
+    "series_7": {
+      "psi": 3.1975599328763136e-05,
+      "level": "stable"
+    },
+    "series_8": {
+      "psi": 3.1975599328763136e-05,
+      "level": "stable"
+    },
+    "series_9": {
+      "psi": 3.1975599328763136e-05,
+      "level": "stable"
+    },
+    "series_10": {
+      "psi": 3.1975599328763136e-05,
+      "level": "stable"
+    },
+    "series_11": {
+      "psi": 3.1975599328763136e-05,
+      "level": "stable"
+    },
+    "series_12": {
+      "psi": 3.1975599328763136e-05,
+      "level": "stable"
+    },
+    "series_13": {
+      "psi": 3.1975599328763136e-05,
+      "level": "stable"
+    },
+    "series_14": {
+      "psi": 3.1975599328763136e-05,
+      "level": "stable"
+    },
+    "series_15": {
+      "psi": 3.1975599328763136e-05,
+      "level": "stable"
+    },
+    "series_16": {
+      "psi": 3.1975599328763136e-05,
+      "level": "stable"
+    },
+    "series_17": {
+      "psi": 3.1975599328763136e-05,
+      "level": "stable"
+    },
+    "series_18": {
+      "psi": 3.1975599328763136e-05,
+      "level": "stable"
+    },
+    "series_19": {
+      "psi": 3.1975599328763136e-05,
+      "level": "stable"
+    }
+  },
+  "prediction_drift": {
+    "normalized_point": {
+      "psi": 0.07551614826107428,
+      "level": "stable"
+    }
+  },
+  "observed_volume_cost_proxy_h1": {
+    "point": {
+      "under_stems": 3657940.4845341644,
+      "over_stems": 4440564.771217439,
+      "cost_units": 19072326.709354095,
+      "assumed_shortage_unit_penalty": 4.0,
+      "assumed_overage_unit_penalty": 1.0
+    },
+    "seasonal": {
+      "under_stems": 7963785.0,
+      "over_stems": 8173677.0,
+      "cost_units": 40028817.0,
+      "assumed_shortage_unit_penalty": 4.0,
+      "assumed_overage_unit_penalty": 1.0
+    },
+    "p80": {
+      "under_stems": 1235864.837989535,
+      "over_stems": 9825521.692943426,
+      "cost_units": 14768981.044901565,
+      "assumed_shortage_unit_penalty": 4.0,
+      "assumed_overage_unit_penalty": 1.0
+    },
+    "note": "Real observed wholesale quantities, hypothetical cost ratio 4:1; no actual stock, shortage, spoilage, prices or procurement saving."
+  }
+}

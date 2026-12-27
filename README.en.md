@@ -6,6 +6,13 @@
 
 **How many flowers should a shop order before the next delivery?** FloraPlan helps buyers balance stockouts against the cost of unsold flowers. It forecasts demand by product and store, checks which lots will still be saleable and recommends quantities in supplier pack sizes.
 
+[![Release](https://img.shields.io/github/v/release/DarkSwordman999/flower-demand-planning?filter=v*&label=release)](https://github.com/DarkSwordman999/flower-demand-planning/releases/latest)
+[![Tests and build](https://github.com/DarkSwordman999/flower-demand-planning/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DarkSwordman999/flower-demand-planning/actions/workflows/ci.yml)
+![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-336791?logo=postgresql&logoColor=white)
+![React 18](https://img.shields.io/badge/React-18-087EA4?logo=react&logoColor=white)
+[![Noncommercial license](https://img.shields.io/badge/license-noncommercial-orange)](#license)
+
 | **14 days** | **3 models** | **3 quantiles** | **2 years** |
 |:---:|:---:|:---:|:---:|
 | forecast horizon | selected by error | P50 · P80 · P95 | demo sales history |

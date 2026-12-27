@@ -6,6 +6,13 @@
 
 **Сколько цветов заказать, чтобы хватило до следующей поставки и меньше пришлось списывать?** ФлораПлан помогает закупщику сети цветочных магазинов ответить на этот вопрос. Система прогнозирует спрос на 14 дней, учитывает остатки и условия поставщика, а затем предлагает заказ по каждой позиции.
 
+[![Релиз](https://img.shields.io/github/v/release/DarkSwordman999/flower-demand-planning?filter=v*&label=%D1%80%D0%B5%D0%BB%D0%B8%D0%B7)](https://github.com/DarkSwordman999/flower-demand-planning/releases/latest)
+[![Тесты и сборка](https://github.com/DarkSwordman999/flower-demand-planning/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DarkSwordman999/flower-demand-planning/actions/workflows/ci.yml)
+![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-336791?logo=postgresql&logoColor=white)
+![React 18](https://img.shields.io/badge/React-18-087EA4?logo=react&logoColor=white)
+[![Некоммерческая лицензия](https://img.shields.io/badge/license-noncommercial-orange)](#лицензия)
+
 | **14 дней** | **3 модели** | **3 квантиля** | **2 года** |
 |:---:|:---:|:---:|:---:|
 | горизонт прогноза | выбор по ошибке | P50 · P80 · P95 | демопродаж |

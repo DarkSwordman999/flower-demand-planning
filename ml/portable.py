@@ -35,35 +35,39 @@ def register_portable(root,v,export_dir,metadata):
         if destination.exists():raise FileExistsError(destination)
         stage=Path(tempfile.mkdtemp(prefix=".register-",dir=root))
         try:
+            candidate=stage/v;candidate.mkdir()
             files={}
             for name in metadata["files"]:
-                src=_graph_path(export_dir,name);dst=_graph_path(stage,name)
+                src=_graph_path(export_dir,name);dst=_graph_path(candidate,name)
                 shutil.copyfile(src,dst);files[name]={"bytes":dst.stat().st_size,"sha256":sha256(dst)}
             m={**metadata,"version":v,"files":files,"format":"onnx-research-v1","production_eligible":False,
                "runtime":{"onnxruntime":ort.__version__,"numpy":np.__version__,"pandas":pd.__version__}}
-            atomic_json(stage/"manifest.json",m)
-            os.rename(stage,destination)
-            inspect_portable(root,v)
+            atomic_json(candidate/"manifest.json",m)
+            # Verify content and parse the graph in a staging directory before publishing the version.
+            load_version(stage,v,m["domain"])
+            os.rename(candidate,destination)
         finally:
             if stage.exists():shutil.rmtree(stage)
     return m
 def promote(root,v,*,research=False):
     if not research:raise ValueError("Explicit --research promotion only")
     with write_lock(root):
-        m=inspect_portable(root,v);old=state(root);previous=old.get("active")
+        m=inspect_portable(root,v);load_version(root,v,m["domain"]);old=state(root);previous=old.get("active")
         if previous==v:return old
         if previous:
             prev=inspect_portable(root,previous,verify=False)
             if prev["schema"]!=m["schema"] or prev["domain"]!=m["domain"]:previous=None
-        s={"active":v,"previous":previous,"schema":m["schema"],"domain":m["domain"]}
+        from .portable_ops import pointer
+        s=pointer(old,m,previous,"legacy_research_promote",None)
         atomic_json(Path(root)/"active.json",s);return s
 def rollback(root):
     with write_lock(root):
         old=state(root);v=old.get("previous")
         if not v:raise ValueError("No compatible previous graph version")
-        m=inspect_portable(root,v)
+        m=inspect_portable(root,v);load_version(root,v,m["domain"])
         if m["schema"]!=old.get("schema") or m["domain"]!=old.get("domain"):raise ValueError("Incompatible previous")
-        s={"active":v,"previous":old.get("active"),"schema":old["schema"],"domain":old["domain"]}
+        from .portable_ops import pointer
+        s=pointer(old,m,old.get("active"),"legacy_research_rollback",None)
         atomic_json(Path(root)/"active.json",s);return s
 def fingerprint(root):
     root=Path(root);s=state(root);parts=[json.dumps(s,sort_keys=True)]

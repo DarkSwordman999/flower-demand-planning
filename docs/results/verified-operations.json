@@ -1,0 +1,82 @@
+{
+  "canary_rows": 280,
+  "transitions": [
+    {
+      "revision": 1,
+      "utc": "2026-12-27T20:44:04.606040+00:00",
+      "action": "verified_rollback",
+      "from": "tokyo-onnx-v1",
+      "to": "tokyo-cat5-onnx-v1",
+      "probe": {
+        "rows": 280,
+        "latency_ms": 81.38,
+        "status": 200
+      }
+    },
+    {
+      "revision": 2,
+      "utc": "2026-12-27T20:44:04.967356+00:00",
+      "action": "verified_promote",
+      "from": "tokyo-cat5-onnx-v1",
+      "to": "tokyo-onnx-v1",
+      "probe": {
+        "rows": 280,
+        "latency_ms": 98.31,
+        "status": 200
+      }
+    }
+  ],
+  "actual_monitor": {
+    "window": "2026-11",
+    "version": "tokyo-onnx-v1",
+    "utc": "2026-12-27T20:44:07.310647+00:00",
+    "domain": "flower-tokyo",
+    "evidence": {
+      "n": 3400,
+      "series_dates": 260,
+      "wape": 0.12896749300658902,
+      "bias": -0.04072667800221189,
+      "coverage": {
+        "p05": 0.03264705882352941,
+        "p50": 0.4288235294117647,
+        "p80": 0.7426470588235294,
+        "p95": 0.9326470588235294
+      }
+    },
+    "status": "ok",
+    "reasons": [],
+    "research_only": true,
+    "automatic_switch": false
+  },
+  "status": {
+    "active": "tokyo-onnx-v1",
+    "revision": 2,
+    "windows": [
+      {
+        "window": "2026-11",
+        "version": "tokyo-onnx-v1",
+        "utc": "2026-12-27T20:44:07.310647+00:00",
+        "domain": "flower-tokyo",
+        "evidence": {
+          "n": 3400,
+          "series_dates": 260,
+          "wape": 0.12896749300658902,
+          "bias": -0.04072667800221189,
+          "coverage": {
+            "p05": 0.03264705882352941,
+            "p50": 0.4288235294117647,
+            "p80": 0.7426470588235294,
+            "p95": 0.9326470588235294
+          }
+        },
+        "status": "ok",
+        "reasons": [],
+        "research_only": true,
+        "automatic_switch": false
+      }
+    ],
+    "manual_review_required": false,
+    "automatic_switch": false
+  },
+  "source": "actual Tokyo wholesale reports November 2026; rolling outcomes, horizons correlated"
+}

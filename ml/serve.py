@@ -151,7 +151,7 @@ def create_app(root:Path,key:str,settings=None,loader=None,signature=None,inspec
             if k in keys or not 1<=(r.target-r.origin).days<=14 or not r.p05<=r.p50<=r.p80<=r.p95 or (allowed is not None and (r.market,r.product) not in allowed):raise HTTPException(422,"Misaligned or unordered forecast outcomes")
             keys.add(k)
         y=np.array([r.actual for r in req.records]);p=np.array([r.point for r in req.records])
-        res={"model_version":req.version,"n":len(y),"wape":float(abs(p-y).sum()/y.sum()),"bias":float((p-y).sum()/y.sum()),
+        res={"model_version":req.version,"n":len(y),"series_dates":len({(r.market,r.product,r.target) for r in req.records}),"wape":float(abs(p-y).sum()/y.sum()),"bias":float((p-y).sum()/y.sum()),
              "coverage":{name:float(np.mean(y<=np.array([getattr(r,name) for r in req.records]))) for name in ("p05","p50","p80","p95")},
              "pinball_stems":{name:float(np.mean(np.maximum(level*(y-q),(level-1)*(y-q))))
                  for name,level in (("p05",.05),("p50",.5),("p80",.8),("p95",.95))

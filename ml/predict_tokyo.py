@@ -4,7 +4,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-from ml.tokyo_benchmark import build
+from ml.tokyo_benchmark import build_origin
 
 def read_history(paths):
     rows=pd.concat([pd.read_csv(p,encoding='utf-8-sig') for p in paths],ignore_index=True)
@@ -27,14 +27,16 @@ def prepare_origin(artifact,history,origin):
     expected=set(zip(selected.market,selected['product']))
     if expected-set(zip(recent.market,recent['product'])):
         raise ValueError('One or more trained series have no observation in the past 28 days')
-    rows,features=build(history,selected,keep_unobserved=True,end_date=origin,only_origin=origin)
+    rows,features=build_origin(history,selected,origin)
     rows=rows.loc[rows.origin==origin].copy()
     if features!=artifact['features'] or len(rows)!=14*len(selected):
         raise ValueError('Feature contract or horizon mismatch')
     return rows
 
 def predict_origin(artifact,history,origin):
-    rows=prepare_origin(artifact,history,origin)
+    return predict_prepared(artifact,prepare_origin(artifact,history,origin))
+
+def predict_prepared(artifact,rows):
     features=artifact['features']; selected=artifact['selected']
     X=rows[features]; scale=rows.scale.to_numpy()
     predictions={}

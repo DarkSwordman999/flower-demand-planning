@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 VERSION=re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,79}\Z")
-PACKAGES=("numpy","pandas","scikit-learn","joblib","catboost","lightgbm","xgboost")
+PACKAGES=("numpy","pandas","scikit-learn","joblib","catboost","lightgbm","xgboost","xgboost-cpu")
 def sha256(path):
     h=hashlib.sha256()
     with Path(path).open("rb") as f:

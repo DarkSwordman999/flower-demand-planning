@@ -5,7 +5,15 @@ from .lifecycle import inspect,state
 def evaluate(root,version=None,audit_report=None):
     v=version or state(root).get("active")
     if not v:return {"research_usable":False,"production_eligible":False,"blockers":["no active model"]}
-    try:m=inspect(root,v)
+    try:
+        # Distinguish the inference-only signed-hash graph contract from legacy trusted joblib.
+        from .lifecycle import load_json,valid_version
+        header=load_json(Path(root)/valid_version(v)/"manifest.json")
+        portable=header.get("format")=="onnx-research-v1"
+        if portable:
+            from .portable import inspect_portable
+            m=inspect_portable(root,v)
+        else:m=inspect(root,v)
     except Exception:return {"version":v,"research_usable":False,"production_eligible":False,"blockers":["artifact verification failed"]}
     blockers=list(m.get("limitations",[]))
     if m["domain"].startswith("credit-"):
@@ -26,7 +34,7 @@ def evaluate(root,version=None,audit_report=None):
             else:
                 findings=[f"{v['package']}:{v['id']}" for v in audit["vulnerabilities"]]
                 from .lifecycle import sha256
-                lock=Path("requirements-service-linux.lock")
+                lock=Path("requirements-portable-linux.lock" if portable else "requirements-service-linux.lock")
                 if not lock.exists() or audit.get("lock_sha256")!=sha256(lock):
                     blockers.append("audit report does not match current runtime lock")
             if findings:blockers.append("unresolved dependency advisories: "+", ".join(findings))

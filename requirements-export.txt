@@ -1,0 +1,8 @@
+# Offline export toolchain only. Install in isolated trusted training environment, never serving image.
+onnx==1.24.0
+onnxruntime==1.32.0
+onnxmltools==1.17.0
+skl2onnx==1.21.0
+protobuf==7.37.1
+ml_dtypes==0.7.0
+flatbuffers==26.12.11

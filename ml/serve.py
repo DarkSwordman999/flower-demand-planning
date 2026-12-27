@@ -8,7 +8,7 @@ from fastapi import FastAPI,Depends,HTTPException
 from pydantic import BaseModel,Field,ConfigDict
 from .lifecycle import load_active,drift,inspect
 from .predict_tokyo import predict_prepared,prepare_origin
-from .tune_tokyo import prediction,cost_proxy
+from .predict_core import prediction,cost_proxy
 from .serving_common import access,ui
 from .runtime import install_runtime,read_key
 
@@ -90,9 +90,9 @@ def grouped_shapley(a,row):
             "horizon":int(original["horizon"]),"base_stems":float(p[0,0]),"point_stems":float(p[0,-1]),
             "contributions_stems":phi,"causal":False}
 
-def create_app(root:Path,key:str,settings=None):
+def create_app(root:Path,key:str,settings=None,loader=None,signature=None):
     check=access(key);app=FastAPI(title="FloraPlan research ML",version="1")
-    cache=install_runtime(app,root,"flower-tokyo",key,settings)
+    cache=install_runtime(app,root,"flower-tokyo",key,settings,loader,signature)
     def current():
         try:return cache.get()
         except RuntimeError as e:raise HTTPException(503,"No verified research model") from e
@@ -103,7 +103,7 @@ def create_app(root:Path,key:str,settings=None):
         _,m,f=current();return {"status":"ok","fallback_version":f,"research_only":True}
     @app.get("/v1/model",dependencies=[Depends(check)])
     def model():
-        _,m,f=current();return {**m,"fallback_version":f}
+        _,m,f=current();return {**{k:v for k,v in m.items() if k!="spec"},"fallback_version":f}
     @app.post("/v1/predict",dependencies=[Depends(check)])
     def predict(req:Query):
         try:d=history_frame(req)

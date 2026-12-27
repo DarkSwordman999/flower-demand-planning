@@ -11,7 +11,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from fastapi.responses import JSONResponse,PlainTextResponse
 from fastapi.exceptions import RequestValidationError
-from .lifecycle import load_active,state,valid_version
+from .lifecycle import state,valid_version
+def load_active(root,domain):
+    from .lifecycle import load_active as loader
+    return loader(root,domain)
 
 log=logging.getLogger("ml.runtime")
 if not log.handlers:
@@ -67,10 +70,11 @@ class Metrics:
 
 class ModelCache:
     """Atomic pointer/stat fingerprint with periodic full hash verification; one load per worker."""
-    def __init__(self,root,domain,ttl,metrics):
-        self.root=Path(root);self.domain=domain;self.ttl=ttl;self.metrics=metrics
+    def __init__(self,root,domain,ttl,metrics,loader=None,signature=None):
+        self.root=Path(root);self.domain=domain;self.ttl=ttl;self.metrics=metrics;self.loader=loader;self.signature=signature
         self.lock=threading.RLock();self.key=None;self.loaded=None;self.when=0.
     def fingerprint(self):
+        if self.signature is not None:return self.signature(self.root)
         s=state(self.root);parts=[json.dumps(s,sort_keys=True)]
         for name in ("active","previous"):
             v=s.get(name)
@@ -89,7 +93,7 @@ class ModelCache:
                     key=self.fingerprint();now=time.monotonic()
                     if self.loaded is not None and key==self.key and now-self.when<self.ttl:
                         return self.loaded
-                    loaded=load_active(self.root,self.domain)
+                    loaded=(self.loader or load_active)(self.root,self.domain)
                     if key==self.fingerprint():
                         self.key=key;self.loaded=loaded;self.when=time.monotonic()
                         self.metrics.model(True,loaded[2]);return loaded
@@ -166,9 +170,9 @@ class Guard:
             elapsed=time.monotonic()-start;self.metrics.observe(route,status,elapsed)
             log.info(json.dumps({"request_id":request_id,"route":route,"method":method if method in ("GET","POST","HEAD") else "other","status":status,"elapsed_ms":round(elapsed*1000,2)}))
 
-def install_runtime(app,root,domain,key,settings=None):
+def install_runtime(app,root,domain,key,settings=None,loader=None,signature=None):
     if settings is None:settings=Settings.from_env()
-    metrics=Metrics();cache=ModelCache(root,domain,settings.cache_ttl,metrics)
+    metrics=Metrics();cache=ModelCache(root,domain,settings.cache_ttl,metrics,loader,signature)
     app.state.model_cache=cache;app.state.metrics=metrics
     app.add_middleware(Guard,key=key,settings=settings,metrics=metrics)
     @app.exception_handler(RequestValidationError)

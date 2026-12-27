@@ -1,10 +1,9 @@
 """14-calendar-day conditional wholesale quantity forecasts for trained series."""
 import argparse
 from pathlib import Path
-import joblib
 import numpy as np
 import pandas as pd
-from ml.tokyo_benchmark import build_origin
+from ml.tokyo_features import build_origin
 
 def read_history(paths):
     rows=pd.concat([pd.read_csv(p,encoding='utf-8-sig') for p in paths],ignore_index=True)
@@ -57,6 +56,7 @@ def predict_prepared(artifact,rows):
     return result.sort_values(['market','product','horizon'])
 
 def main():
+    import joblib
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--artifact',type=Path,required=True,help='Trusted locally trained joblib')
     parser.add_argument('--history',type=Path,nargs='+',required=True)

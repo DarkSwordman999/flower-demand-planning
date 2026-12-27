@@ -10,7 +10,6 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from importlib.metadata import version, PackageNotFoundError
-import joblib
 import numpy as np
 import pandas as pd
 
@@ -108,6 +107,7 @@ def rollback(root):
     return new
 def load_active(root,expected_domain):
     """Load verified active artifact; compatible previous version only on artifact failure."""
+    import joblib
     s=state(root);failures=[]
     for v in (s.get("active"),s.get("previous")):
         if not v:continue

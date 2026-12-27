@@ -25,6 +25,7 @@ import Expiry from "./pages/Expiry";
 import Sales from "./pages/Sales";
 import OnlineOrders from "./pages/OnlineOrders";
 import Forecast from "./pages/Forecast";
+import ModelComparison from "./pages/ModelComparison";
 import Purchasing from "./pages/Purchasing";
 import OrderCard from "./pages/OrderCard";
 import Reports from "./pages/Reports";
@@ -50,6 +51,7 @@ const ITEMS: Item[] = [
   { key: "/sales", label: "Продажи", icon: <ShoppingOutlined />, roles: ["florist", "director", "analyst", "buyer", "shop_manager", "storekeeper"] },
   { key: "/online", label: "Интернет-заказы", icon: <GlobalOutlined />, roles: ["shop_manager", "director", "florist"] },
   { key: "/forecast", label: "Прогноз спроса", icon: <LineChartOutlined />, roles: ["buyer", "analyst", "director", "florist", "shop_manager"] },
+  { key: "/model-comparison", label: "Режимы и сравнение", icon: <LineChartOutlined />, roles: ["buyer", "analyst", "director"] },
   { key: "/purchasing", label: "Закупки", icon: <ShoppingCartOutlined />, roles: ["buyer", "director", "storekeeper", "analyst"] },
   { key: "/reports", label: "Отчёты", icon: <BarChartOutlined />, roles: ["director", "analyst", "buyer"] },
   { key: "/nsi", label: "Справочники", icon: <DatabaseOutlined />, roles: [] },
@@ -125,6 +127,7 @@ export default function App() {
             <Route path="/expiry" element={<Expiry />} />
             <Route path="/sales" element={<Sales />} />
             <Route path="/online" element={<OnlineOrders />} />
+            <Route path="/model-comparison" element={can("buyer", "analyst", "director") ? <ModelComparison /> : <Navigate to="/" replace />} />
             <Route path="/forecast" element={<Forecast />} />
             <Route path="/purchasing" element={<Purchasing />} />
             <Route path="/purchasing/orders/:id" element={<OrderCard />} />

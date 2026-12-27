@@ -214,3 +214,13 @@ def test_buyer_sets_supplier_order_method(server, browser):
     _supplier_method(page, "E-mail")     # вернуть как было: заказы демо-поставщиков уходят письмом
     page.wait_for_selector(".ant-tabs-tabpane-active td:has-text('API поставщика')", state="detached")
     assert not page.errors
+
+
+def test_model_comparison_modes(server, browser):
+    page = login(browser, server, "buyer")
+    page.get_by_text("Режимы и сравнение", exact=True).click()
+    page.get_by_text("Сравнение на одинаковом реальном тесте", exact=True).wait_for()
+    page.get_by_text("Не подключён", exact=True).wait_for()
+    page.get_by_text("Базовая редакция", exact=True).wait_for()
+    assert not page.errors, page.errors
+    page.context.close()

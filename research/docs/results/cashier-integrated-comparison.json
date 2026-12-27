@@ -1,0 +1,40 @@
+{
+  "source_sha256": "eeedb99ae728600c8e301f7fb33339d52228f8941681eb39ca01ac115e680600",
+  "unit": "EUR cashier turnover",
+  "test": {
+    "n": 710,
+    "unique_target_dates": 243,
+    "main_statistical": {
+      "n": 710,
+      "wape": 0.4867108429717139,
+      "bias": -0.009862223927327085,
+      "mae": 120.57409047894897,
+      "rmse": 205.38756232629495
+    },
+    "basic_moving_average": {
+      "n": 710,
+      "wape": 0.6030262497804127,
+      "bias": -0.013027678513711918,
+      "mae": 149.38919617706236,
+      "rmse": 227.8552156137392
+    },
+    "frozen_ml": {
+      "n": 710,
+      "wape": 0.39875179778714476,
+      "bias": -0.15012525767172613,
+      "mae": 98.7837769371926,
+      "rmse": 175.674908562651
+    }
+  },
+  "main_selected_origins": {
+    "holt_winters": 193,
+    "seasonal_naive": 50
+  },
+  "protocol": "Same source hash, held-out origins after 2019-12-31, horizons 1/7/14, rolling 730-day statistical history; fixed main auto selection uses preceding 28 days; historical ML model frozen before test.",
+  "limitations": [
+    "Turnover in EUR, not stems, no actual write-offs or inventory.",
+    "Compared main numerical forecasting core without ERP calendar/weather adjustments; no future target information.",
+    "Point metrics only: main count-based quantiles not valid for EUR.",
+    "Overlapping forecasts; previously used test cohort, not new independent evidence. No automatic promotion."
+  ]
+}

@@ -19,20 +19,20 @@ def build(title: str, headers: list[str], rows: list[list], meta: list[tuple[str
     wb = Workbook()
     ws = wb.active
     ws.title = _BAD_SHEET.sub("-", sheet)[:31] or "Отчёт"
-    ws.append([title])
+    _append_text_safe(ws, [title])
     ws["A1"].font = Font(bold=True, size=14)
     for k, v in meta or []:
-        ws.append([k, v])
-    ws.append([])
+        _append_text_safe(ws, [k, v])
+    _append_text_safe(ws, [])
     head_row = ws.max_row + 1
-    ws.append(headers)
+    _append_text_safe(ws, headers)
     for c in ws[head_row]:
         c.font = Font(bold=True)
         c.fill = PatternFill("solid", fgColor="E8F0E4")
         c.alignment = Alignment(wrap_text=True, vertical="center")
         c.border = Border(top=THIN, bottom=THIN, left=THIN, right=THIN)
     for r in rows:
-        ws.append([_cell(v) for v in r])
+        _append_text_safe(ws, [_cell(v) for v in r])
     for row in ws.iter_rows(min_row=head_row + 1, max_row=ws.max_row):
         for c in row:
             c.border = Border(top=THIN, bottom=THIN, left=THIN, right=THIN)
@@ -41,8 +41,8 @@ def build(title: str, headers: list[str], rows: list[list], meta: list[tuple[str
             elif isinstance(c.value, (date, datetime)):
                 c.number_format = "DD.MM.YYYY HH:MM" if isinstance(c.value, datetime) else "DD.MM.YYYY"
     for line in footer or []:
-        ws.append([])
-        ws.append([line])
+        _append_text_safe(ws, [])
+        _append_text_safe(ws, [line])
     for i, h in enumerate(headers, start=1):
         width = max([len(str(h))] + [len(str(_cell(r[i - 1]) or "")) for r in rows[:500] if len(r) >= i])
         ws.column_dimensions[get_column_letter(i)].width = min(max(10, width + 2), 60)
@@ -50,6 +50,15 @@ def build(title: str, headers: list[str], rows: list[list], meta: list[tuple[str
     buf = io.BytesIO()
     wb.save(buf)
     return buf.getvalue()
+
+
+def _append_text_safe(ws, values):
+    ws.append(values)
+    if not values:
+        return
+    for cell in ws[ws.max_row]:
+        if isinstance(cell.value, str):
+            cell.data_type = "s"
 
 
 def _cell(v):

@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 from .. import appsettings
 from ..errors import DomainError
 from ..models import PurchaseOrder
+from ..outbound import DestinationError, validate_supplier_url
 from . import mail
 
 
@@ -60,12 +61,15 @@ def order_json(db: Session, o: PurchaseOrder) -> dict:
 @adapter("api", "API поставщика: заказ в JSON")
 def send_api(db: Session, o: PurchaseOrder) -> str:
     s = o.supplier
-    if not s.order_url.startswith(("http://", "https://")):
-        raise DomainError("У поставщика не задан адрес API для заказов")
+    try:
+        validate_supplier_url(s.order_url, resolve=True)
+    except DestinationError:
+        raise DomainError("Адрес API поставщика не разрешён политикой безопасности", status=400) from None
     headers = {"Authorization": f"Bearer {s.order_api_key}"} if s.order_api_key else {}
     try:
-        r = httpx.post(s.order_url, json=order_json(db, o), headers=headers, timeout=30)
+        r = httpx.post(s.order_url, json=order_json(db, o), headers=headers, timeout=30,
+                       follow_redirects=False, trust_env=False)
         r.raise_for_status()
-    except httpx.HTTPError as e:
-        raise DomainError(f"API поставщика не приняло заказ: {e}", status=502)
+    except httpx.HTTPError:
+        raise DomainError("API поставщика не приняло заказ", status=502) from None
     return f"передан в API поставщика (ответ {r.status_code})"

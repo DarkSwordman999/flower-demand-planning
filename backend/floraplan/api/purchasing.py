@@ -6,7 +6,7 @@ from ..request_limits import InputModel
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session, joinedload
 
-from ..db import get_db
+from ..db import get_db, lock_purchasing
 from ..errors import DomainError, NotFound
 from ..models import ORDER_STATUSES, HolidayScenario, PurchaseOrder, PurchaseOrderLine, Supplier, User
 from ..security import check_location, location_scope, require
@@ -56,6 +56,7 @@ def _load(db: Session, oid: int, me: User) -> PurchaseOrder:
 
 @router.post("/orders", summary="Сформировать черновик заказа по рекомендации")
 def create(body: PlanIn, me: User = Depends(buyers), db: Session = Depends(get_db)):
+    lock_purchasing(db)
     p = svc.plan(db, body.supplier_id, delivery_date=body.delivery_date, scenario_id=body.scenario_id, location_id=location_scope(me))
     o = svc.create_order(db, p, me)
     check_location(me, o.location_id)
@@ -97,6 +98,7 @@ class LinesIn(InputModel):
 
 @router.put("/orders/{oid}/lines", summary="Корректировка количеств (кратность, причина при отклонении > 30 %)")
 def edit_lines(oid: int, body: LinesIn, me: User = Depends(buyers), db: Session = Depends(get_db)):
+    lock_purchasing(db)
     o = svc.update_lines(db, _load(db, oid, me), [i.model_dump() for i in body.items], me)
     db.commit()
     return order_out(_load(db, o.id, me))
@@ -114,6 +116,7 @@ def action(oid: int, action: str, body: ActionIn | None = None,
     if me.role == "director" and action not in ("approve", "reject"):
         raise DomainError("Директор утверждает или возвращает заказы; остальное делает менеджер по закупкам",
                           status=403)
+    lock_purchasing(db)
     o = svc.transition(db, _load(db, oid, me), action, me, (body.comment if body else "").strip())
     db.commit()
     return order_out(_load(db, o.id, me))

@@ -2,6 +2,8 @@
 from datetime import datetime, timezone
 import json
 import logging
+import math
+import re
 import sys
 from time import perf_counter
 from uuid import uuid4
@@ -27,12 +29,49 @@ def configure_logging() -> None:
     logging.getLogger("httpx").setLevel(logging.WARNING)
 
 
+_EVENT_FIELDS = {
+    "service.started": {"component", "revision"},
+    "service.stopped": {"component"},
+    "http.request": {"component", "request_id", "method", "route", "status", "duration_ms", "error_type"},
+    "job.completed": {"component", "job", "duration_ms"},
+    "job.failed": {"component", "job", "duration_ms", "error_type"},
+    "job.audit_failed": {"component", "job", "error_type"},
+}
+
+
+def _safe_fields(event, fields):
+    safe = {}
+    for key in _EVENT_FIELDS[event]:
+        value = fields.get(key)
+        if key == "component" and value in ("api", "scheduler"):
+            safe[key] = value
+        elif key == "method" and isinstance(value, str) and value in METHODS | {"OTHER"}:
+            safe[key] = value
+        elif key == "status" and type(value) is int and 100 <= value <= 599:
+            safe[key] = value
+        elif key == "duration_ms" and type(value) in (float, int) and 0 <= value < 1e12 and math.isfinite(value):
+            safe[key] = value
+        elif isinstance(value, str):
+            pattern = {
+                "request_id": r"[a-f0-9]{32}",
+                "revision": r"[a-zA-Z0-9_.-]{1,80}",
+                "route": r"(?:\[unmatched\]|/[a-zA-Z0-9_{}:./-]{0,255})",
+                "job": r"[a-zA-Z_][a-zA-Z0-9_]{0,79}",
+                "error_type": r"[a-zA-Z_][a-zA-Z0-9_]{0,79}",
+            }.get(key)
+            if pattern and re.fullmatch(pattern, value):
+                safe[key] = value
+    return safe
+
+
 def emit(event: str, *, level: int = logging.INFO, **fields) -> None:
     """Вызывать только с заранее отобранными техническими полями, без сырых данных."""
+    if event not in _EVENT_FIELDS:
+        return
     LOG.log(level, json.dumps({
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
-        "service": SERVICE, "level": logging.getLevelName(level), "event": event, **fields,
-    }, ensure_ascii=False, separators=(",", ":")))
+        "service": SERVICE, "level": logging.getLevelName(level), "event": event, **_safe_fields(event, fields),
+    }, ensure_ascii=True, separators=(",", ":")))
 
 
 class OperationalLoggingMiddleware:

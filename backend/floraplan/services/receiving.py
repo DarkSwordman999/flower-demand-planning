@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 
 from .. import appsettings, audit
 from ..errors import DomainError
+from ..db import lock_purchasing
 from ..models import Batch, DiscrepancyAct, PurchaseOrder, User
 from . import inventory as inv
 from .numbering import next_number
@@ -13,6 +14,7 @@ from .numbering import next_number
 def receive(db: Session, o: PurchaseOrder, items: list[dict], user: User, day: date | None = None) -> dict:
     """items: [{line_id, received_qty, defect_qty, shelf_reduction_days, phyto_ok, quality}].
     Строки без данных считаются не поступившими."""
+    lock_purchasing(db)
     inv.lock_stock(db)
     db.refresh(o)
     day = day or date.today()

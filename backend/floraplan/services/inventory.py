@@ -198,6 +198,8 @@ def count(db: Session, items: list[dict], user: User, day: date | None = None) -
         b = db.get(Batch, it["batch_id"], populate_existing=True)
         if b is None:
             raise NotFound(f"Партия {it['batch_id']} не найдена")
+        if abs(b.qty - float(it["expected_qty"])) > 1e-9:
+            raise Conflict("Остаток партии изменился после начала инвентаризации; обновите данные и пересчитайте")
         fact = float(it["qty"])
         if fact < 0:
             raise DomainError("Фактическое количество не может быть отрицательным")

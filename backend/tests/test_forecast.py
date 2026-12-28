@@ -115,9 +115,10 @@ def test_failed_run_keeps_previous(session, monkeypatch):
     ref = reference(session)
     history.make(session, ref, T - timedelta(days=1), days=120, events=False)
     ok = fs.run(session, base=T - timedelta(days=1))
-    monkeypatch.setattr(fs, "compute", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("сбой")))
+    monkeypatch.setattr(fs, "compute", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("private-forecast-marker")))
     bad = fs.run(session, base=T)
     assert bad.status == "failed" and "предыдущий прогноз" in bad.message
+    assert "private-forecast-marker" not in bad.message
     assert fs.current_run(session).id == ok.id
 
 
@@ -193,3 +194,27 @@ def test_split_large_groups_keeps_all_series():
     assert len(parts) > 3 and max(len(p.series) for p in parts) <= 8
     assert sorted(x for p in parts for x in p.series) == sorted(list(range(50)) + list(range(7)) + list(range(3)))
     assert fs._split(jobs, 1) == jobs
+
+
+def test_concurrent_publish_has_one_active_model(client, login, session, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    reference(session)
+    score = {"auto": 0.30, "croston": 0.10, "holt_winters": 0.20}
+    monkeypatch.setattr(fs, "evaluate", lambda db, m, **k: {
+        "wape": score[m.algorithm], "bias": 0.0, "period": [T, T], "groups": {}})
+    h = login("analyst")
+    ids = [client.post("/api/forecast/models", headers=h, json={"algorithm": algo}).json()["id"]
+           for algo in ("croston", "holt_winters")]
+    barrier = Barrier(2)
+    def publish(mid):
+        barrier.wait(timeout=5)
+        return client.post(f"/api/forecast/models/{mid}/publish", headers=h)
+    with ThreadPoolExecutor(2) as pool:
+        results = [pool.submit(publish, mid) for mid in ids]
+        codes = [r.result(timeout=15).status_code for r in results]
+    assert codes[0] == 200 and codes[1] in (200, 400)
+    session.expire_all()
+    published = session.query(ForecastModel).filter_by(status="published").one()
+    assert published.algorithm == "croston"

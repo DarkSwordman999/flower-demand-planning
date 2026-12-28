@@ -9,7 +9,7 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from .. import audit
-from ..db import get_db, get_db_long
+from ..db import get_db, get_db_long, lock_forecast_model
 from ..errors import DomainError, NotFound
 from ..models import (ALGORITHMS, MODEL_STATUSES, DailySales, Forecast, ForecastModel, ForecastRun, Location, Product,
                       User, Weather)
@@ -155,7 +155,8 @@ def _js(ev: dict) -> dict:
 
 
 @router.post("/models", summary="Пересчитать параметры: новая версия-кандидат с оценкой на отложенном периоде")
-def create_model(body: ModelIn, me: User = Depends(analysts), db: Session = Depends(get_db_long)):
+def create_model(body: ModelIn, me: User = Depends(analysts), db: Session = Depends(get_db)):
+    lock_forecast_model(db)
     if body.algorithm not in ALGORITHMS:
         raise DomainError("Неизвестный алгоритм")
     ver = (db.query(func.max(ForecastModel.version)).scalar() or 0) + 1
@@ -173,7 +174,8 @@ def create_model(body: ModelIn, me: User = Depends(analysts), db: Session = Depe
 
 
 @router.post("/models/{mid}/publish", summary="Опубликовать версию (только если WAPE не хуже действующей)")
-def publish(mid: int, me: User = Depends(analysts), db: Session = Depends(get_db_long)):
+def publish(mid: int, me: User = Depends(analysts), db: Session = Depends(get_db)):
+    lock_forecast_model(db)
     m = db.get(ForecastModel, mid)
     if m is None:
         raise NotFound("Версия модели не найдена")

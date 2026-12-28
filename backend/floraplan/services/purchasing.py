@@ -17,6 +17,7 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session, joinedload
 
 from .. import appsettings, audit
+from ..db import lock_purchasing
 from ..errors import DomainError, NotFound
 from ..models import (Batch, DailySales, Forecast, HolidayScenario, Location, Product, PurchaseOrder,
                       PurchaseOrderLine, Supplier, SupplyCondition, User)
@@ -290,6 +291,7 @@ def _warehouse(db: Session) -> int:
 
 # ---------------------------------------------------------------- заказ поставщику
 def create_order(db: Session, p: dict, user: User) -> PurchaseOrder:
+    lock_purchasing(db)
     lines = [x for x in p["lines"] if x["ordered_qty"] > 0 or x["recommended_qty"] > 0]
     if not lines:
         raise DomainError("Заказывать нечего: рекомендуемые объёмы нулевые")
@@ -318,6 +320,8 @@ def recalc(o: PurchaseOrder) -> None:
 
 def update_lines(db: Session, o: PurchaseOrder, items: list[dict], user: User) -> PurchaseOrder:
     """Корректировка менеджером (П-7): кратность упаковки, причина при отклонении больше 30 % (С-10)."""
+    lock_purchasing(db)
+    db.refresh(o)
     if o.status != "draft":
         raise DomainError("Изменять можно только черновик заказа")
     limit = float(appsettings.get(db, "change_reason_pct"))
@@ -367,6 +371,8 @@ def order_xlsx(db: Session, o: PurchaseOrder) -> bytes:
 
 
 def transition(db: Session, o: PurchaseOrder, action: str, user: User, comment: str = "") -> PurchaseOrder:
+    lock_purchasing(db)
+    db.refresh(o)
     if action not in TRANSITIONS:
         raise DomainError("Неизвестное действие")
     allowed, target = TRANSITIONS[action]

@@ -50,6 +50,7 @@ class Settings(BaseSettings):
     smtp_password: str = ""
     smtp_from: str = "zakupki@floraplan.local"
     smtp_tls: bool = True
+    supplier_api_allowed_origins: str = ""  # deployment-controlled, exact HTTPS origins
 
     # погодный сервис Open-Meteo (координаты Тулы по умолчанию)
     weather_enabled: bool = True

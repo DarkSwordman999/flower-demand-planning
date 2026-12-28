@@ -10,6 +10,7 @@ from sqlalchemy import and_, func
 
 from .. import appsettings
 from ..db import get_db
+from ..sql_patterns import literal_contains
 from ..errors import NotFound
 from ..models import BATCH_STATES, Batch, Product, StockMove, User, WriteOff
 from ..security import check_location, location_scope, require
@@ -22,7 +23,7 @@ storekeepers = require("storekeeper")
 
 
 @router.get("/batches")
-def batches(location_id: int | None = None, product_id: int | None = None, state: str = "", q: str = "",
+def batches(location_id: int | None = None, product_id: int | None = None, state: str = "", q: str = Query("", max_length=200),
             only_active: bool = True, limit: int = Query(100, ge=1, le=100), offset: int = Query(0, ge=0, le=100000), _: User = Depends(viewers), db: Session = Depends(get_db)):
     today = date.today()
     exp = inv.expiring_days(db)
@@ -35,7 +36,7 @@ def batches(location_id: int | None = None, product_id: int | None = None, state
     if product_id:
         qry = qry.filter(Batch.product_id == product_id)
     if q:
-        qry = qry.join(Product).filter(Product.name.ilike(f"%{q}%") | Product.barcode.ilike(f"%{q}%"))
+        qry = qry.join(Product).filter(Product.name.ilike(literal_contains(q), escape="\\") | Product.barcode.ilike(literal_contains(q), escape="\\"))
     if state:
         available = Batch.qty > 1e-9
         valid = Batch.expiry_date >= today
@@ -201,7 +202,8 @@ def writeoff_act_xlsx(act: str, _: User = Depends(viewers), db: Session = Depend
 
 class CountItem(InputModel):
     batch_id: int
-    qty: float
+    qty: float = Field(ge=0)
+    expected_qty: float = Field(ge=0)
 
 
 class CountIn(InputModel):

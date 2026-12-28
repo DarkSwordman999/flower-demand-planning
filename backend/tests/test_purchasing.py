@@ -167,6 +167,9 @@ def test_send_order_through_supplier_api(client, login, session, ready, monkeypa
     """Р-4: способ отправки — адаптер у поставщика; заказ уходит JSON-ом в API поставщика."""
     import httpx
     from floraplan.services import supplier_send
+    from floraplan import outbound
+    monkeypatch.setattr(outbound.get_settings(), "supplier_api_allowed_origins", "https://supplier.example")
+    monkeypatch.setattr(outbound.socket, "getaddrinfo", lambda *a, **k: [(2, 1, 6, "", ("8.8.8.8", 443))])
     ref = ready
     hb = login("buyer")
     sup = client.get("/api/nsi/suppliers", headers=hb).json()
@@ -185,7 +188,8 @@ def test_send_order_through_supplier_api(client, login, session, ready, monkeypa
 
     calls = []
 
-    def fake_post(url, json, headers, timeout):
+    def fake_post(url, json, headers, timeout, *, follow_redirects, trust_env):
+        assert not follow_redirects and not trust_env
         calls.append((url, json, headers))
         if len(calls) == 1:
             raise httpx.ConnectError("нет связи")
@@ -261,3 +265,51 @@ def test_forecast_purchase_receive_and_sell_fefo(client, login, session, ready):
     session.expire_all()
     assert session.get(Batch, older.id).qty == 0
     assert session.get(Batch, moved[0]).qty == 1
+
+
+def test_concurrent_send_is_applied_once(client, login, session, ready, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+    from floraplan.services import supplier_send
+
+    calls = []
+    def send(db, order):
+        calls.append(order.id)
+        return "mock"
+    monkeypatch.setattr(supplier_send, "send", send)
+    headers = login("buyer")
+    o = client.post("/api/purchasing/orders", headers=headers, json={"supplier_id": ready.ru.id}).json()
+    oid = o["id"]
+    assert client.post(f"/api/purchasing/orders/{oid}/submit", headers=headers).json()["status"] == "approved"
+    barrier = Barrier(2)
+
+    def dispatch():
+        barrier.wait(timeout=5)
+        return client.post(f"/api/purchasing/orders/{oid}/send", headers=headers)
+
+    with ThreadPoolExecutor(2) as pool:
+        a, b = [pool.submit(dispatch) for _ in range(2)]
+        codes = sorted([a.result(timeout=15).status_code, b.result(timeout=15).status_code])
+    assert codes == [200, 400] and calls == [oid]
+
+
+def test_concurrent_submissions_respect_weekly_budget(client, login, session, ready):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    h = login("buyer")
+    drafts = [client.post("/api/purchasing/orders", headers=h,
+                          json={"supplier_id": ready.ru.id}).json() for _ in range(2)]
+    assert len({d["number"] for d in drafts}) == 2
+    assert min(d["total"] for d in drafts) > 0
+    appsettings.set_many(session, {"weekly_budget": max(d["total"] for d in drafts)})
+    session.commit()
+    barrier = Barrier(2)
+    def submit(oid):
+        barrier.wait(timeout=5)
+        return client.post(f"/api/purchasing/orders/{oid}/submit", headers=h)
+    with ThreadPoolExecutor(2) as pool:
+        responses = [pool.submit(submit, d["id"]) for d in drafts]
+        results = [f.result(timeout=15) for f in responses]
+    assert all(r.status_code == 200 for r in results)
+    assert sorted(r.json()["status"] for r in results) == ["approval", "approved"]

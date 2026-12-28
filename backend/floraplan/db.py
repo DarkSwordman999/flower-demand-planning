@@ -2,7 +2,7 @@
 from collections.abc import Iterator
 
 from fastapi import Request
-from sqlalchemy import create_engine, event
+from sqlalchemy import create_engine, event, text
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from .config import get_settings
@@ -17,11 +17,12 @@ _SessionLocal: sessionmaker | None = None
 
 
 def make_engine(url: str):
-    kw = {"pool_pre_ping": True}
+    kw = {"pool_pre_ping": True, "hide_parameters": True}
     if url.startswith("sqlite"):
         kw["connect_args"] = {"check_same_thread": False, "timeout": 30}
     elif url.startswith("postgresql"):
-        kw.update(connect_args={"connect_timeout": 10, "options": f"-c statement_timeout={get_settings().statement_timeout_ms} -c lock_timeout=5000"}, pool_timeout=10)
+        kw.update(connect_args={"connect_timeout": 10, "options": f"-c statement_timeout={get_settings().statement_timeout_ms} -c lock_timeout=5000 -c search_path=pg_catalog,public,pg_temp"}, pool_timeout=10, pool_size=5, max_overflow=5, pool_recycle=900,
+                  pool_reset_on_return="rollback")
     eng = create_engine(url, **kw)
     if url.startswith("sqlite"):
         @event.listens_for(eng, "connect")
@@ -46,6 +47,25 @@ def make_engine(url: str):
             elif mode == "deferred":
                 conn.exec_driver_sql("BEGIN")
     return eng
+
+
+def lock_purchasing(db: Session) -> None:
+    """Serialize PO numbering, budget decisions and same-order state changes.
+
+    PostgreSQL transactional lock; SQLite write routes use BEGIN IMMEDIATE.
+    When stock is involved, acquire this lock before the inventory lock.
+    """
+    if db.get_bind().dialect.name == "postgresql":
+        db.execute(text("SELECT pg_advisory_xact_lock(174931, 2)"))
+
+
+def lock_forecast_model(db: Session) -> None:
+    """Serialize model version allocation/publication and start-of-run snapshot."""
+    if db.get_bind().dialect.name == "postgresql":
+        db.execute(text("SELECT pg_advisory_xact_lock(174931, 3)"))
+    elif not db.in_transaction():
+        # Lock only the short capture/insert transaction for forecast runs.
+        db.connection(execution_options={"sqlite_tx": "immediate"})
 
 
 def configure(url: str | None = None) -> None:

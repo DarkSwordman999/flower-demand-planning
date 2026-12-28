@@ -38,6 +38,7 @@ services:
       FLORAPLAN_SMTP_USER: ${SMTP_USER:-}
       FLORAPLAN_SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       FLORAPLAN_SMTP_FROM: ${SMTP_FROM:-zakupki@floraplan.local}
+      FLORAPLAN_SUPPLIER_API_ALLOWED_ORIGINS: ${SUPPLIER_API_ALLOWED_ORIGINS:-}
       FLORAPLAN_SHOP_WEBHOOK_URL: ${SHOP_WEBHOOK_URL:-}
       FLORAPLAN_SCHEDULER_ENABLED: "false"
       # Only the private Docker ingress can reach api:8000; nginx overwrites forwarded headers.

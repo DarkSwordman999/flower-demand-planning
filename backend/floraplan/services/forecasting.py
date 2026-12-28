@@ -23,6 +23,7 @@ from sqlalchemy import delete, insert
 from sqlalchemy.orm import Session
 
 from .. import appsettings, audit
+from ..db import lock_forecast_model
 from ..config import get_settings
 from ..errors import DomainError
 from ..models import (CalendarEvent, DailySales, Forecast, ForecastModel, ForecastRun, Location, Product,
@@ -301,6 +302,7 @@ def run(db: Session, base: date | None = None, trigger: str = "manual", user=Non
     """Расчёт и сохранение прогноза (ежедневно в 03:00 или по запросу). При ошибке остаётся предыдущий
     прогноз, аналитик видит предупреждение в журнале (ПР 7-8, поток 4а)."""
     base = base or date.today()
+    lock_forecast_model(db)
     model = published_model(db)
     h = int(appsettings.get(db, "forecast_horizon"))
     r = ForecastRun(base_date=base, model_id=model.id, trigger=trigger, started_at=datetime.now())
@@ -322,7 +324,7 @@ def run(db: Session, base: date | None = None, trigger: str = "manual", user=Non
         db.rollback()
         r = db.get(ForecastRun, r.id)
         r.status = "failed"
-        r.message = f"ошибка расчёта, действует предыдущий прогноз: {e}"
+        r.message = f"ошибка расчёта, действует предыдущий прогноз ({type(e).__name__})"
         audit.integration(db, "forecast", r.message, status="error")
     r.finished_at = datetime.now()
     audit.log(db, user, "Расчёт прогноза спроса", "forecast_run", r.id, r.message)

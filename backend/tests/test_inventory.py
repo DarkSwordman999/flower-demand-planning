@@ -94,7 +94,7 @@ def test_api_stock_writeoff_act_and_count(client, login, session):
     x = client.get(f"/api/inventory/writeoffs/{act}/xlsx", headers=h)
     assert x.status_code == 200 and x.content[:2] == b"PK"
 
-    r = client.post("/api/inventory/count", headers=h, json={"items": [{"batch_id": late.id, "qty": 28}]})
+    r = client.post("/api/inventory/count", headers=h, json={"items": [{"batch_id": late.id, "qty": 28, "expected_qty": 30}]})
     assert r.json()["differences"][0]["diff"] == -2
     session.expire_all()
     assert session.get(Batch, late.id).qty == 28
@@ -116,3 +116,42 @@ def test_api_transfer(client, login, session):
     r = client.post("/api/inventory/transfer", headers=h, json={"product_id": ref.rose.id, "from_location_id": ref.wh.id,
                                                                  "to_location_id": ref.wh.id, "qty": 1})
     assert r.status_code == 400
+
+
+def test_stale_inventory_count_does_not_restore_sold_stock(client, login, session):
+    ref = reference(session)
+    u, _, late, _ = _batches(session, ref)
+    bid = late.id
+    inv.consume(session, ref.rose.id, ref.salon.id, 5, T, "sale", user=u, batch_id=bid)
+    session.commit()
+    h = login("storekeeper")
+    stale = client.post("/api/inventory/count", headers=h, json={"items": [
+        {"batch_id": bid, "qty": 30, "expected_qty": 30}]})
+    assert stale.status_code == 409
+    session.expire_all()
+    assert session.get(Batch, bid).qty == 25
+    assert client.post("/api/inventory/count", headers=h, json={"items": [
+        {"batch_id": bid, "qty": 25, "expected_qty": 25}]}).status_code == 200
+
+
+def test_concurrent_transfers_do_not_overspend_source(client, login, session):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    ref = reference(session)
+    _, _, _, wh = _batches(session, ref)
+    bid = wh.id
+    h = login("storekeeper")
+    body = {"product_id": ref.rose.id, "from_location_id": ref.wh.id,
+            "to_location_id": ref.online.id, "qty": 70}
+    barrier = Barrier(2)
+    def transfer():
+        barrier.wait(timeout=5)
+        return client.post("/api/inventory/transfer", headers=h, json=body)
+    with ThreadPoolExecutor(2) as pool:
+        a, b = [pool.submit(transfer) for _ in range(2)]
+        codes = sorted([a.result(timeout=15).status_code, b.result(timeout=15).status_code])
+    assert codes == [200, 400]
+    session.expire_all()
+    assert session.get(Batch, bid).qty == 30
+    assert session.query(Batch).filter_by(parent_id=bid).one().qty == 70

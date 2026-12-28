@@ -213,7 +213,7 @@ function CountModal({ open, batches, onClose }: { open: boolean; batches: any[];
   const { busy, run } = useAction();
   const submit = async () => {
     const v = await form.validateFields();
-    const r = await run(() => api.post("/api/inventory/count", { items: batches.map((b) => ({ batch_id: b.id, qty: v[`q${b.id}`] })) }));
+    const r = await run(() => api.post("/api/inventory/count", { items: batches.map((b) => ({ batch_id: b.id, qty: v[`q${b.id}`], expected_qty: b.qty })) }));
     if (r) {
       Modal.info({ title: "Инвентаризация проведена", content: `Расхождений: ${r.differences.length}` });
       onClose(true);

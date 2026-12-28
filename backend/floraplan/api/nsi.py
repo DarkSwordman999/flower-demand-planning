@@ -3,7 +3,7 @@ from base64 import b64decode
 from binascii import Error as Base64Error
 from datetime import date
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from ..request_limits import InputModel
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy.exc import IntegrityError
@@ -11,10 +11,12 @@ from sqlalchemy.orm import Session
 
 from .. import audit
 from ..db import get_db
+from ..sql_patterns import literal_contains
 from ..models import (LOCATION_TYPES, CalendarEvent, HolidayScenario, Location, Product, ProductGroup, Supplier,
                       SupplyCondition, User, WriteOffReason)
 from ..security import require
 from ..services import supplier_send
+from ..outbound import DestinationError, validate_supplier_url
 
 router = APIRouter(prefix="/api/nsi", tags=["НСИ"])
 anyone = require()
@@ -107,12 +109,12 @@ def product_out(p: Product) -> dict:
 
 
 @router.get("/products")
-def products(q: str = "", group_id: int | None = None, active: bool | None = None,
+def products(q: str = Query("", max_length=200), group_id: int | None = None, active: bool | None = None,
              _: User = Depends(anyone), db: Session = Depends(get_db)):
     qry = db.query(Product)
     if q:
-        like = f"%{q}%"
-        qry = qry.filter(Product.name.ilike(like) | Product.barcode.ilike(like) | Product.variety.ilike(like))
+        like = literal_contains(q)
+        qry = qry.filter(Product.name.ilike(like, escape="\\") | Product.barcode.ilike(like, escape="\\") | Product.variety.ilike(like, escape="\\"))
     if group_id:
         qry = qry.filter(Product.group_id == group_id)
     if active is not None:
@@ -181,8 +183,11 @@ def _supplier_check(body: SupplierIn) -> None:
         raise HTTPException(400, "Дни заказа: номера дней недели через запятую, 0 — понедельник")
     if body.order_method not in supplier_send.ADAPTERS:
         raise HTTPException(400, "Неизвестный способ отправки заказа")
-    if body.order_method == "api" and not body.order_url.startswith(("http://", "https://")):
-        raise HTTPException(400, "Для отправки через API укажите адрес http(s)://…")
+    if body.order_method == "api":
+        try:
+            validate_supplier_url(body.order_url)
+        except DestinationError:
+            raise HTTPException(400, "Адрес API поставщика не разрешён политикой безопасности") from None
 
 
 def _supplier_fields(body: SupplierIn) -> dict:

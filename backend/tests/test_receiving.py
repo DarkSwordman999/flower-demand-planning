@@ -92,3 +92,26 @@ def test_only_in_transit_and_validation(client, login, session, ref):
     assert r.status_code == 400
     assert client.post(f"/api/receiving/orders/{o2.id}", headers=login("buyer"),
                        json={"items": []}).status_code == 403
+
+
+def test_concurrent_receive_is_applied_once(client, login, session, ref):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    o = _order(session, ref.ru, [(ref.chr, 10, 55)])
+    oid, lid = o.id, o.lines[0].id
+    headers = login("storekeeper")
+    barrier = Barrier(2)
+
+    def receive():
+        barrier.wait(timeout=5)
+        return client.post(f"/api/receiving/orders/{oid}", headers=headers,
+                           json={"items": [{"line_id": lid, "received_qty": 10}]})
+
+    with ThreadPoolExecutor(2) as pool:
+        a, b = [pool.submit(receive) for _ in range(2)]
+        codes = sorted([a.result(timeout=15).status_code, b.result(timeout=15).status_code])
+    assert codes == [200, 400]
+    session.expire_all()
+    assert session.query(Batch).filter_by(order_line_id=lid).count() == 1
+    assert session.query(Batch).filter_by(order_line_id=lid).one().qty == 10

@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from .. import appsettings, audit
 from ..db import get_db
+from ..sql_patterns import literal_contains
 from ..models import ROLES, AuditLog, IntegrationLog, Location, OnlineOrder, SalesChannel, User
 from ..security import hash_password, require
 from ..services import shop
@@ -82,7 +83,7 @@ def update_user(user_id: int, body: UserIn, me: User = Depends(admin_only), db: 
 
 @operations.get("/audit")
 @router.get("/audit")
-def audit_log(date_from: date | None = None, date_to: date | None = None, q: str = "", limit: int = Query(100, ge=1, le=100), offset: int = Query(0, ge=0, le=100000),
+def audit_log(date_from: date | None = None, date_to: date | None = None, q: str = Query("", max_length=200), limit: int = Query(100, ge=1, le=100), offset: int = Query(0, ge=0, le=100000),
               _: User = Depends(require("director")), db: Session = Depends(get_db)):
     qry = db.query(AuditLog)
     if date_from:
@@ -90,8 +91,8 @@ def audit_log(date_from: date | None = None, date_to: date | None = None, q: str
     if date_to:
         qry = qry.filter(AuditLog.ts <= datetime.combine(date_to, time.max))
     if q:
-        like = f"%{q}%"
-        qry = qry.filter((AuditLog.action.ilike(like)) | (AuditLog.details.ilike(like)) | (AuditLog.user_login.ilike(like)))
+        like = literal_contains(q)
+        qry = qry.filter((AuditLog.action.ilike(like, escape="\\")) | (AuditLog.details.ilike(like, escape="\\")) | (AuditLog.user_login.ilike(like, escape="\\")))
     rows = qry.order_by(AuditLog.ts.desc()).offset(offset).limit(limit).all()
     return [{"id": r.id, "ts": r.ts, "user": r.user_login, "action": r.action, "entity": r.entity,
              "entity_id": r.entity_id, "details": r.details} for r in rows]

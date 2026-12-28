@@ -75,3 +75,16 @@ def test_scheduler_failure_no_exception_content(session, events):
     assert failures and failures[-1]["job"] == "bad_job"
     assert failures[-1]["error_type"] == "RuntimeError"
     assert "private-scheduler-marker" not in json.dumps(events)
+
+
+def test_emit_drops_unapproved_fields_and_controls(events):
+    from floraplan.operational_logging import emit
+    emit("http.request", component="api", status=200, method="GET",
+         route="/foo\r\nsecret", bad_secret="marker", token="marker",
+         duration_ms=1.2, request_id="not-an-id", error_type="bad\nmarker")
+    emit("invalid\nmarker", password="marker")
+    assert len(events) == 1
+    assert events[0]["status"] == 200 and events[0]["duration_ms"] == 1.2
+    assert "marker" not in json.dumps(events) and "secret" not in json.dumps(events)
+    assert set(events[0]) == {"timestamp", "service", "level", "event", "component",
+                              "status", "method", "duration_ms"}

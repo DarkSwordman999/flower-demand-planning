@@ -1,0 +1,283 @@
+{
+  "budget_cents": 9800,
+  "minimum_order_cents": 6000,
+  "allow_empty_order": false,
+  "skus": [
+    {
+      "sku_id": "TECH-01",
+      "pack_units": 2,
+      "unit_cost_cents": 20,
+      "shortage_cost_cents": 45,
+      "excess_cost_cents": 12,
+      "sellable_days_at_receipt": 4,
+      "max_units_before_expiry": 35,
+      "scenarios": [
+        {
+          "demand_units": 5,
+          "probability_bps": 2000
+        },
+        {
+          "demand_units": 9,
+          "probability_bps": 5000
+        },
+        {
+          "demand_units": 17,
+          "probability_bps": 3000
+        }
+      ]
+    },
+    {
+      "sku_id": "TECH-02",
+      "pack_units": 3,
+      "unit_cost_cents": 23,
+      "shortage_cost_cents": 50,
+      "excess_cost_cents": 14,
+      "sellable_days_at_receipt": 5,
+      "max_units_before_expiry": 37,
+      "scenarios": [
+        {
+          "demand_units": 7,
+          "probability_bps": 2000
+        },
+        {
+          "demand_units": 11,
+          "probability_bps": 5000
+        },
+        {
+          "demand_units": 19,
+          "probability_bps": 3000
+        }
+      ]
+    },
+    {
+      "sku_id": "TECH-03",
+      "pack_units": 4,
+      "unit_cost_cents": 26,
+      "shortage_cost_cents": 55,
+      "excess_cost_cents": 16,
+      "sellable_days_at_receipt": 6,
+      "max_units_before_expiry": 39,
+      "scenarios": [
+        {
+          "demand_units": 9,
+          "probability_bps": 2000
+        },
+        {
+          "demand_units": 13,
+          "probability_bps": 5000
+        },
+        {
+          "demand_units": 21,
+          "probability_bps": 3000
+        }
+      ]
+    },
+    {
+      "sku_id": "TECH-04",
+      "pack_units": 5,
+      "unit_cost_cents": 29,
+      "shortage_cost_cents": 60,
+      "excess_cost_cents": 18,
+      "sellable_days_at_receipt": 7,
+      "max_units_before_expiry": 41,
+      "scenarios": [
+        {
+          "demand_units": 11,
+          "probability_bps": 2000
+        },
+        {
+          "demand_units": 15,
+          "probability_bps": 5000
+        },
+        {
+          "demand_units": 23,
+          "probability_bps": 3000
+        }
+      ]
+    },
+    {
+      "sku_id": "TECH-05",
+      "pack_units": 2,
+      "unit_cost_cents": 32,
+      "shortage_cost_cents": 65,
+      "excess_cost_cents": 20,
+      "sellable_days_at_receipt": 4,
+      "max_units_before_expiry": 43,
+      "scenarios": [
+        {
+          "demand_units": 13,
+          "probability_bps": 2000
+        },
+        {
+          "demand_units": 17,
+          "probability_bps": 5000
+        },
+        {
+          "demand_units": 25,
+          "probability_bps": 3000
+        }
+      ]
+    },
+    {
+      "sku_id": "TECH-06",
+      "pack_units": 3,
+      "unit_cost_cents": 35,
+      "shortage_cost_cents": 70,
+      "excess_cost_cents": 22,
+      "sellable_days_at_receipt": 5,
+      "max_units_before_expiry": 45,
+      "scenarios": [
+        {
+          "demand_units": 15,
+          "probability_bps": 2000
+        },
+        {
+          "demand_units": 19,
+          "probability_bps": 5000
+        },
+        {
+          "demand_units": 27,
+          "probability_bps": 3000
+        }
+      ]
+    },
+    {
+      "sku_id": "TECH-07",
+      "pack_units": 4,
+      "unit_cost_cents": 38,
+      "shortage_cost_cents": 75,
+      "excess_cost_cents": 24,
+      "sellable_days_at_receipt": 6,
+      "max_units_before_expiry": 47,
+      "scenarios": [
+        {
+          "demand_units": 17,
+          "probability_bps": 2000
+        },
+        {
+          "demand_units": 21,
+          "probability_bps": 5000
+        },
+        {
+          "demand_units": 29,
+          "probability_bps": 3000
+        }
+      ]
+    },
+    {
+      "sku_id": "TECH-08",
+      "pack_units": 5,
+      "unit_cost_cents": 41,
+      "shortage_cost_cents": 80,
+      "excess_cost_cents": 26,
+      "sellable_days_at_receipt": 7,
+      "max_units_before_expiry": 49,
+      "scenarios": [
+        {
+          "demand_units": 19,
+          "probability_bps": 2000
+        },
+        {
+          "demand_units": 23,
+          "probability_bps": 5000
+        },
+        {
+          "demand_units": 31,
+          "probability_bps": 3000
+        }
+      ]
+    },
+    {
+      "sku_id": "TECH-09",
+      "pack_units": 2,
+      "unit_cost_cents": 44,
+      "shortage_cost_cents": 85,
+      "excess_cost_cents": 28,
+      "sellable_days_at_receipt": 4,
+      "max_units_before_expiry": 51,
+      "scenarios": [
+        {
+          "demand_units": 21,
+          "probability_bps": 2000
+        },
+        {
+          "demand_units": 25,
+          "probability_bps": 5000
+        },
+        {
+          "demand_units": 33,
+          "probability_bps": 3000
+        }
+      ]
+    },
+    {
+      "sku_id": "TECH-10",
+      "pack_units": 3,
+      "unit_cost_cents": 47,
+      "shortage_cost_cents": 90,
+      "excess_cost_cents": 30,
+      "sellable_days_at_receipt": 5,
+      "max_units_before_expiry": 53,
+      "scenarios": [
+        {
+          "demand_units": 23,
+          "probability_bps": 2000
+        },
+        {
+          "demand_units": 27,
+          "probability_bps": 5000
+        },
+        {
+          "demand_units": 35,
+          "probability_bps": 3000
+        }
+      ]
+    },
+    {
+      "sku_id": "TECH-11",
+      "pack_units": 4,
+      "unit_cost_cents": 50,
+      "shortage_cost_cents": 95,
+      "excess_cost_cents": 32,
+      "sellable_days_at_receipt": 6,
+      "max_units_before_expiry": 55,
+      "scenarios": [
+        {
+          "demand_units": 25,
+          "probability_bps": 2000
+        },
+        {
+          "demand_units": 29,
+          "probability_bps": 5000
+        },
+        {
+          "demand_units": 37,
+          "probability_bps": 3000
+        }
+      ]
+    },
+    {
+      "sku_id": "TECH-12",
+      "pack_units": 5,
+      "unit_cost_cents": 53,
+      "shortage_cost_cents": 100,
+      "excess_cost_cents": 34,
+      "sellable_days_at_receipt": 7,
+      "max_units_before_expiry": 57,
+      "scenarios": [
+        {
+          "demand_units": 27,
+          "probability_bps": 2000
+        },
+        {
+          "demand_units": 31,
+          "probability_bps": 5000
+        },
+        {
+          "demand_units": 39,
+          "probability_bps": 3000
+        }
+      ]
+    }
+  ]
+}

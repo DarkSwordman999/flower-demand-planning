@@ -1,0 +1,148 @@
+{
+  "scope": "offline software runtime only; not business efficacy",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux",
+    "logical_cpus": 9
+  },
+  "workers": 4,
+  "repeats": 9,
+  "exact_result_equivalence": true,
+  "result": {
+    "status": "optimal",
+    "reason": "minimum exact expected loss",
+    "spend_cents": 9786,
+    "loss_cents_bps": 24851000,
+    "lines": [
+      {
+        "sku_id": "TECH-01",
+        "units": 8,
+        "packs": 4,
+        "spend_cents": 160,
+        "loss_cents_bps": 1512000,
+        "max_full_pack_units": 34
+      },
+      {
+        "sku_id": "TECH-02",
+        "units": 12,
+        "packs": 4,
+        "spend_cents": 276,
+        "loss_cents_bps": 1260000,
+        "max_full_pack_units": 36
+      },
+      {
+        "sku_id": "TECH-03",
+        "units": 16,
+        "packs": 4,
+        "spend_cents": 416,
+        "loss_cents_bps": 1289000,
+        "max_full_pack_units": 36
+      },
+      {
+        "sku_id": "TECH-04",
+        "units": 15,
+        "packs": 3,
+        "spend_cents": 435,
+        "loss_cents_bps": 1584000,
+        "max_full_pack_units": 40
+      },
+      {
+        "sku_id": "TECH-05",
+        "units": 18,
+        "packs": 9,
+        "spend_cents": 576,
+        "loss_cents_bps": 1665000,
+        "max_full_pack_units": 42
+      },
+      {
+        "sku_id": "TECH-06",
+        "units": 21,
+        "packs": 7,
+        "spend_cents": 735,
+        "loss_cents_bps": 1744000,
+        "max_full_pack_units": 45
+      },
+      {
+        "sku_id": "TECH-07",
+        "units": 20,
+        "packs": 5,
+        "spend_cents": 760,
+        "loss_cents_bps": 2544000,
+        "max_full_pack_units": 44
+      },
+      {
+        "sku_id": "TECH-08",
+        "units": 25,
+        "packs": 5,
+        "spend_cents": 1025,
+        "loss_cents_bps": 2012000,
+        "max_full_pack_units": 45
+      },
+      {
+        "sku_id": "TECH-09",
+        "units": 26,
+        "packs": 13,
+        "spend_cents": 1144,
+        "loss_cents_bps": 2205000,
+        "max_full_pack_units": 50
+      },
+      {
+        "sku_id": "TECH-10",
+        "units": 27,
+        "packs": 9,
+        "spend_cents": 1269,
+        "loss_cents_bps": 2400000,
+        "max_full_pack_units": 51
+      },
+      {
+        "sku_id": "TECH-11",
+        "units": 28,
+        "packs": 7,
+        "spend_cents": 1400,
+        "loss_cents_bps": 3232000,
+        "max_full_pack_units": 52
+      },
+      {
+        "sku_id": "TECH-12",
+        "units": 30,
+        "packs": 6,
+        "spend_cents": 1590,
+        "loss_cents_bps": 3404000,
+        "max_full_pack_units": 55
+      }
+    ],
+    "peak_states": 9591,
+    "transitions": 897736,
+    "options": 180,
+    "probability_denominator": 10000
+  },
+  "seconds": {
+    "sequential": [
+      0.3193682619998981,
+      0.22860497400006352,
+      0.2382925259998956,
+      0.22745679499985272,
+      0.28739149500006533,
+      0.2847940220003693,
+      0.3147253410002122,
+      0.24028776400018614,
+      0.23138375600001382
+    ],
+    "parallel": [
+      0.27141209899991736,
+      0.2520270999998502,
+      0.23096101300006922,
+      0.23609539200015206,
+      0.24708281899984286,
+      0.2619367809998039,
+      0.3376512130002993,
+      0.28258630600021206,
+      0.22936992099994313
+    ]
+  },
+  "median_seconds": {
+    "sequential": 0.24028776400018614,
+    "parallel": 0.2520270999998502
+  },
+  "speedup": 0.9534203424962195
+}

@@ -1,0 +1,23 @@
+name: Supplier order research
+on:
+  push:
+    paths: ['research/ml/supplier_optimizer.py', 'research/ml/tests/test_supplier_optimizer.py', 'research/docs/fixtures/supplier_optimizer_technical.json', '.github/workflows/supplier-optimizer.yml']
+  pull_request:
+    paths: ['research/ml/supplier_optimizer.py', 'research/ml/tests/test_supplier_optimizer.py', 'research/docs/fixtures/supplier_optimizer_technical.json', '.github/workflows/supplier-optimizer.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: research
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m unittest ml.tests.test_supplier_optimizer -v
+      - run: python -m ml.supplier_optimizer --input docs/fixtures/supplier_optimizer_technical.json --workers 2

@@ -254,7 +254,7 @@ def _map(fn, jobs: list, workers: int):
         with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context("spawn")) as ex:
             return list(ex.map(fn, jobs))
     except (OSError, BrokenProcessPool) as e:   # процессы недоступны — считаем в одном
-        log.warning("параллельный расчёт прогноза недоступен (%s), расчёт в одном процессе", e)
+        log.warning("параллельный расчёт прогноза недоступен (%s), расчёт в одном процессе", type(e).__name__)
         return map(fn, jobs)
 
 

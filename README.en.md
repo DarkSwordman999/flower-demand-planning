@@ -110,3 +110,7 @@ See the [design documentation](reports/README.md) for requirements, process mode
 ## License
 
 [Noncommercial use only](LICENSE). Personal study, education and research are permitted. Commercial use requires an agreement with the author. The software is provided as is, without warranty.
+
+### Operational logging
+
+Structured API and scheduler events, request IDs and privacy-safe route templates: [format and verification (Russian)](docs/LOGGING.md).

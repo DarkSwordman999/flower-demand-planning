@@ -1,6 +1,7 @@
 """Планировщик задач (ПР 7-8, компонент scheduler): прогноз в 03:00 (С-6), чеки «1С» ежечасно (С-5),
 погода, выгрузка остатков на сайт (С-14), резервная копия (Н-1)."""
 import logging
+from time import perf_counter
 from datetime import datetime
 
 import httpx
@@ -11,6 +12,7 @@ from apscheduler.triggers.interval import IntervalTrigger
 
 from . import appsettings, audit, db
 from .config import get_settings
+from .operational_logging import configure_logging, emit
 
 log = logging.getLogger("floraplan.scheduler")
 
@@ -18,17 +20,26 @@ log = logging.getLogger("floraplan.scheduler")
 def _job(name: str, mode: str = "immediate"):
     def wrap(fn):
         def run():
+            begun = perf_counter()
             s = db.session(mode)
             try:
                 msg = fn(s)
                 if msg:
                     audit.integration(s, "scheduler", f"{name}: {msg}")
                 s.commit()
+                emit("job.completed", component="scheduler", job=fn.__name__,
+                     duration_ms=round((perf_counter() - begun) * 1000, 3))
             except Exception as e:  # задача не должна ронять планировщик
                 s.rollback()
-                audit.integration(s, "scheduler", f"{name}: ошибка {e}", status="error")
-                s.commit()
-                log.exception(name)
+                emit("job.failed", level=logging.ERROR, component="scheduler", job=fn.__name__,
+                     error_type=type(e).__name__, duration_ms=round((perf_counter() - begun) * 1000, 3))
+                try:
+                    audit.integration(s, "scheduler", f"{name}: ошибка {type(e).__name__}", status="error")
+                    s.commit()
+                except Exception as audit_error:
+                    s.rollback()
+                    emit("job.audit_failed", level=logging.ERROR, component="scheduler", job=fn.__name__,
+                         error_type=type(audit_error).__name__)
             finally:
                 s.close()
         run.__name__ = name
@@ -91,8 +102,9 @@ def sync_forecast_hour(sched) -> None:
     (и в отдельном процессе-планировщике, который не знает о запросах к API)."""
     try:
         hour = _forecast_hour()
-    except Exception:  # БД недоступна — проверим в следующий раз
-        log.exception("час расчёта прогноза")
+    except Exception as e:  # БД недоступна — проверим в следующий раз
+        emit("job.failed", level=logging.ERROR, component="scheduler", job="sync_forecast_hour",
+             error_type=type(e).__name__)
         return
     job = sched.get_job("forecast")
     current = next((str(f) for f in getattr(job.trigger, "fields", []) if f.name == "hour"), None) if job else None
@@ -118,6 +130,7 @@ def _add_jobs(sched) -> None:
 
 def start(paused: bool = False) -> BackgroundScheduler:
     """Планировщик внутри веб-сервера (однопользовательская установка, Windows-версия)."""
+    configure_logging()
     sched = BackgroundScheduler(timezone=get_settings().timezone)
     _add_jobs(sched)
     sched.start(paused=paused)
@@ -126,8 +139,8 @@ def start(paused: bool = False) -> BackgroundScheduler:
 
 def run_forever() -> None:
     """Отдельный процесс-планировщик (docker-compose, сервис scheduler)."""
-    logging.basicConfig(level=logging.INFO)
+    configure_logging()
     sched = BlockingScheduler(timezone=get_settings().timezone)
     _add_jobs(sched)
-    log.info("планировщик запущен: %s", ", ".join(j.id for j in sched.get_jobs()))
+    emit("service.started", component="scheduler")
     sched.start()

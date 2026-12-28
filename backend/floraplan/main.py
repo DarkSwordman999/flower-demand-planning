@@ -15,6 +15,7 @@ from .errors import DomainError
 from .http_security import SecurityHeadersMiddleware, swagger_response, revision, HSTS
 from .rate_limit import RateLimitMiddleware
 from .login_limit import LoginLimiter
+from .operational_logging import OperationalLoggingMiddleware, configure_logging, emit
 
 STATIC = Path(__file__).resolve().parent / "static"
 
@@ -28,15 +29,20 @@ def _routers():
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    configure_logging()
     s = get_settings()
     s.ensure_dirs()
     app.state.scheduler = None
     if s.scheduler_enabled:
         from .scheduler import start
         app.state.scheduler = start()
-    yield
-    if app.state.scheduler is not None:
-        app.state.scheduler.shutdown(wait=False)
+    emit("service.started", component="api", revision=revision())
+    try:
+        yield
+    finally:
+        if app.state.scheduler is not None:
+            app.state.scheduler.shutdown(wait=False)
+        emit("service.stopped", component="api")
 
 
 def create_app() -> FastAPI:
@@ -54,7 +60,7 @@ def create_app() -> FastAPI:
 
     if s.cors_origins:
         app.add_middleware(CORSMiddleware, allow_origins=[o.strip() for o in s.cors_origins.split(",")],
-                           allow_methods=["*"], allow_headers=["*"])
+                           allow_methods=["*"], allow_headers=["*"], expose_headers=["X-Request-ID"])
 
     app.add_middleware(RequestLimitsMiddleware)
     app.add_middleware(RateLimitMiddleware, namespace="floraplan", enabled=s.rate_limit_enabled,
@@ -78,6 +84,8 @@ def create_app() -> FastAPI:
     @app.exception_handler(DomainError)
     async def _domain(_: Request, exc: DomainError):
         return JSONResponse(status_code=exc.status, content={"detail": exc.message, **exc.data})
+
+    app.add_middleware(OperationalLoggingMiddleware, error_response=_unexpected)
 
     for r in _routers():
         app.include_router(r)

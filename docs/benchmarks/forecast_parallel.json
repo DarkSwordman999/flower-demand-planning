@@ -1,0 +1,191 @@
+{
+  "source": "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+  "sha256": "2ae94957f15feec37abc59a2269360dbb4a137748bf0fcfac99eae69d6704a52",
+  "observations_per_series": 120,
+  "horizon": 14,
+  "workers": 4,
+  "repeats": 3,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "logical_cpus": 9,
+  "numpy": "2.1.3",
+  "psutil": "7.0.0",
+  "rss_method": "25ms sampled parent+child RSS sum, shared pages may be counted multiple times; not PSS",
+  "scope": "kernel-only; ordered market trading observations; not a forecast accuracy study",
+  "measurements": [
+    {
+      "series": 25,
+      "forecast_rows": 350,
+      "exact_output_equal": true,
+      "modes": {
+        "sequential": {
+          "seconds": [
+            0.18008237499998359,
+            0.19291206900015823,
+            0.14437521900026695
+          ],
+          "median_s": 0.18008237499998359,
+          "series_per_second": 138.82535700677136,
+          "speedup": 1.0,
+          "peak_rss_mib": [
+            187.74609375,
+            199.515625,
+            199.51953125
+          ],
+          "warmup_s": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "threads": {
+          "seconds": [
+            0.18689341700019213,
+            0.1738556250002148,
+            0.14616844500005755
+          ],
+          "median_s": 0.1738556250002148,
+          "series_per_second": 143.79747563513757,
+          "speedup": 1.035815637255114,
+          "peak_rss_mib": [
+            188.55859375,
+            199.6171875,
+            199.6328125
+          ],
+          "warmup_s": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "processes": {
+          "seconds": [
+            2.413567126000089,
+            2.8449888649997774,
+            2.8945667299999513
+          ],
+          "median_s": 2.8449888649997774,
+          "series_per_second": 8.787380614230262,
+          "speedup": 0.063298094841576,
+          "peak_rss_mib": [
+            946.4453125,
+            948.1640625,
+            947.32421875
+          ],
+          "warmup_s": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "processes_warm": {
+          "seconds": [
+            0.06851765400006116,
+            0.048607203000301524,
+            0.05981308499985971
+          ],
+          "median_s": 0.05981308499985971,
+          "series_per_second": 417.96874379675677,
+          "speedup": 3.0107521623471847,
+          "peak_rss_mib": [
+            946.93359375,
+            949.12890625,
+            949.23828125
+          ],
+          "warmup_s": [
+            1.7761974869999904,
+            1.8891255280000223,
+            2.234150795000005
+          ]
+        }
+      }
+    },
+    {
+      "series": 100,
+      "forecast_rows": 1400,
+      "exact_output_equal": true,
+      "modes": {
+        "sequential": {
+          "seconds": [
+            0.6587095939999017,
+            0.8139391690001503,
+            0.9967495900000358
+          ],
+          "median_s": 0.8139391690001503,
+          "series_per_second": 122.85930424363389,
+          "speedup": 1.0,
+          "peak_rss_mib": [
+            202.46875,
+            190.8203125,
+            190.8203125
+          ],
+          "warmup_s": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "threads": {
+          "seconds": [
+            0.8707700299996759,
+            0.8943098169997938,
+            0.7541366380000909
+          ],
+          "median_s": 0.8707700299996759,
+          "series_per_second": 114.84088399325964,
+          "speedup": 0.9347349368471641,
+          "peak_rss_mib": [
+            202.609375,
+            190.9375,
+            190.9296875
+          ],
+          "warmup_s": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "processes": {
+          "seconds": [
+            2.7603702559999874,
+            2.9645799310001166,
+            2.7461179179999817
+          ],
+          "median_s": 2.7603702559999874,
+          "series_per_second": 36.22702417642645,
+          "speedup": 0.29486593953508894,
+          "peak_rss_mib": [
+            951.4609375,
+            921.98046875,
+            921.953125
+          ],
+          "warmup_s": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "processes_warm": {
+          "seconds": [
+            0.20712830799993753,
+            0.1726552999998603,
+            0.23103658500031088
+          ],
+          "median_s": 0.20712830799993753,
+          "series_per_second": 482.79253070531604,
+          "speedup": 3.929637512417645,
+          "peak_rss_mib": [
+            911.9296875,
+            922.38671875,
+            920.88671875
+          ],
+          "warmup_s": [
+            2.1577338239999335,
+            1.9310512360002576,
+            2.1304609990002064
+          ]
+        }
+      }
+    }
+  ]
+}

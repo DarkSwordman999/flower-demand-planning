@@ -115,7 +115,7 @@ floraplan run         # http://127.0.0.1:8000/, API — /api/docs
 
 **Проверки:** `pytest` в `backend` (модульные и API-тесты на SQLite и PostgreSQL), `tests_e2e` — сквозные тесты интерфейса на Playwright, `loadtest` — нагрузочный тест на Locust (30 пользователей, пиковый день). Тесты запускаются в GitHub Actions при каждом push; релиз собирается по тегу `v*`.
 
-[Развёртывание и испытания на стенде](docs/STAGING_TESTS.md)
+[Развёртывание и испытания на стенде](docs/STAGING_TESTS.md) · [Параллельное прогнозирование: измерения на реальных рядах](docs/PARALLEL_FORECAST.md)
 
 ## Тестовый стенд и результаты
 

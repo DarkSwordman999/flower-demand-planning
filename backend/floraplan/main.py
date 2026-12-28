@@ -42,6 +42,10 @@ async def lifespan(app: FastAPI):
     finally:
         if app.state.scheduler is not None:
             app.state.scheduler.shutdown(wait=False)
+        if s.forecast_reuse_pool:
+            from .services.warm_pool import pool
+            import anyio
+            await anyio.to_thread.run_sync(pool.shutdown)
         emit("service.stopped", component="api")
 
 

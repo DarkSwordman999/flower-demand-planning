@@ -61,6 +61,9 @@ class Settings(BaseSettings):
 
     # процессов для расчёта прогноза (Р-1); 0 — по числу физических ядер, но не меньше 100 рядов на процесс; 1 — в одном
     forecast_workers: int = 0
+    # Opt-in only: dedicated hosts with enough memory for a warm process pool.
+    forecast_reuse_pool: bool = False
+    forecast_pool_idle_seconds: int = Field(default=60, ge=10, le=300)
 
     # HTTPS прямо в сервере (Б-1): сертификат и закрытый ключ в формате PEM; пусто — HTTP
     # (в Docker HTTPS обеспечивает прокси Caddy, см. deploy/docker-compose.yml)

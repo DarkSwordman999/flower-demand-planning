@@ -1,0 +1,165 @@
+{
+  "source": "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+  "csv_sha256": "2ae94957f15feec37abc59a2269360dbb4a137748bf0fcfac99eae69d6704a52",
+  "series": 100,
+  "rows": 1400,
+  "exact_equal": true,
+  "workers": 4,
+  "sequential_s": [
+    0.48817869999948016,
+    0.5945444970002427,
+    0.43522989000030066
+  ],
+  "cold_then_warm_s": [
+    1.7771071320003102,
+    0.15672322000045824,
+    0.15110523200019088,
+    0.16552618799960328
+  ],
+  "median_sequential_s": 0.48817869999948016,
+  "median_reused_s": 0.15672322000045824,
+  "warm_speedup": 3.1149098391294716,
+  "profiling_total_s": 0.9205919149999999,
+  "profile_top_functions": [
+    {
+      "file": "forecasting.py",
+      "line": 203,
+      "function": "forecast_group",
+      "calls": 100,
+      "cumulative_s": 0.920556413
+    },
+    {
+      "file": "forecasting.py",
+      "line": 179,
+      "function": "forecast_series",
+      "calls": 100,
+      "cumulative_s": 0.9034325240000001
+    },
+    {
+      "file": "tsmodels.py",
+      "line": 67,
+      "function": "<lambda>",
+      "calls": 193,
+      "cumulative_s": 0.861075812
+    },
+    {
+      "file": "tsmodels.py",
+      "line": 25,
+      "function": "holt_winters",
+      "calls": 193,
+      "cumulative_s": 0.8584369470000001
+    },
+    {
+      "file": "_decorators.py",
+      "line": 173,
+      "function": "wrapper",
+      "calls": 1544,
+      "cumulative_s": 0.81136388
+    },
+    {
+      "file": "tsmodels.py",
+      "line": 85,
+      "function": "select",
+      "calls": 100,
+      "cumulative_s": 0.508436965
+    },
+    {
+      "file": "model.py",
+      "line": 931,
+      "function": "fit",
+      "calls": 193,
+      "cumulative_s": 0.501443571
+    },
+    {
+      "file": "model.py",
+      "line": 1255,
+      "function": "_predict",
+      "calls": 386,
+      "cumulative_s": 0.322555111
+    },
+    {
+      "file": "model.py",
+      "line": 761,
+      "function": "_optimize_parameters",
+      "calls": 193,
+      "cumulative_s": 0.31981018
+    },
+    {
+      "file": "_minimize.py",
+      "line": 54,
+      "function": "minimize",
+      "calls": 193,
+      "cumulative_s": 0.28012947400000004
+    },
+    {
+      "file": "_slsqp_py.py",
+      "line": 220,
+      "function": "_minimize_slsqp",
+      "calls": 193,
+      "cumulative_s": 0.252827805
+    },
+    {
+      "file": "wrapper.py",
+      "line": 106,
+      "function": "wrapper",
+      "calls": 193,
+      "cumulative_s": 0.17466176600000002
+    },
+    {
+      "file": "results.py",
+      "line": 253,
+      "function": "forecast",
+      "calls": 193,
+      "cumulative_s": 0.173833277
+    },
+    {
+      "file": "model.py",
+      "line": 479,
+      "function": "predict",
+      "calls": 193,
+      "cumulative_s": 0.172170272
+    },
+    {
+      "file": "_differentiable_functions.py",
+      "line": 371,
+      "function": "_update_grad",
+      "calls": 537,
+      "cumulative_s": 0.164635689
+    },
+    {
+      "file": "_differentiable_functions.py",
+      "line": 35,
+      "function": "__call__",
+      "calls": 344,
+      "cumulative_s": 0.16354258900000002
+    },
+    {
+      "file": "_numdiff.py",
+      "line": 288,
+      "function": "approx_derivative",
+      "calls": 344,
+      "cumulative_s": 0.161877243
+    },
+    {
+      "file": "model.py",
+      "line": 208,
+      "function": "__init__",
+      "calls": 193,
+      "cumulative_s": 0.158415085
+    },
+    {
+      "file": "model.py",
+      "line": 416,
+      "function": "_initialize",
+      "calls": 193,
+      "cumulative_s": 0.142059402
+    },
+    {
+      "file": "model.py",
+      "line": 449,
+      "function": "_initialize_heuristic",
+      "calls": 193,
+      "cumulative_s": 0.141753506
+    }
+  ]
+}

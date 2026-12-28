@@ -9,6 +9,7 @@ description = "ФлораПлан — информационная систем�
 requires-python = ">=3.11"
 dependencies = [
     "fastapi==0.169.1",
+    "anyio==4.16.0",
     "uvicorn[standard]==0.32.1",
     "redis==8.2.1",
     "sqlalchemy==2.0.36",

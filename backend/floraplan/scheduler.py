@@ -143,4 +143,9 @@ def run_forever() -> None:
     sched = BlockingScheduler(timezone=get_settings().timezone)
     _add_jobs(sched)
     emit("service.started", component="scheduler")
-    sched.start()
+    try:
+        sched.start()
+    finally:
+        if get_settings().forecast_reuse_pool:
+            from .services.warm_pool import pool
+            pool.shutdown()

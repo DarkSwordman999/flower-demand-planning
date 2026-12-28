@@ -250,6 +250,10 @@ def _map(fn, jobs: list, workers: int):
     if workers <= 1:
         return map(fn, jobs)
     try:
+        settings = get_settings()
+        if settings.forecast_reuse_pool and workers <= 32:
+            from .warm_pool import pool
+            return pool.map(fn, jobs, workers, settings.forecast_pool_idle_seconds)
         # spawn, а не fork: сервер и планировщик многопоточные, fork в них может зависнуть
         with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context("spawn")) as ex:
             return list(ex.map(fn, jobs))

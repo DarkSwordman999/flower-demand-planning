@@ -102,6 +102,11 @@ The React and TypeScript client lives in [frontend](frontend/). The [backend](ba
 
 See the [design documentation](reports/README.md) for requirements, process models, UML and delivery planning. [Diagrams](diagrams/) are available separately.
 
+## Security and resilience
+
+- [Security policy (Russian)](SECURITY.md) — headers, rate limits, access controls and Render settings.
+- [Verification protocol (Russian)](docs/SECURITY_VERIFICATION.md) — diffs, reproducible tests and local load-test results.
+
 ## License
 
 [Noncommercial use only](LICENSE). Personal study, education and research are permitted. Commercial use requires an agreement with the author. The software is provided as is, without warranty.

@@ -21,6 +21,12 @@
 
 </div>
 
+![Application walkthrough](docs/screenshots/floraplan-demo.gif)
+
+*Real local walkthrough: dashboard, demand forecast, purchase calculation, order draft and expiry control. Demo data only; no order is sent to a supplier. (13.1 s, 1440 × 900)*
+
+[Dashboard](docs/screenshots/latest-dashboard.png) · [Forecast](docs/screenshots/latest-forecast.png) · [Calculation](docs/screenshots/latest-order-calculation.png) · [Draft](docs/screenshots/latest-order-draft.png) · [Expiry](docs/screenshots/latest-expiry.png) · [Reproduce](docs/screenshots/README.md)
+
 ![Suggested purchase order with four rose varieties and two expiry warnings](docs/screenshots/order.png)
 
 **Why review an ₽80,560 order?** To meet the supplier’s ₽80,000 minimum, FloraPlan increased the order. The buyer can now see that some 80 cm Freedom and 60 cm Pink Floyd roses may expire before they sell. Select **расчёт** (Calculation) on any line to inspect the numbers before saving a draft.

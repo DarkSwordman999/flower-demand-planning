@@ -23,7 +23,9 @@
 
 ![Демонстрация приложения](docs/screenshots/floraplan-demo.gif)
 
-*Короткая демонстрация прогноза и расчёта закупки на локальной демобазе; заказ поставщику не отправляется.*
+*Реальная локальная демонстрация: рабочий стол, прогноз спроса, расчёт закупки, черновик заказа и контроль сроков. Данные демонстрационные; заказ поставщику не отправляется. (13,1 с, 1440 × 900)*
+
+[Рабочий стол](docs/screenshots/latest-dashboard.png) · [Прогноз](docs/screenshots/latest-forecast.png) · [Расчёт](docs/screenshots/latest-order-calculation.png) · [Черновик](docs/screenshots/latest-order-draft.png) · [Сроки](docs/screenshots/latest-expiry.png) · [Воспроизведение](docs/screenshots/README.md)
 
 ![Расчёт заказа четырёх позиций роз с предупреждениями о риске списания](docs/screenshots/order.png)
 

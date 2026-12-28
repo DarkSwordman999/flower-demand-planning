@@ -1,0 +1,81 @@
+{
+  "source_sha256": "eeedb99ae728600c8e301f7fb33339d52228f8941681eb39ca01ac115e680600",
+  "unit": "EUR cashier turnover",
+  "test": {
+    "n": 710,
+    "unique_target_dates": 243,
+    "main_statistical": {
+      "n": 710,
+      "wape": 0.4867108429717139,
+      "bias": -0.009862223927327085,
+      "mae": 120.57409047894897,
+      "rmse": 205.38756232629495
+    },
+    "basic_moving_average": {
+      "n": 710,
+      "wape": 0.6030262497804127,
+      "bias": -0.013027678513711918,
+      "mae": 149.38919617706236,
+      "rmse": 227.8552156137392
+    },
+    "seasonal_last": {
+      "n": 710,
+      "wape": 0.6382876531915644,
+      "bias": -0.01592813056473284,
+      "mae": 158.12459154929576,
+      "rmse": 269.28971734891616
+    },
+    "frozen_ml": {
+      "n": 710,
+      "wape": 0.39875179778714476,
+      "bias": -0.15012525767172613,
+      "mae": 98.7837769371926,
+      "rmse": 175.674908562651
+    }
+  },
+  "main_selected_origins": {
+    "holt_winters": 193,
+    "seasonal_naive": 50
+  },
+  "protocol": "Same source hash, held-out origins after 2019-12-31, horizons 1/7/14, rolling 730-day statistical history; fixed main auto selection uses preceding 28 days; historical ML model frozen before test.",
+  "limitations": [
+    "Turnover in EUR, not stems, no actual write-offs or inventory.",
+    "Compared main numerical forecasting core without ERP calendar/weather adjustments; no future target information.",
+    "Point metrics only: main count-based quantiles not valid for EUR.",
+    "Overlapping forecasts; previously used test cohort, not new independent evidence. No automatic promotion."
+  ],
+  "verification": {
+    "commit": "4acd4a84dc3d2f71c07cfc96fe1086ba382f12ff",
+    "code_sha256": {
+      "tools/reproduce.py": "6a04402dc8512945f06bf227bb255c2a97002710fa34e4e6cd507f30861c1d15",
+      "research/integration/compare_cashier.py": "7ccca8180795c89175ff59ab2b42cd261a84931c497918fdc66214e6e505e423",
+      "backend/floraplan/services/forecasting.py": "579be8fcd22ec8060d0b716dbf42d0258f4896d479f54239e6d9fdccbd99980a",
+      "backend/floraplan/services/tsmodels.py": "f75d518c6a9c935747d0579e4dc22533769374c9c73f747bcb435947c1757074"
+    },
+    "status": "pass",
+    "errors": [],
+    "recomputed": [
+      "main_statistical",
+      "basic_moving_average",
+      "seasonal_last"
+    ],
+    "not_retrained": [
+      "frozen_ml"
+    ],
+    "reference_sha256": "dec8c0f307ad42fb9f0f0063dfc4106f77ac343e018fba81f040e9c2b0b1cda3",
+    "frozen_report_sha256": "92f7aa1ff34b10ebe06e6ad7533589587632e1aab9665e845b4027067199a7e1",
+    "tolerance": {
+      "wape": 0.0005,
+      "bias": 0.0005,
+      "mae": 0.15,
+      "rmse": 0.25
+    },
+    "versions": {
+      "python": "3.12.16",
+      "numpy": "2.1.3",
+      "pandas": "2.2.3",
+      "statsmodels": "0.14.4"
+    },
+    "elapsed_seconds": 2.665
+  }
+}

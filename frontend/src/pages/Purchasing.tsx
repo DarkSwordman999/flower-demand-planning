@@ -62,8 +62,8 @@ export function CalcPopover({ calc }: { calc: any }) {
           <div>Запас, который успеет продаться: S = {num(calc.S)}</div>
           <div>Заказы в пути: Z = {num(calc.Z)}</div>
           <div>Q = max(0, D − S − Z) = {num(calc.q_raw)}</div>
-          <div>Предел — продажи за срок годности: {num(calc.cap_shelf_life)}</div>
-          {calc.after_pack_qty !== undefined && <div>После предела {num(calc.before_pack_qty)} → после кратности {num(calc.after_pack_qty)} (до общей суммы и бюджета).</div>}
+          <div>Прогнозный предел за срок годности: {num(calc.cap_shelf_life)}{calc.cap_pack_qty !== undefined ? ` (целыми упаковками не более ${num(calc.cap_pack_qty)})` : ""}</div>
+          {calc.after_pack_qty !== undefined && <div>После предела {num(calc.before_pack_qty)} → допустимые упаковки {num(calc.after_pack_qty)} (до общей суммы и бюджета).</div>}
           {calc.sensitivity?.length > 0 && <div>Чувствительность α (до общей суммы и бюджета): {calc.sensitivity.map((x: any) => `${num(x.alpha, 2)} → ${num(x.qty_before_supplier_budget)}`).join("; ")}</div>}
           {calc.scenario_days?.length > 0 && <div>Сценарий праздника: {calc.scenario_days.map(d).join(", ")}</div>}
           {calc.notes?.map((n: string) => (

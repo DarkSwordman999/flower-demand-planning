@@ -64,18 +64,20 @@ def test_plan_follows_formula(session, ready):
     assert c["after_pack_qty"] % 20 == 0 and c["sensitivity"]
     assert c["S"] == pytest.approx(40, abs=0.01)             # всё продастся до истечения срока
     assert c["D"] > c["mean_demand"] * 0.99
-    expected = pur.ceil_to(min(max(0, c["D"] - c["S"] - c["Z"]), c["cap_shelf_life"]), 20)
+    expected = pur.shelf_safe_pack(max(0, c["D"] - c["S"] - c["Z"]), c["cap_shelf_life"], 20)
     assert ln["recommended_qty"] >= expected and ln["recommended_qty"] % 20 == 0
+    assert ln["recommended_qty"] <= c["cap_pack_qty"] <= c["cap_shelf_life"] + 0.001
     assert p["delivery_date"] == T + timedelta(days=5)
 
 
 def test_min_order_sum_topup(session, ready):
     ref = ready
-    ref.imp.min_order_sum = 200000
+    ref.imp.min_order_sum = 1_000_000_000
     session.commit()
     p = pur.plan(session, ref.imp.id)
-    assert p["total"] >= 200000
-    assert any("минимальной суммы" in w for w in p["warnings"])
+    assert not p["minimum_met"] and p["total"] < ref.imp.min_order_sum
+    assert any("Минимальная сумма поставщика не достигнута" in w for w in p["warnings"])
+    assert all(ln["recommended_qty"] <= ln["calc"]["cap_pack_qty"] for ln in p["lines"])
 
 
 def test_budget_cut_and_director_approval(client, login, session, ready):
@@ -322,3 +324,16 @@ def test_order_economics_recovery_and_bounds():
     assert r["cu"]==75 and r["co"]==45 and r["alpha"]==pytest.approx(.625)
     r=pur.order_economics(120,45,.5,.5,.95)
     assert r["co"]==22.5 and r["recovery"]==22.5 and r["alpha"]==pytest.approx(75/97.5)
+
+def test_feasible_supplier_minimum_topup_respects_pack_cap(session, ready):
+    ready.imp.min_order_sum=0
+    session.commit()
+    base=pur.plan(session,ready.imp.id)
+    candidates=[x for x in base["lines"] if x["recommended_qty"]+x["pack_multiple"]<=x["calc"]["cap_pack_qty"]]
+    assert candidates
+    ready.imp.min_order_sum=base["total"]+min(x["pack_multiple"]*x["price"] for x in candidates)
+    session.commit()
+    plan=pur.plan(session,ready.imp.id)
+    assert plan["minimum_met"] and plan["total"]>=ready.imp.min_order_sum
+    assert all(x["recommended_qty"]%x["pack_multiple"]==0 and x["recommended_qty"]<=x["calc"]["cap_pack_qty"]
+               for x in plan["lines"])

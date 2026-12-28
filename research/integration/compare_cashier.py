@@ -25,8 +25,9 @@ def compare(source: Path, frozen: Path) -> dict:
     m = json.loads(frozen.read_text(encoding="utf-8"))
     if m["source"]["sha256"] != HASH:
         raise ValueError("Frozen cohort differs")
-    actual, preds, base = [], [], []
+    actual, preds, base, seasonal_last = [], [], [], []
     selected = Counter()
+    target_dates = set()
     for i, origin in enumerate(d.Date):
         if origin <= pd.Timestamp("2019-12-31") or i + 1 >= len(y):
             continue
@@ -36,10 +37,12 @@ def compare(source: Path, frozen: Path) -> dict:
         for h in (1, 7, 14):
             if i + h >= len(y):
                 continue
+            target_dates.add(d.Date.iloc[i + h])
             actual.append(y[i + h])
             preds.append(float(forecast["p50"][h - 1]))
             base.append(float(np.mean(history[-14:])))  # Basic moving average, no future observations.
-    if len(actual) != m["test"]["selected"]["n"]:
+            seasonal_last.append(float(y[i + h - 7 * int(np.ceil(h / 7))]))
+    if len(actual) != m["test"]["selected"]["n"] or len(target_dates) != m["test_unique_days"]:
         raise ValueError("Forecast keys differ")
     actual = np.asarray(actual)
     def metrics(p):
@@ -49,8 +52,8 @@ def compare(source: Path, frozen: Path) -> dict:
                 "bias": float(err.sum()/actual.sum()), "mae": float(np.abs(err).mean()),
                 "rmse": float(np.sqrt(np.mean(err**2)))}
     return {"source_sha256": HASH, "unit": "EUR cashier turnover", "test": {"n": len(actual),
-            "unique_target_dates": m["test_unique_days"], "main_statistical": metrics(preds),
-            "basic_moving_average": metrics(base), "frozen_ml": m["test"]["selected"]},
+            "unique_target_dates": len(target_dates), "main_statistical": metrics(preds),
+            "basic_moving_average": metrics(base), "seasonal_last": metrics(seasonal_last), "frozen_ml": m["test"]["selected"]},
             "main_selected_origins": dict(selected),
             "protocol": "Same source hash, held-out origins after 2019-12-31, horizons 1/7/14, rolling 730-day statistical history; fixed main auto selection uses preceding 28 days; historical ML model frozen before test.",
             "limitations": ["Turnover in EUR, not stems, no actual write-offs or inventory.",

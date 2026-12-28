@@ -125,6 +125,44 @@ def cmd_backtest(args) -> None:
     print(text)
 
 
+def cmd_audit_anchor(args) -> None:
+    import json
+    from pathlib import Path
+    from . import db
+    from .services import audit_anchor
+    try:
+        with db.session() as s:
+            anchor = audit_anchor.capture(s)
+        payload = json.dumps(anchor, ensure_ascii=True, indent=2) + "\n"
+        if args.output:
+            with Path(args.output).open("x", encoding="utf-8") as file:
+                file.write(payload)
+        else:
+            print(payload, end="")
+    except Exception:
+        raise SystemExit("Audit anchor creation failed; source remains unchanged") from None
+
+
+def cmd_audit_verify(args) -> None:
+    import json
+    from pathlib import Path
+    from . import db
+    from .services import audit_anchor
+    try:
+        with Path(args.anchor).open(encoding="utf-8") as file:
+            payload = file.read(4097)
+        if len(payload) > 4096:
+            raise ValueError("Invalid anchor")
+        anchor = json.loads(payload)
+        with db.session() as s:
+            ok = audit_anchor.verify(s, anchor)
+    except Exception:
+        raise SystemExit("Audit anchor verification failed") from None
+    if not ok:
+        raise SystemExit("Audit prefix differs from anchor")
+    print("Audit prefix matches anchor")
+
+
 def _safe_url() -> str:
     from .config import get_settings
     url = get_settings().db_url
@@ -163,6 +201,12 @@ def main(argv: list[str] | None = None) -> None:
     a.add_argument("--horizon", type=int, default=14)
     a.add_argument("--output")
     a.set_defaults(func=cmd_backtest)
+    a = sub.add_parser("audit-anchor", help="создать внешний контрольный hash журнала AuditLog")
+    a.add_argument("--output")
+    a.set_defaults(func=cmd_audit_anchor)
+    a = sub.add_parser("audit-verify", help="проверить префикс журнала по внешнему anchor")
+    a.add_argument("--anchor", required=True)
+    a.set_defaults(func=cmd_audit_verify)
     sub.add_parser("scheduler", help="планировщик задач отдельным процессом").set_defaults(func=cmd_scheduler)
     sub.add_parser("backup", help="резервная копия БД").set_defaults(func=cmd_backup)
     a = sub.add_parser("restore", help="восстановить БД из резервной копии")

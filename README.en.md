@@ -4,6 +4,8 @@
 
 [Русский](README.md) · **English**
 
+**Status:** portfolio/research and ERP demo, not an approved production retail deployment. [Model Card](MODEL_CARD.md) · [Reproduce real metrics](docs/REPRODUCE.md).
+
 **How many flowers should a shop order before the next delivery?** FloraPlan helps buyers balance stockouts against the cost of unsold flowers. It forecasts demand by product and store, checks which lots will still be saleable and recommends quantities in supplier pack sizes.
 
 [![Release](https://img.shields.io/github/v/release/DarkSwordman999/flower-demand-planning?filter=v*&label=release)](https://github.com/DarkSwordman999/flower-demand-planning/releases/latest)
@@ -130,3 +132,5 @@ Structured API and scheduler events, request IDs and privacy-safe route template
 ## Procurement economics and measured planning quality
 
 Each proposed order explains the unit underage cost (lost gross margin), overage cost (purchase cost minus assumed net salvage), bounded target fractile, shelf-life cap, package rounding and pre-budget sensitivity. The Planning Quality report uses recorded sales, discounted units, write-offs, stockout markers, inventory days and observed forecast errors. Quantile Calibration reports empirical coverage and pinball loss only for forecasts completed before their target day and explicitly recorded non-stockout observations. These measures do not establish true lost demand, markdown elasticity or production cost savings. The offline 12 × 14-day rolling-origin backtest is available for a validated historical snapshot, not a live database. See the [methodology and assumptions (Russian)](docs/PLANNING_QUALITY.md).
+
+[Developer guide](docs/DEVELOPMENT.md) · [Contributing](CONTRIBUTING.md) · [Privacy and audit](docs/PRIVACY_RETENTION.md) · [SLO](docs/SLO.md). Automatic suggestions respect a whole-pack forecast shelf-life cap; infeasible supplier minima are flagged, manual exceptions require an explicit reason.

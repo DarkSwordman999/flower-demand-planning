@@ -82,6 +82,17 @@ def ceil_to(q: float, pack: int) -> float:
     return float(math.ceil(q / pack - 1e-9) * pack) if q > 1e-9 else 0.0
 
 
+
+def floor_to(q: float, pack: int) -> float:
+    pack = max(int(pack), 1)
+    return float(max(0, math.floor(q / pack + 1e-9)) * pack)
+
+
+def shelf_safe_pack(raw: float, cap: float, pack: int) -> float:
+    """Round toward demand but never round past the perishable horizon cap."""
+    return min(ceil_to(max(0.0, raw), pack), floor_to(max(0.0, cap), pack))
+
+
 def week_bounds(d: date) -> tuple[date, date]:
     start = d - timedelta(days=d.weekday())
     return start, start + timedelta(days=6)
@@ -229,9 +240,10 @@ def plan(db: Session, supplier_id: int, order_date: date | None = None, delivery
         Z = transit[p.id]
         q_raw = max(0.0, D - S - Z)
         cap_days = [dem[d] for d in sorted(dem) if delivery <= d < delivery + timedelta(days=p.shelf_life_days)]
-        cap = tm.period_quantile(cap_days, sigma.get(p.id, 0.5), 0.95) if cap_days else q_raw
+        cap = tm.period_quantile(cap_days, sigma.get(p.id, 0.5), 0.95) if cap_days else 0.0
         q_cap = min(q_raw, cap)
-        q = ceil_to(q_cap, c.pack_multiple)
+        q = shelf_safe_pack(q_raw, cap, c.pack_multiple)
+        pack_limit = floor_to(cap, c.pack_multiple)
         lines.append({
             "product_id": p.id, "product": p.name, "group_id": p.group_id, "group": p.group.name, "unit": p.unit,
             "abc": abc.get(p.id, "C"), "price": c.price, "pack_multiple": c.pack_multiple,
@@ -239,35 +251,52 @@ def plan(db: Session, supplier_id: int, order_date: date | None = None, delivery
             "calc": {"D": round(D, 1), "S": round(S, 1), "Z": round(Z, 1), "alpha": round(alpha, 3),
                      "economics": economics, "before_pack_qty": round(q_cap, 3), "after_pack_qty": q,
                      "mean_demand": round(sum(window), 1), "q_raw": round(q_raw, 1),
-                     "cap_shelf_life": round(cap, 1), "days": len(window),
+                     "cap_shelf_life": round(cap, 3), "cap_pack_qty": pack_limit, "shelf_life_days": p.shelf_life_days,
+                     "days": len(window),
                      "scenario_days": [str(d) for d in sorted(factor_days)], "notes": []},
         })
         for target in (0.8, 0.9):
             if float(s["service_level_min"]) <= target <= float(s["service_level_max"]):
                 alternative = tm.period_quantile(window, sigma.get(p.id, 0.5), target)
                 lines[-1]["calc"].setdefault("sensitivity", []).append({
-                    "alpha": target, "qty_before_supplier_budget": ceil_to(min(max(0, alternative - S - Z), cap), c.pack_multiple)})
+                    "alpha": target, "qty_before_supplier_budget": shelf_safe_pack(max(0, alternative - S - Z), cap, c.pack_multiple)})
         if q_raw > cap + 1e-9:
             lines[-1]["calc"]["notes"].append(f"ограничено продажами за срок годности ({p.shelf_life_days} дн.)")
+        if q < ceil_to(q_cap, c.pack_multiple):
+            lines[-1]["calc"]["notes"].append("округление вверх превысило бы предел срока годности; ограничено целыми упаковками")
+            if q <= 0 and q_raw > 0:
+                warnings.append(f"«{p.name}»: прогноз до окончания срока не покрывает минимальную упаковку")
+
     total = lambda: sum(x["ordered_qty"] * x["price"] for x in lines)  # noqa: E731
 
-    # С-9: дозаказ до минимальной суммы поставщика — позиции группы A с наибольшим прогнозом
+    # С-9: minimum top-up in whole packs, within each shelf-life cap.
     if 0 < total() < sup.min_order_sum:
-        a_lines = sorted([x for x in lines if x["abc"] == "A"] or lines, key=lambda x: -x["calc"]["mean_demand"])
-        i = 0
-        while total() < sup.min_order_sum and i < 10000:
-            x = a_lines[i % len(a_lines)]
-            x["ordered_qty"] += x["pack_multiple"]
-            x["recommended_qty"] = x["ordered_qty"]
-            note = "дозаказ до минимальной суммы поставщика"
-            if note not in x["calc"]["notes"]:
-                x["calc"]["notes"].append(note)
-            i += 1
-        warnings.append(f"Сумма заказа доведена до минимальной суммы поставщика {sup.min_order_sum:,.0f} руб.".replace(",", " "))
-        for x in lines:
-            if x["ordered_qty"] > x["calc"]["cap_shelf_life"] + x["pack_multiple"]:
-                x["calc"]["notes"].append("больше, чем продастся за срок годности — риск списания")
-                warnings.append(f"«{x['product']}»: дозаказ превышает продажи за срок годности — риск списания")
+        # A first, then B/C only where a full safe pack still fits.
+        ranked = sorted(lines, key=lambda x: (x["abc"], -x["calc"]["mean_demand"], x["product_id"]))
+        added = False
+        running_total = total()
+        for x in ranked:
+            if running_total + 1e-6 >= sup.min_order_sum:
+                break
+            pack = x["pack_multiple"]
+            pack_value = pack * x["price"]
+            if pack_value <= 0:
+                continue
+            capacity = int((x["calc"]["cap_pack_qty"] - x["ordered_qty"]) // pack)
+            needed = max(1, math.ceil((sup.min_order_sum - running_total) / pack_value - 1e-12))
+            packs = min(max(capacity, 0), needed)
+            if packs:
+                x["ordered_qty"] += packs * pack
+                x["recommended_qty"] = x["ordered_qty"]
+                running_total += packs * pack_value
+                added = True
+                x["calc"]["notes"].append("дозаказ до минимальной суммы поставщика в пределах срока годности")
+        if total() + 1e-6 >= sup.min_order_sum:
+            warnings.append(f"Сумма заказа доведена до минимальной суммы поставщика {sup.min_order_sum:,.0f} руб.".replace(",", " "))
+        else:
+            warnings.append("Минимальная сумма поставщика не достигнута при ограничении спроса сроком годности; согласуйте меньшую поставку или другой график")
+            if added:
+                warnings.append("Добавлены только допустимые целые упаковки, превышение прогнозного предела не рекомендовано")
 
     # 4.4: бюджет недели — сокращение по ABC
     budget = float(s["weekly_budget"])
@@ -287,14 +316,14 @@ def plan(db: Session, supplier_id: int, order_date: date | None = None, delivery
         warnings.append("Превышен бюджет недели: сокращены позиции групп C/B — " + ", ".join(cuts))
     if over:
         warnings.append("Сумма заказов недели превышает бюджет — заказ утверждает директор")
-    if total() < sup.min_order_sum and total() > 0:
+    if cuts and 0 < total() < sup.min_order_sum:
         warnings.append("После сокращения по бюджету сумма заказа меньше минимальной суммы поставщика")
     return {"supplier_id": sup.id, "supplier": sup.name, "order_date": order_date, "delivery_date": delivery,
             "next_delivery_date": nxt, "location_id": location_id or _warehouse(db),
             "scenario_id": scen.id if scen else None, "scenario": scen.name if scen else None,
             "forecast_run_id": run.id, "forecast_base": run.base_date, "lines": lines, "total": round(total(), 2),
             "budget": budget, "committed_week": round(committed, 2), "over_budget": over, "warnings": warnings,
-            "min_order_sum": sup.min_order_sum}
+            "min_order_sum": sup.min_order_sum, "minimum_met": total() + 1e-6 >= sup.min_order_sum}
 
 
 def _warehouse(db: Session) -> int:
@@ -362,6 +391,10 @@ def update_lines(db: Session, o: PurchaseOrder, items: list[dict], user: User) -
             raise DomainError(f"Количество должно быть кратно упаковке ({ln.pack_multiple})")
         base = max(ln.recommended_qty, 1.0)
         reason = (it.get("change_reason") or "").strip()
+        cap_pack = (ln.calc or {}).get("cap_pack_qty")
+        if cap_pack is not None and q > cap_pack + 1e-9 and not reason:
+            raise DomainError("Количество выше прогнозного предела срока годности — укажите причину ручной корректировки")
+
         if abs(q - ln.recommended_qty) / base * 100 > limit + 1e-9 and not reason:
             name = db.get(Product, ln.product_id).name
             raise DomainError(f"«{name}»: изменение рекомендации больше чем на {limit:g} % — укажите причину")

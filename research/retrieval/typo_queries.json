@@ -1,0 +1,126 @@
+[
+  {
+    "id": "typo-01",
+    "language": "ru",
+    "query": "чернавик заказов поставщекам и прогноз спрооса",
+    "relevant": [
+      [
+        "docs/USER_GUIDE.md",
+        "Менеджер по закупкам"
+      ]
+    ],
+    "parent_query_id": "ru01"
+  },
+  {
+    "id": "typo-02",
+    "language": "ru",
+    "query": "кладовщек приемка срок хронения",
+    "relevant": [
+      [
+        "docs/USER_GUIDE.md",
+        "Кладовщик"
+      ]
+    ],
+    "parent_query_id": "ru02"
+  },
+  {
+    "id": "typo-03",
+    "language": "ru",
+    "query": "списанее цветов флорест",
+    "relevant": [
+      [
+        "docs/USER_GUIDE.md",
+        "Продавец-флорист"
+      ]
+    ],
+    "parent_query_id": "ru03"
+  },
+  {
+    "id": "typo-04",
+    "language": "ru",
+    "query": "конкурентные резервы не прродать отсутсвующий товар",
+    "relevant": [
+      [
+        "docs/stock-safety.md",
+        "Защита оформления продаж и резервов"
+      ]
+    ],
+    "parent_query_id": "ru05"
+  },
+  {
+    "id": "typo-05",
+    "language": "ru",
+    "query": "интеграцыя с 1C рознеца касса",
+    "relevant": [
+      [
+        "docs/INTEGRATION.md",
+        "«1С:Розница» и кассы"
+      ]
+    ],
+    "parent_query_id": "ru06"
+  },
+  {
+    "id": "typo-06",
+    "language": "ru",
+    "query": "прогноз пагоды планирвание",
+    "relevant": [
+      [
+        "docs/INTEGRATION.md",
+        "Погодный сервис"
+      ]
+    ],
+    "parent_query_id": "ru07"
+  },
+  {
+    "id": "typo-07",
+    "language": "ru",
+    "query": "паралельное прогназирование потоки процессы",
+    "relevant": [
+      [
+        "docs/PARALLEL_FORECAST.md",
+        "Воспроизводимый эксперимент"
+      ]
+    ],
+    "parent_query_id": "ru08"
+  },
+  {
+    "id": "typo-08",
+    "language": "ru",
+    "query": "пальзователи роли и админестратор",
+    "relevant": [
+      [
+        "docs/ADMIN_GUIDE.md",
+        "Пользователи и роли"
+      ],
+      [
+        "docs/USER_GUIDE.md",
+        "Администратор"
+      ]
+    ],
+    "parent_query_id": "ru09"
+  },
+  {
+    "id": "typo-09",
+    "language": "en",
+    "query": "backp and recovry",
+    "relevant": [
+      [
+        "docs/ADMIN_GUIDE.md",
+        "Резервное копирование и восстановление"
+      ]
+    ],
+    "parent_query_id": "en11"
+  },
+  {
+    "id": "typo-10",
+    "language": "en",
+    "query": "schedular and periodic operatons",
+    "relevant": [
+      [
+        "docs/ADMIN_GUIDE.md",
+        "Задачи по расписанию"
+      ]
+    ],
+    "parent_query_id": "en18"
+  }
+]

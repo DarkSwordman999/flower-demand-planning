@@ -1,0 +1,112 @@
+[
+  {
+    "id": "holdout-ru-01",
+    "language": "ru",
+    "query": "Как не допустить второго заказа на уже зарезервированный остаток?",
+    "relevant": [
+      [
+        "docs/stock-safety.md",
+        "Защита оформления продаж и резервов"
+      ]
+    ]
+  },
+  {
+    "id": "holdout-ru-02",
+    "language": "ru",
+    "query": "Где закупщик сравнивает предложенное системой количество со сроками поставки?",
+    "relevant": [
+      [
+        "docs/USER_GUIDE.md",
+        "Менеджер по закупкам"
+      ]
+    ]
+  },
+  {
+    "id": "holdout-ru-03",
+    "language": "ru",
+    "query": "Как выгрузить продажи и остатки с кассового оборудования для интеграции?",
+    "relevant": [
+      [
+        "docs/INTEGRATION.md",
+        "«1С:Розница» и кассы"
+      ]
+    ]
+  },
+  {
+    "id": "holdout-ru-04",
+    "language": "ru",
+    "query": "Где пользователь может проверить ошибки плановых задач приложения?",
+    "relevant": [
+      [
+        "docs/ADMIN_GUIDE.md",
+        "Задачи по расписанию"
+      ]
+    ]
+  },
+  {
+    "id": "holdout-ru-05",
+    "language": "ru",
+    "query": "Как настраивается разделение прав директора и закупщика?",
+    "relevant": [
+      [
+        "docs/ADMIN_GUIDE.md",
+        "Пользователи и роли"
+      ]
+    ]
+  },
+  {
+    "id": "holdout-en-06",
+    "language": "en",
+    "query": "What fields are exchanged with a flower supplier?",
+    "relevant": [
+      [
+        "docs/INTEGRATION.md",
+        "Поставщики"
+      ]
+    ]
+  },
+  {
+    "id": "holdout-en-07",
+    "language": "en",
+    "query": "How do I build a single-computer offline installation?",
+    "relevant": [
+      [
+        "docs/ADMIN_GUIDE.md",
+        "1. Windows без установки (один компьютер или небольшая сеть)"
+      ]
+    ]
+  },
+  {
+    "id": "holdout-en-08",
+    "language": "en",
+    "query": "How are product sales recorded by a florist at the point of sale?",
+    "relevant": [
+      [
+        "docs/USER_GUIDE.md",
+        "Продавец-флорист"
+      ]
+    ]
+  },
+  {
+    "id": "holdout-en-09",
+    "language": "en",
+    "query": "Which experiment verifies exact equivalence between sequential and parallel forecasting?",
+    "relevant": [
+      [
+        "docs/PARALLEL_FORECAST.md",
+        "Воспроизводимый эксперимент"
+      ]
+    ]
+  },
+  {
+    "id": "holdout-en-10",
+    "language": "en",
+    "query": "How are the operational log format and request tracking implemented?",
+    "relevant": [
+      [
+        "docs/LOGGING.md",
+        "Формат и наблюдение"
+      ]
+    ]
+  }
+]

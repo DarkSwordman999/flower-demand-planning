@@ -1,0 +1,230 @@
+[
+  {
+    "id": "ru01",
+    "language": "ru",
+    "query": "Как сформировать черновик поставки с учётом остатков и прогнозируемого спроса?",
+    "relevant": [
+      [
+        "docs/USER_GUIDE.md",
+        "Менеджер по закупкам"
+      ]
+    ]
+  },
+  {
+    "id": "ru02",
+    "language": "ru",
+    "query": "Как работнику склада принять поступившие цветы и проверить сроки хранения?",
+    "relevant": [
+      [
+        "docs/USER_GUIDE.md",
+        "Кладовщик"
+      ]
+    ]
+  },
+  {
+    "id": "ru03",
+    "language": "ru",
+    "query": "Что делать с цветами, потерявшими товарный вид, и как оформить списание?",
+    "relevant": [
+      [
+        "docs/USER_GUIDE.md",
+        "Продавец-флорист"
+      ]
+    ]
+  },
+  {
+    "id": "ru04",
+    "language": "ru",
+    "query": "Каким образом фиксируется продажа из интернет-магазина?",
+    "relevant": [
+      [
+        "docs/INTEGRATION.md",
+        "Интернет-магазин"
+      ],
+      [
+        "docs/USER_GUIDE.md",
+        "Менеджер интернет-магазина"
+      ]
+    ]
+  },
+  {
+    "id": "ru05",
+    "language": "ru",
+    "query": "Как обработать конкурирующие резервы, чтобы не продать отсутствующий товар?",
+    "relevant": [
+      [
+        "docs/stock-safety.md",
+        "Защита оформления продаж и резервов"
+      ]
+    ]
+  },
+  {
+    "id": "ru06",
+    "language": "ru",
+    "query": "Где описана передача кассовых данных и продаж из 1С?",
+    "relevant": [
+      [
+        "docs/INTEGRATION.md",
+        "«1С:Розница» и кассы"
+      ]
+    ]
+  },
+  {
+    "id": "ru07",
+    "language": "ru",
+    "query": "Как учитываются данные прогноза погоды при планировании?",
+    "relevant": [
+      [
+        "docs/INTEGRATION.md",
+        "Погодный сервис"
+      ]
+    ]
+  },
+  {
+    "id": "ru08",
+    "language": "ru",
+    "query": "Где сравнение времени расчёта независимых рядов с потоками и процессами?",
+    "relevant": [
+      [
+        "docs/PARALLEL_FORECAST.md",
+        "Воспроизводимый эксперимент"
+      ]
+    ]
+  },
+  {
+    "id": "ru09",
+    "language": "ru",
+    "query": "Как добавить нового сотрудника и назначить ему права?",
+    "relevant": [
+      [
+        "docs/ADMIN_GUIDE.md",
+        "Пользователи и роли"
+      ],
+      [
+        "docs/USER_GUIDE.md",
+        "Администратор"
+      ]
+    ]
+  },
+  {
+    "id": "ru10",
+    "language": "ru",
+    "query": "Какие метрики проверяет аналитик при оценке качества прогноза?",
+    "relevant": [
+      [
+        "docs/USER_GUIDE.md",
+        "Аналитик"
+      ]
+    ]
+  },
+  {
+    "id": "en11",
+    "language": "en",
+    "query": "How do I restore data from a backup after a failure?",
+    "relevant": [
+      [
+        "docs/ADMIN_GUIDE.md",
+        "Резервное копирование и восстановление"
+      ]
+    ]
+  },
+  {
+    "id": "en12",
+    "language": "en",
+    "query": "Where are configuration values for the deployed application defined?",
+    "relevant": [
+      [
+        "docs/ADMIN_GUIDE.md",
+        "Настройки (переменные окружения `FLORAPLAN_*` или файл `.env`)"
+      ]
+    ]
+  },
+  {
+    "id": "en13",
+    "language": "en",
+    "query": "Where can I see the purchase and sales monitoring screens for management?",
+    "relevant": [
+      [
+        "docs/USER_GUIDE.md",
+        "Директор"
+      ]
+    ]
+  },
+  {
+    "id": "en14",
+    "language": "en",
+    "query": "How do we exchange orders and price lists with vendors?",
+    "relevant": [
+      [
+        "docs/INTEGRATION.md",
+        "Поставщики"
+      ]
+    ]
+  },
+  {
+    "id": "en15",
+    "language": "en",
+    "query": "How can a marketplace be connected to the inventory system?",
+    "relevant": [
+      [
+        "docs/INTEGRATION.md",
+        "Маркетплейсы и другие сайты (Р-4)"
+      ]
+    ]
+  },
+  {
+    "id": "en16",
+    "language": "en",
+    "query": "Where is the server deployment using Docker described?",
+    "relevant": [
+      [
+        "docs/ADMIN_GUIDE.md",
+        "2. Сервер в Docker ([архитектура](../reports/architecture.md), диаграмма размещения)"
+      ]
+    ]
+  },
+  {
+    "id": "en17",
+    "language": "en",
+    "query": "How can I repeat a local parallel forecasting benchmark?",
+    "relevant": [
+      [
+        "docs/PARALLEL_FORECAST.md",
+        "Повторение"
+      ]
+    ]
+  },
+  {
+    "id": "en18",
+    "language": "en",
+    "query": "What tasks are executed periodically by the scheduler?",
+    "relevant": [
+      [
+        "docs/ADMIN_GUIDE.md",
+        "Задачи по расписанию"
+      ]
+    ]
+  },
+  {
+    "id": "en19",
+    "language": "en",
+    "query": "How can I start the optional ML research variant?",
+    "relevant": [
+      [
+        "docs/editions-and-ml.md",
+        "Включение ML локально"
+      ]
+    ]
+  },
+  {
+    "id": "en20",
+    "language": "en",
+    "query": "How can I perform a local load test safely?",
+    "relevant": [
+      [
+        "docs/ADMIN_GUIDE.md",
+        "Нагрузочное тестирование"
+      ]
+    ]
+  }
+]

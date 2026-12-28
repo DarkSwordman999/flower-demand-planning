@@ -1,0 +1,116 @@
+[
+  {
+    "id": "holdout-ru-01",
+    "language": "ru",
+    "query": "белые розочки",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "バラ(白)"
+      ]
+    ]
+  },
+  {
+    "id": "holdout-ru-02",
+    "language": "ru",
+    "query": "гвоздики алого оттенка",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "カーネーション(赤)"
+      ]
+    ]
+  },
+  {
+    "id": "holdout-ru-03",
+    "language": "ru",
+    "query": "ирисы для букета",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "アイリス"
+      ]
+    ]
+  },
+  {
+    "id": "holdout-ru-04",
+    "language": "ru",
+    "query": "розовая эустома",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "トルコキキョウ(ピ)"
+      ]
+    ]
+  },
+  {
+    "id": "holdout-ru-05",
+    "language": "ru",
+    "query": "белая кустовая хризантема",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "スプレー菊(白)"
+      ]
+    ]
+  },
+  {
+    "id": "holdout-en-06",
+    "language": "en",
+    "query": "spray roses",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "スプレーバラ"
+      ]
+    ]
+  },
+  {
+    "id": "holdout-en-07",
+    "language": "en",
+    "query": "purple eustoma",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "トルコキキョウ(紫)"
+      ]
+    ]
+  },
+  {
+    "id": "holdout-en-08",
+    "language": "en",
+    "query": "pink roses",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "バラ(ピ)"
+      ]
+    ]
+  },
+  {
+    "id": "holdout-en-09",
+    "language": "en",
+    "query": "pink carnations",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "カーネーション(ピ)"
+      ]
+    ]
+  },
+  {
+    "id": "holdout-en-10",
+    "language": "en",
+    "query": "lily varieties",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "鉄砲ゆり"
+      ],
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "すかしゆり"
+      ]
+    ]
+  }
+]

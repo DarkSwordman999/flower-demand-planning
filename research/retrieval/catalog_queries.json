@@ -1,0 +1,222 @@
+[
+  {
+    "id": "ru01",
+    "language": "ru",
+    "query": "красные розы",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "バラ(赤)"
+      ]
+    ]
+  },
+  {
+    "id": "ru02",
+    "language": "ru",
+    "query": "белая эустома",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "トルコキキョウ(白)"
+      ]
+    ]
+  },
+  {
+    "id": "ru03",
+    "language": "ru",
+    "query": "розовая кустовая гвоздика",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "スプレーカーネ(ピ)"
+      ]
+    ]
+  },
+  {
+    "id": "ru04",
+    "language": "ru",
+    "query": "гербера",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "ガーベラ"
+      ]
+    ]
+  },
+  {
+    "id": "ru05",
+    "language": "ru",
+    "query": "цветы для весеннего букета тюльпаны",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "チューリップ"
+      ]
+    ]
+  },
+  {
+    "id": "ru06",
+    "language": "ru",
+    "query": "гипсофила",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "宿根かすみ草"
+      ]
+    ]
+  },
+  {
+    "id": "ru07",
+    "language": "ru",
+    "query": "белые фрезии",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "フリージア(白)"
+      ]
+    ]
+  },
+  {
+    "id": "ru08",
+    "language": "ru",
+    "query": "пионы",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "しゃくやく"
+      ]
+    ]
+  },
+  {
+    "id": "ru09",
+    "language": "ru",
+    "query": "подсолнечники",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "ひまわり"
+      ]
+    ]
+  },
+  {
+    "id": "ru10",
+    "language": "ru",
+    "query": "жёлтая кустовая хризантема",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "スプレー菊(黄)"
+      ]
+    ]
+  },
+  {
+    "id": "en11",
+    "language": "en",
+    "query": "red roses",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "バラ(赤)"
+      ]
+    ]
+  },
+  {
+    "id": "en12",
+    "language": "en",
+    "query": "pink lisianthus",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "トルコキキョウ(ピ)"
+      ]
+    ]
+  },
+  {
+    "id": "en13",
+    "language": "en",
+    "query": "white carnations",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "カーネーション(白)"
+      ]
+    ]
+  },
+  {
+    "id": "en14",
+    "language": "en",
+    "query": "alstroemeria",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "アルストロメリア"
+      ]
+    ]
+  },
+  {
+    "id": "en15",
+    "language": "en",
+    "query": "yellow freesia",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "フリージア(黄)"
+      ]
+    ]
+  },
+  {
+    "id": "en16",
+    "language": "en",
+    "query": "dahlias",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "ダリア"
+      ]
+    ]
+  },
+  {
+    "id": "en17",
+    "language": "en",
+    "query": "white spray chrysanthemums",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "スプレー菊(白)"
+      ]
+    ]
+  },
+  {
+    "id": "en18",
+    "language": "en",
+    "query": "sweet peas",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "スイトピー"
+      ]
+    ]
+  },
+  {
+    "id": "en19",
+    "language": "en",
+    "query": "yellow roses",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "バラ(黄)"
+      ]
+    ]
+  },
+  {
+    "id": "en20",
+    "language": "en",
+    "query": "daffodils",
+    "relevant": [
+      [
+        "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+        "水仙"
+      ]
+    ]
+  }
+]

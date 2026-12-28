@@ -19,3 +19,6 @@ release/
 app/*.db
 tools/report_generator/.pngopt.json
 backend/.coverage
+
+# Local retrieval model cache
+.embedding-cache/

@@ -1,0 +1,1416 @@
+{
+  "queries": 10,
+  "query_embedding_s": 0.04669838100016932,
+  "metrics": {
+    "fts": {
+      "recall@3": 0.8,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.845,
+      "median_ms": 0.29909550016782305,
+      "p95_ms": 3.5151399997630506
+    },
+    "vector": {
+      "recall@3": 0.5,
+      "recall@5": 0.7,
+      "recall@10": 0.7,
+      "mrr@10": 0.34500000000000003,
+      "median_ms": 0.46677800014549575,
+      "p95_ms": 1.3354579996303073
+    },
+    "trigram": {
+      "recall@3": 0.8,
+      "recall@5": 0.9,
+      "recall@10": 1.0,
+      "mrr@10": 0.775,
+      "median_ms": 1.76122049992955,
+      "p95_ms": 2.081456999803777
+    },
+    "hybrid": {
+      "recall@3": 0.85,
+      "recall@5": 0.9,
+      "recall@10": 1.0,
+      "mrr@10": 0.8099999999999999,
+      "median_ms": 0.8138084999700368,
+      "p95_ms": 4.873641999438405
+    },
+    "fts_trgm": {
+      "recall@3": 0.9,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.7583333333333333,
+      "median_ms": 2.130072999989352,
+      "p95_ms": 5.605199999536126
+    },
+    "vector_trgm": {
+      "recall@3": 0.9,
+      "recall@5": 0.95,
+      "recall@10": 1.0,
+      "mrr@10": 0.6416666666666667,
+      "median_ms": 2.238599000065733,
+      "p95_ms": 3.424495999752253
+    },
+    "all_hybrid": {
+      "recall@3": 0.9,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.875,
+      "median_ms": 2.601327500087791,
+      "p95_ms": 6.939836999208637
+    }
+  },
+  "per_query": [
+    {
+      "id": "holdout-ru-01",
+      "language": "ru",
+      "relevant": [
+        [
+          "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+          "バラ(白)"
+        ]
+      ],
+      "fts": {
+        "ids": [
+          "tokyo:20",
+          "tokyo:28",
+          "tokyo:34",
+          "tokyo:41",
+          "tokyo:47",
+          "tokyo:50",
+          "tokyo:55",
+          "tokyo:62",
+          "tokyo:63",
+          "tokyo:64"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.2
+      },
+      "vector": {
+        "ids": [
+          "tokyo:63",
+          "tokyo:34",
+          "tokyo:55",
+          "tokyo:65",
+          "tokyo:62",
+          "tokyo:64",
+          "tokyo:41",
+          "tokyo:66",
+          "tokyo:43",
+          "tokyo:37"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0
+      },
+      "trigram": {
+        "ids": [
+          "tokyo:47",
+          "tokyo:18",
+          "tokyo:20",
+          "tokyo:27",
+          "tokyo:28",
+          "tokyo:29",
+          "tokyo:32",
+          "tokyo:34",
+          "tokyo:40",
+          "tokyo:41"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "hybrid": {
+        "ids": [
+          "tokyo:34",
+          "tokyo:63",
+          "tokyo:55",
+          "tokyo:41",
+          "tokyo:62",
+          "tokyo:64",
+          "tokyo:20",
+          "tokyo:28",
+          "tokyo:65",
+          "tokyo:47"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.1
+      },
+      "fts_trgm": {
+        "ids": [
+          "tokyo:20",
+          "tokyo:47",
+          "tokyo:28",
+          "tokyo:34",
+          "tokyo:41",
+          "tokyo:18",
+          "tokyo:27",
+          "tokyo:29",
+          "tokyo:50",
+          "tokyo:32"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5
+      },
+      "vector_trgm": {
+        "ids": [
+          "tokyo:34",
+          "tokyo:41",
+          "tokyo:47",
+          "tokyo:63",
+          "tokyo:18",
+          "tokyo:20",
+          "tokyo:55",
+          "tokyo:27",
+          "tokyo:65",
+          "tokyo:28"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.3333333333333333
+      },
+      "all_hybrid": {
+        "ids": [
+          "tokyo:34",
+          "tokyo:41",
+          "tokyo:20",
+          "tokyo:47",
+          "tokyo:28",
+          "tokyo:63",
+          "tokyo:55",
+          "tokyo:62",
+          "tokyo:64",
+          "tokyo:18"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.25
+      }
+    },
+    {
+      "id": "holdout-ru-02",
+      "language": "ru",
+      "relevant": [
+        [
+          "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+          "カーネーション(赤)"
+        ]
+      ],
+      "fts": {
+        "ids": [
+          "tokyo:18",
+          "tokyo:19",
+          "tokyo:20",
+          "tokyo:21",
+          "tokyo:29",
+          "tokyo:30"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.25
+      },
+      "vector": {
+        "ids": [
+          "tokyo:29",
+          "tokyo:21",
+          "tokyo:56",
+          "tokyo:20",
+          "tokyo:30",
+          "tokyo:55",
+          "tokyo:63",
+          "tokyo:18",
+          "tokyo:62",
+          "tokyo:65"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5
+      },
+      "trigram": {
+        "ids": [
+          "tokyo:18",
+          "tokyo:19",
+          "tokyo:20",
+          "tokyo:21",
+          "tokyo:29",
+          "tokyo:30",
+          "tokyo:16",
+          "tokyo:22",
+          "tokyo:26",
+          "tokyo:36"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.25
+      },
+      "hybrid": {
+        "ids": [
+          "tokyo:29",
+          "tokyo:21",
+          "tokyo:20",
+          "tokyo:18",
+          "tokyo:30",
+          "tokyo:19",
+          "tokyo:56",
+          "tokyo:55",
+          "tokyo:63",
+          "tokyo:62"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5
+      },
+      "fts_trgm": {
+        "ids": [
+          "tokyo:18",
+          "tokyo:19",
+          "tokyo:20",
+          "tokyo:21",
+          "tokyo:29",
+          "tokyo:30",
+          "tokyo:16",
+          "tokyo:22",
+          "tokyo:26",
+          "tokyo:36"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.25
+      },
+      "vector_trgm": {
+        "ids": [
+          "tokyo:29",
+          "tokyo:21",
+          "tokyo:20",
+          "tokyo:18",
+          "tokyo:30",
+          "tokyo:19",
+          "tokyo:56",
+          "tokyo:55",
+          "tokyo:16",
+          "tokyo:63"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5
+      },
+      "all_hybrid": {
+        "ids": [
+          "tokyo:18",
+          "tokyo:21",
+          "tokyo:20",
+          "tokyo:29",
+          "tokyo:30",
+          "tokyo:19",
+          "tokyo:56",
+          "tokyo:55",
+          "tokyo:16",
+          "tokyo:63"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5
+      }
+    },
+    {
+      "id": "holdout-ru-03",
+      "language": "ru",
+      "relevant": [
+        [
+          "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+          "アイリス"
+        ]
+      ],
+      "fts": {
+        "ids": [
+          "tokyo:14"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "vector": {
+        "ids": [
+          "tokyo:37",
+          "tokyo:32",
+          "tokyo:31",
+          "tokyo:12",
+          "tokyo:45",
+          "tokyo:29",
+          "tokyo:34",
+          "tokyo:33",
+          "tokyo:35",
+          "tokyo:30"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0
+      },
+      "trigram": {
+        "ids": [
+          "tokyo:14",
+          "tokyo:20",
+          "tokyo:26",
+          "tokyo:28",
+          "tokyo:34",
+          "tokyo:41",
+          "tokyo:47",
+          "tokyo:50",
+          "tokyo:55",
+          "tokyo:62"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "hybrid": {
+        "ids": [
+          "tokyo:14",
+          "tokyo:37",
+          "tokyo:32",
+          "tokyo:31",
+          "tokyo:12",
+          "tokyo:45",
+          "tokyo:29",
+          "tokyo:34",
+          "tokyo:33",
+          "tokyo:35"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "fts_trgm": {
+        "ids": [
+          "tokyo:14",
+          "tokyo:20",
+          "tokyo:26",
+          "tokyo:28",
+          "tokyo:34",
+          "tokyo:41",
+          "tokyo:47",
+          "tokyo:50",
+          "tokyo:55",
+          "tokyo:62"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "vector_trgm": {
+        "ids": [
+          "tokyo:34",
+          "tokyo:14",
+          "tokyo:37",
+          "tokyo:20",
+          "tokyo:32",
+          "tokyo:26",
+          "tokyo:31",
+          "tokyo:12",
+          "tokyo:28",
+          "tokyo:45"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5
+      },
+      "all_hybrid": {
+        "ids": [
+          "tokyo:14",
+          "tokyo:34",
+          "tokyo:37",
+          "tokyo:20",
+          "tokyo:32",
+          "tokyo:26",
+          "tokyo:31",
+          "tokyo:12",
+          "tokyo:28",
+          "tokyo:45"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      }
+    },
+    {
+      "id": "holdout-ru-04",
+      "language": "ru",
+      "relevant": [
+        [
+          "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+          "トルコキキョウ(ピ)"
+        ]
+      ],
+      "fts": {
+        "ids": [
+          "tokyo:40",
+          "tokyo:41",
+          "tokyo:42",
+          "tokyo:43",
+          "tokyo:18",
+          "tokyo:27",
+          "tokyo:29",
+          "tokyo:32",
+          "tokyo:45"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "vector": {
+        "ids": [
+          "tokyo:45",
+          "tokyo:29",
+          "tokyo:32",
+          "tokyo:40",
+          "tokyo:27",
+          "tokyo:48",
+          "tokyo:18",
+          "tokyo:56",
+          "tokyo:31",
+          "tokyo:67"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.25
+      },
+      "trigram": {
+        "ids": [
+          "tokyo:40",
+          "tokyo:41",
+          "tokyo:42",
+          "tokyo:43",
+          "tokyo:31",
+          "tokyo:18",
+          "tokyo:27",
+          "tokyo:29",
+          "tokyo:32",
+          "tokyo:45"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "hybrid": {
+        "ids": [
+          "tokyo:40",
+          "tokyo:29",
+          "tokyo:45",
+          "tokyo:32",
+          "tokyo:27",
+          "tokyo:18",
+          "tokyo:41",
+          "tokyo:42",
+          "tokyo:43",
+          "tokyo:48"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "fts_trgm": {
+        "ids": [
+          "tokyo:40",
+          "tokyo:41",
+          "tokyo:42",
+          "tokyo:43",
+          "tokyo:18",
+          "tokyo:27",
+          "tokyo:29",
+          "tokyo:32",
+          "tokyo:45",
+          "tokyo:31"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "vector_trgm": {
+        "ids": [
+          "tokyo:40",
+          "tokyo:29",
+          "tokyo:45",
+          "tokyo:32",
+          "tokyo:27",
+          "tokyo:18",
+          "tokyo:31",
+          "tokyo:41",
+          "tokyo:42",
+          "tokyo:43"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "all_hybrid": {
+        "ids": [
+          "tokyo:40",
+          "tokyo:29",
+          "tokyo:18",
+          "tokyo:27",
+          "tokyo:45",
+          "tokyo:32",
+          "tokyo:41",
+          "tokyo:42",
+          "tokyo:43",
+          "tokyo:31"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      }
+    },
+    {
+      "id": "holdout-ru-05",
+      "language": "ru",
+      "relevant": [
+        [
+          "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+          "スプレー菊(白)"
+        ]
+      ],
+      "fts": {
+        "ids": [
+          "tokyo:34",
+          "tokyo:32",
+          "tokyo:33",
+          "tokyo:35",
+          "tokyo:55",
+          "tokyo:62",
+          "tokyo:63",
+          "tokyo:64",
+          "tokyo:65",
+          "tokyo:66"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "vector": {
+        "ids": [
+          "tokyo:55",
+          "tokyo:65",
+          "tokyo:62",
+          "tokyo:63",
+          "tokyo:34",
+          "tokyo:64",
+          "tokyo:41",
+          "tokyo:66",
+          "tokyo:43",
+          "tokyo:20"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.2
+      },
+      "trigram": {
+        "ids": [
+          "tokyo:32",
+          "tokyo:33",
+          "tokyo:34",
+          "tokyo:35",
+          "tokyo:55",
+          "tokyo:56",
+          "tokyo:57",
+          "tokyo:62",
+          "tokyo:63",
+          "tokyo:64"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.3333333333333333
+      },
+      "hybrid": {
+        "ids": [
+          "tokyo:34",
+          "tokyo:55",
+          "tokyo:62",
+          "tokyo:65",
+          "tokyo:63",
+          "tokyo:64",
+          "tokyo:66",
+          "tokyo:32",
+          "tokyo:33",
+          "tokyo:35"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "fts_trgm": {
+        "ids": [
+          "tokyo:32",
+          "tokyo:34",
+          "tokyo:33",
+          "tokyo:35",
+          "tokyo:55",
+          "tokyo:62",
+          "tokyo:63",
+          "tokyo:64",
+          "tokyo:56",
+          "tokyo:57"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5
+      },
+      "vector_trgm": {
+        "ids": [
+          "tokyo:55",
+          "tokyo:34",
+          "tokyo:62",
+          "tokyo:63",
+          "tokyo:64",
+          "tokyo:32",
+          "tokyo:33",
+          "tokyo:65",
+          "tokyo:35",
+          "tokyo:56"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5
+      },
+      "all_hybrid": {
+        "ids": [
+          "tokyo:34",
+          "tokyo:55",
+          "tokyo:62",
+          "tokyo:63",
+          "tokyo:64",
+          "tokyo:32",
+          "tokyo:33",
+          "tokyo:35",
+          "tokyo:65",
+          "tokyo:66"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      }
+    },
+    {
+      "id": "holdout-en-06",
+      "language": "en",
+      "relevant": [
+        [
+          "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+          "スプレーバラ"
+        ]
+      ],
+      "fts": {
+        "ids": [
+          "tokyo:31",
+          "tokyo:29",
+          "tokyo:30",
+          "tokyo:32",
+          "tokyo:33",
+          "tokyo:34",
+          "tokyo:35",
+          "tokyo:45",
+          "tokyo:46",
+          "tokyo:47"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "vector": {
+        "ids": [
+          "tokyo:32",
+          "tokyo:31",
+          "tokyo:35",
+          "tokyo:33",
+          "tokyo:29",
+          "tokyo:34",
+          "tokyo:37",
+          "tokyo:30",
+          "tokyo:45",
+          "tokyo:12"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5
+      },
+      "trigram": {
+        "ids": [
+          "tokyo:31",
+          "tokyo:29",
+          "tokyo:30",
+          "tokyo:32",
+          "tokyo:33",
+          "tokyo:34",
+          "tokyo:35",
+          "tokyo:45",
+          "tokyo:46",
+          "tokyo:47"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "hybrid": {
+        "ids": [
+          "tokyo:31",
+          "tokyo:32",
+          "tokyo:29",
+          "tokyo:33",
+          "tokyo:35",
+          "tokyo:30",
+          "tokyo:34",
+          "tokyo:45",
+          "tokyo:37",
+          "tokyo:46"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "fts_trgm": {
+        "ids": [
+          "tokyo:31",
+          "tokyo:29",
+          "tokyo:30",
+          "tokyo:32",
+          "tokyo:33",
+          "tokyo:34",
+          "tokyo:35",
+          "tokyo:45",
+          "tokyo:46",
+          "tokyo:47"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "vector_trgm": {
+        "ids": [
+          "tokyo:31",
+          "tokyo:32",
+          "tokyo:29",
+          "tokyo:33",
+          "tokyo:35",
+          "tokyo:30",
+          "tokyo:34",
+          "tokyo:45",
+          "tokyo:37",
+          "tokyo:46"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "all_hybrid": {
+        "ids": [
+          "tokyo:31",
+          "tokyo:32",
+          "tokyo:29",
+          "tokyo:30",
+          "tokyo:33",
+          "tokyo:35",
+          "tokyo:34",
+          "tokyo:45",
+          "tokyo:46",
+          "tokyo:47"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      }
+    },
+    {
+      "id": "holdout-en-07",
+      "language": "en",
+      "relevant": [
+        [
+          "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+          "トルコキキョウ(紫)"
+        ]
+      ],
+      "fts": {
+        "ids": [
+          "tokyo:42",
+          "tokyo:40",
+          "tokyo:41",
+          "tokyo:43"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "vector": {
+        "ids": [
+          "tokyo:42",
+          "tokyo:43",
+          "tokyo:40",
+          "tokyo:32",
+          "tokyo:41",
+          "tokyo:56",
+          "tokyo:34",
+          "tokyo:30",
+          "tokyo:67",
+          "tokyo:35"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "trigram": {
+        "ids": [
+          "tokyo:42",
+          "tokyo:40",
+          "tokyo:41",
+          "tokyo:43",
+          "tokyo:1",
+          "tokyo:10",
+          "tokyo:11",
+          "tokyo:12",
+          "tokyo:13",
+          "tokyo:14"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "hybrid": {
+        "ids": [
+          "tokyo:42",
+          "tokyo:40",
+          "tokyo:43",
+          "tokyo:41",
+          "tokyo:32",
+          "tokyo:56",
+          "tokyo:34",
+          "tokyo:30",
+          "tokyo:67",
+          "tokyo:35"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "fts_trgm": {
+        "ids": [
+          "tokyo:42",
+          "tokyo:40",
+          "tokyo:41",
+          "tokyo:43",
+          "tokyo:1",
+          "tokyo:10",
+          "tokyo:11",
+          "tokyo:12",
+          "tokyo:13",
+          "tokyo:14"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "vector_trgm": {
+        "ids": [
+          "tokyo:42",
+          "tokyo:40",
+          "tokyo:43",
+          "tokyo:41",
+          "tokyo:32",
+          "tokyo:1",
+          "tokyo:10",
+          "tokyo:56",
+          "tokyo:11",
+          "tokyo:34"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "all_hybrid": {
+        "ids": [
+          "tokyo:42",
+          "tokyo:40",
+          "tokyo:43",
+          "tokyo:41",
+          "tokyo:32",
+          "tokyo:1",
+          "tokyo:10",
+          "tokyo:56",
+          "tokyo:11",
+          "tokyo:34"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      }
+    },
+    {
+      "id": "holdout-en-08",
+      "language": "en",
+      "relevant": [
+        [
+          "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+          "バラ(ピ)"
+        ]
+      ],
+      "fts": {
+        "ids": [
+          "tokyo:45",
+          "tokyo:18",
+          "tokyo:27",
+          "tokyo:29",
+          "tokyo:31",
+          "tokyo:32",
+          "tokyo:40",
+          "tokyo:46",
+          "tokyo:47",
+          "tokyo:48"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "vector": {
+        "ids": [
+          "tokyo:32",
+          "tokyo:45",
+          "tokyo:29",
+          "tokyo:31",
+          "tokyo:40",
+          "tokyo:48",
+          "tokyo:37",
+          "tokyo:56",
+          "tokyo:67",
+          "tokyo:27"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5
+      },
+      "trigram": {
+        "ids": [
+          "tokyo:18",
+          "tokyo:27",
+          "tokyo:29",
+          "tokyo:32",
+          "tokyo:40",
+          "tokyo:45",
+          "tokyo:31",
+          "tokyo:46",
+          "tokyo:47",
+          "tokyo:48"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.16666666666666666
+      },
+      "hybrid": {
+        "ids": [
+          "tokyo:45",
+          "tokyo:32",
+          "tokyo:29",
+          "tokyo:31",
+          "tokyo:40",
+          "tokyo:27",
+          "tokyo:48",
+          "tokyo:18",
+          "tokyo:37",
+          "tokyo:46"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "fts_trgm": {
+        "ids": [
+          "tokyo:18",
+          "tokyo:27",
+          "tokyo:45",
+          "tokyo:29",
+          "tokyo:32",
+          "tokyo:31",
+          "tokyo:40",
+          "tokyo:46",
+          "tokyo:47",
+          "tokyo:48"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.3333333333333333
+      },
+      "vector_trgm": {
+        "ids": [
+          "tokyo:32",
+          "tokyo:29",
+          "tokyo:45",
+          "tokyo:40",
+          "tokyo:31",
+          "tokyo:27",
+          "tokyo:48",
+          "tokyo:18",
+          "tokyo:37",
+          "tokyo:46"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.3333333333333333
+      },
+      "all_hybrid": {
+        "ids": [
+          "tokyo:45",
+          "tokyo:29",
+          "tokyo:32",
+          "tokyo:27",
+          "tokyo:31",
+          "tokyo:40",
+          "tokyo:48",
+          "tokyo:18",
+          "tokyo:46",
+          "tokyo:47"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      }
+    },
+    {
+      "id": "holdout-en-09",
+      "language": "en",
+      "relevant": [
+        [
+          "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+          "カーネーション(ピ)"
+        ]
+      ],
+      "fts": {
+        "ids": [
+          "tokyo:18",
+          "tokyo:29",
+          "tokyo:19",
+          "tokyo:20",
+          "tokyo:21",
+          "tokyo:27",
+          "tokyo:30",
+          "tokyo:32",
+          "tokyo:40",
+          "tokyo:45"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "vector": {
+        "ids": [
+          "tokyo:29",
+          "tokyo:18",
+          "tokyo:32",
+          "tokyo:30",
+          "tokyo:45",
+          "tokyo:27",
+          "tokyo:40",
+          "tokyo:21",
+          "tokyo:56",
+          "tokyo:48"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5
+      },
+      "trigram": {
+        "ids": [
+          "tokyo:18",
+          "tokyo:19",
+          "tokyo:20",
+          "tokyo:21",
+          "tokyo:29",
+          "tokyo:30",
+          "tokyo:27",
+          "tokyo:32",
+          "tokyo:40",
+          "tokyo:45"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "hybrid": {
+        "ids": [
+          "tokyo:18",
+          "tokyo:29",
+          "tokyo:32",
+          "tokyo:30",
+          "tokyo:27",
+          "tokyo:21",
+          "tokyo:45",
+          "tokyo:40",
+          "tokyo:19",
+          "tokyo:20"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "fts_trgm": {
+        "ids": [
+          "tokyo:18",
+          "tokyo:19",
+          "tokyo:29",
+          "tokyo:20",
+          "tokyo:21",
+          "tokyo:27",
+          "tokyo:30",
+          "tokyo:32",
+          "tokyo:40",
+          "tokyo:45"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "vector_trgm": {
+        "ids": [
+          "tokyo:18",
+          "tokyo:29",
+          "tokyo:30",
+          "tokyo:32",
+          "tokyo:21",
+          "tokyo:27",
+          "tokyo:45",
+          "tokyo:40",
+          "tokyo:19",
+          "tokyo:20"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "all_hybrid": {
+        "ids": [
+          "tokyo:18",
+          "tokyo:29",
+          "tokyo:21",
+          "tokyo:30",
+          "tokyo:32",
+          "tokyo:27",
+          "tokyo:45",
+          "tokyo:40",
+          "tokyo:19",
+          "tokyo:20"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      }
+    },
+    {
+      "id": "holdout-en-10",
+      "language": "en",
+      "relevant": [
+        [
+          "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+          "鉄砲ゆり"
+        ],
+        [
+          "https://www.opendata.metro.tokyo.lg.jp/shijyou/2025/result_quantity_flower.csv",
+          "すかしゆり"
+        ]
+      ],
+      "fts": {
+        "ids": [
+          "tokyo:6",
+          "tokyo:69"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "vector": {
+        "ids": [
+          "tokyo:32",
+          "tokyo:37",
+          "tokyo:43",
+          "tokyo:12",
+          "tokyo:68",
+          "tokyo:57",
+          "tokyo:35",
+          "tokyo:56",
+          "tokyo:67",
+          "tokyo:40"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0
+      },
+      "trigram": {
+        "ids": [
+          "tokyo:6",
+          "tokyo:69",
+          "tokyo:40",
+          "tokyo:41",
+          "tokyo:42",
+          "tokyo:43"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "hybrid": {
+        "ids": [
+          "tokyo:32",
+          "tokyo:6",
+          "tokyo:37",
+          "tokyo:69",
+          "tokyo:43",
+          "tokyo:12",
+          "tokyo:68",
+          "tokyo:57",
+          "tokyo:35",
+          "tokyo:56"
+        ],
+        "recall@3": 0.5,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5
+      },
+      "fts_trgm": {
+        "ids": [
+          "tokyo:6",
+          "tokyo:69",
+          "tokyo:40",
+          "tokyo:41",
+          "tokyo:42",
+          "tokyo:43"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "vector_trgm": {
+        "ids": [
+          "tokyo:43",
+          "tokyo:40",
+          "tokyo:32",
+          "tokyo:6",
+          "tokyo:37",
+          "tokyo:69",
+          "tokyo:12",
+          "tokyo:41",
+          "tokyo:42",
+          "tokyo:68"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "mrr@10": 0.25
+      },
+      "all_hybrid": {
+        "ids": [
+          "tokyo:6",
+          "tokyo:69",
+          "tokyo:43",
+          "tokyo:40",
+          "tokyo:32",
+          "tokyo:37",
+          "tokyo:12",
+          "tokyo:41",
+          "tokyo:42",
+          "tokyo:68"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      }
+    }
+  ],
+  "corpus_sha256": "e84b14ed8478ec0cabb59f7814574725948b540a60c4d771e80926e072a2bad1",
+  "documents": 69,
+  "corpus_kind": "public Tokyo labels",
+  "source_csv_sha256": "2ae94957f15feec37abc59a2269360dbb4a137748bf0fcfac99eae69d6704a52",
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "dimensions": 384,
+  "index": "exact cosine (not HNSW)",
+  "postgres": "PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "pgvector": "0.8.0",
+  "pg_trgm": "1.6",
+  "trigram_ranking": "exact word_similarity and heading similarity",
+  "index_build_s": null,
+  "packages": {
+    "fastembed": "0.10.0",
+    "onnxruntime": "1.32.0",
+    "psycopg2-binary": "2.9.13"
+  },
+  "model_checkpoint": {
+    "repository": "Qdrant/paraphrase-multilingual-MiniLM-L12-v2-onnx-Q",
+    "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+    "onnx_sha256": "634d0f66c29dc934c8fa72b8a4fe91dd4d420a22f1d82a241058d4316e659a99",
+    "max_input_tokens": 128
+  },
+  "queries_sha256": "52098d109ec2b164a220d4e8683b3dadba1d18c553249d07207692cfc4f1bb48"
+}

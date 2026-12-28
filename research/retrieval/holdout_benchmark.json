@@ -1,0 +1,657 @@
+{
+  "queries": 10,
+  "query_embedding_s": 0.08164062800005922,
+  "metrics": {
+    "fts": {
+      "recall@3": 0.4,
+      "recall@5": 0.4,
+      "recall@10": 0.5,
+      "mrr@10": 0.36428571428571427,
+      "median_ms": 0.5467144999329321,
+      "p95_ms": 5.557571999815991
+    },
+    "vector": {
+      "recall@3": 0.3,
+      "recall@5": 0.7,
+      "recall@10": 0.7,
+      "mrr@10": 0.34500000000000003,
+      "median_ms": 0.49959800003307464,
+      "p95_ms": 1.2581830001181515
+    },
+    "hybrid": {
+      "recall@3": 0.3,
+      "recall@5": 0.5,
+      "recall@10": 0.8,
+      "mrr@10": 0.29083333333333333,
+      "median_ms": 1.2762685003053775,
+      "p95_ms": 6.852629000150046
+    }
+  },
+  "per_query": [
+    {
+      "id": "holdout-ru-01",
+      "language": "ru",
+      "relevant": [
+        [
+          "docs/stock-safety.md",
+          "Защита оформления продаж и резервов"
+        ]
+      ],
+      "fts": {
+        "ids": [
+          "docs/USER_GUIDE.md:3",
+          "docs/stock-safety.md:1",
+          "docs/INTEGRATION.md:2",
+          "docs/INTEGRATION.md:5",
+          "docs/PARALLEL_FORECAST.md:2",
+          "docs/ADMIN_GUIDE.md:4",
+          "docs/USER_GUIDE.md:7",
+          "docs/editions-and-ml.md:4",
+          "docs/INTEGRATION.md:3",
+          "docs/USER_GUIDE.md:9"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5
+      },
+      "vector": {
+        "ids": [
+          "docs/USER_GUIDE.md:7",
+          "docs/USER_GUIDE.md:3",
+          "docs/USER_GUIDE.md:6",
+          "docs/stock-safety.md:1",
+          "docs/USER_GUIDE.md:4",
+          "docs/INTEGRATION.md:2",
+          "docs/INTEGRATION.md:5",
+          "docs/USER_GUIDE.md:10",
+          "docs/USER_GUIDE.md:9",
+          "docs/stock-safety.md:2"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.25
+      },
+      "hybrid": {
+        "ids": [
+          "docs/USER_GUIDE.md:3",
+          "docs/stock-safety.md:1",
+          "docs/USER_GUIDE.md:7",
+          "docs/INTEGRATION.md:2",
+          "docs/INTEGRATION.md:5",
+          "docs/USER_GUIDE.md:9",
+          "docs/USER_GUIDE.md:6",
+          "docs/PARALLEL_FORECAST.md:2",
+          "docs/USER_GUIDE.md:4",
+          "docs/ADMIN_GUIDE.md:4"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5
+      }
+    },
+    {
+      "id": "holdout-ru-02",
+      "language": "ru",
+      "relevant": [
+        [
+          "docs/USER_GUIDE.md",
+          "Менеджер по закупкам"
+        ]
+      ],
+      "fts": {
+        "ids": [
+          "docs/USER_GUIDE.md:3",
+          "docs/USER_GUIDE.md:5",
+          "docs/stock-safety.md:1",
+          "docs/USER_GUIDE.md:1",
+          "docs/USER_GUIDE.md:6",
+          "docs/ADMIN_GUIDE.md:4",
+          "docs/INTEGRATION.md:1",
+          "docs/INTEGRATION.md:4",
+          "docs/LOGGING.md:2",
+          "docs/LOGGING.md:3"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "vector": {
+        "ids": [
+          "docs/USER_GUIDE.md:3",
+          "docs/USER_GUIDE.md:8",
+          "docs/USER_GUIDE.md:4",
+          "docs/USER_GUIDE.md:7",
+          "docs/ADMIN_GUIDE.md:7",
+          "docs/USER_GUIDE.md:6",
+          "docs/editions-and-ml.md:4",
+          "docs/USER_GUIDE.md:1",
+          "docs/USER_GUIDE.md:9",
+          "docs/stock-safety.md:1"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "hybrid": {
+        "ids": [
+          "docs/USER_GUIDE.md:3",
+          "docs/USER_GUIDE.md:6",
+          "docs/USER_GUIDE.md:1",
+          "docs/stock-safety.md:1",
+          "docs/USER_GUIDE.md:5",
+          "docs/USER_GUIDE.md:8",
+          "docs/USER_GUIDE.md:4",
+          "docs/USER_GUIDE.md:7",
+          "docs/ADMIN_GUIDE.md:7",
+          "docs/ADMIN_GUIDE.md:4"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      }
+    },
+    {
+      "id": "holdout-ru-03",
+      "language": "ru",
+      "relevant": [
+        [
+          "docs/INTEGRATION.md",
+          "«1С:Розница» и кассы"
+        ]
+      ],
+      "fts": {
+        "ids": [
+          "docs/stock-safety.md:1",
+          "docs/PARALLEL_FORECAST.md:2",
+          "docs/USER_GUIDE.md:8",
+          "docs/ADMIN_GUIDE.md:4",
+          "docs/INTEGRATION.md:3",
+          "docs/editions-and-ml.md:4",
+          "docs/INTEGRATION.md:4",
+          "docs/USER_GUIDE.md:10",
+          "docs/ADMIN_GUIDE.md:1",
+          "docs/ADMIN_GUIDE.md:10"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.14285714285714285
+      },
+      "vector": {
+        "ids": [
+          "docs/USER_GUIDE.md:5",
+          "docs/USER_GUIDE.md:7",
+          "docs/USER_GUIDE.md:10",
+          "docs/INTEGRATION.md:2",
+          "docs/INTEGRATION.md:3",
+          "docs/USER_GUIDE.md:6",
+          "docs/ADMIN_GUIDE.md:11",
+          "docs/USER_GUIDE.md:3",
+          "docs/stock-safety.md:1",
+          "docs/USER_GUIDE.md:4"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0
+      },
+      "hybrid": {
+        "ids": [
+          "docs/stock-safety.md:1",
+          "docs/INTEGRATION.md:3",
+          "docs/USER_GUIDE.md:10",
+          "docs/USER_GUIDE.md:5",
+          "docs/PARALLEL_FORECAST.md:2",
+          "docs/USER_GUIDE.md:7",
+          "docs/USER_GUIDE.md:8",
+          "docs/ADMIN_GUIDE.md:4",
+          "docs/INTEGRATION.md:2",
+          "docs/USER_GUIDE.md:6"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0
+      }
+    },
+    {
+      "id": "holdout-ru-04",
+      "language": "ru",
+      "relevant": [
+        [
+          "docs/ADMIN_GUIDE.md",
+          "Задачи по расписанию"
+        ]
+      ],
+      "fts": {
+        "ids": [
+          "docs/ADMIN_GUIDE.md:7",
+          "docs/stock-safety.md:1",
+          "docs/LOGGING.md:2",
+          "docs/ADMIN_GUIDE.md:1",
+          "docs/ADMIN_GUIDE.md:10",
+          "docs/ADMIN_GUIDE.md:6",
+          "docs/INTEGRATION.md:5",
+          "docs/LOGGING.md:3",
+          "docs/PARALLEL_FORECAST.md:2",
+          "docs/USER_GUIDE.md:8"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "vector": {
+        "ids": [
+          "docs/LOGGING.md:2",
+          "docs/LOGGING.md:3",
+          "docs/USER_GUIDE.md:1",
+          "docs/ADMIN_GUIDE.md:1",
+          "docs/ADMIN_GUIDE.md:10",
+          "docs/ADMIN_GUIDE.md:9",
+          "docs/editions-and-ml.md:1",
+          "docs/ADMIN_GUIDE.md:2",
+          "docs/editions-and-ml.md:2",
+          "docs/USER_GUIDE.md:2"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0
+      },
+      "hybrid": {
+        "ids": [
+          "docs/LOGGING.md:2",
+          "docs/ADMIN_GUIDE.md:1",
+          "docs/LOGGING.md:3",
+          "docs/ADMIN_GUIDE.md:10",
+          "docs/ADMIN_GUIDE.md:7",
+          "docs/stock-safety.md:1",
+          "docs/USER_GUIDE.md:1",
+          "docs/ADMIN_GUIDE.md:6",
+          "docs/ADMIN_GUIDE.md:9",
+          "docs/INTEGRATION.md:5"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.2
+      }
+    },
+    {
+      "id": "holdout-ru-05",
+      "language": "ru",
+      "relevant": [
+        [
+          "docs/ADMIN_GUIDE.md",
+          "Пользователи и роли"
+        ]
+      ],
+      "fts": {
+        "ids": [
+          "docs/ADMIN_GUIDE.md:4",
+          "docs/stock-safety.md:1",
+          "docs/LOGGING.md:2",
+          "docs/USER_GUIDE.md:8",
+          "docs/editions-and-ml.md:4",
+          "docs/ADMIN_GUIDE.md:2",
+          "docs/PARALLEL_FORECAST.md:2",
+          "docs/USER_GUIDE.md:3",
+          "docs/ADMIN_GUIDE.md:7",
+          "docs/INTEGRATION.md:4"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0
+      },
+      "vector": {
+        "ids": [
+          "docs/USER_GUIDE.md:9",
+          "docs/USER_GUIDE.md:7",
+          "docs/USER_GUIDE.md:10",
+          "docs/ADMIN_GUIDE.md:6",
+          "docs/USER_GUIDE.md:4",
+          "docs/stock-safety.md:1",
+          "docs/USER_GUIDE.md:3",
+          "docs/USER_GUIDE.md:6",
+          "docs/stock-safety.md:2",
+          "docs/INTEGRATION.md:3"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.25
+      },
+      "hybrid": {
+        "ids": [
+          "docs/stock-safety.md:1",
+          "docs/USER_GUIDE.md:3",
+          "docs/ADMIN_GUIDE.md:4",
+          "docs/USER_GUIDE.md:9",
+          "docs/USER_GUIDE.md:7",
+          "docs/LOGGING.md:2",
+          "docs/USER_GUIDE.md:10",
+          "docs/ADMIN_GUIDE.md:6",
+          "docs/USER_GUIDE.md:8",
+          "docs/USER_GUIDE.md:4"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.125
+      }
+    },
+    {
+      "id": "holdout-en-06",
+      "language": "en",
+      "relevant": [
+        [
+          "docs/INTEGRATION.md",
+          "Поставщики"
+        ]
+      ],
+      "fts": {
+        "ids": [
+          "docs/ADMIN_GUIDE.md:2"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0
+      },
+      "vector": {
+        "ids": [
+          "docs/USER_GUIDE.md:1",
+          "docs/PARALLEL_FORECAST.md:2",
+          "docs/ADMIN_GUIDE.md:11",
+          "docs/ADMIN_GUIDE.md:2",
+          "docs/editions-and-ml.md:4",
+          "docs/USER_GUIDE.md:9",
+          "docs/USER_GUIDE.md:4",
+          "docs/PARALLEL_FORECAST.md:1",
+          "docs/ADMIN_GUIDE.md:6",
+          "docs/USER_GUIDE.md:3"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0
+      },
+      "hybrid": {
+        "ids": [
+          "docs/ADMIN_GUIDE.md:2",
+          "docs/USER_GUIDE.md:1",
+          "docs/PARALLEL_FORECAST.md:2",
+          "docs/ADMIN_GUIDE.md:11",
+          "docs/editions-and-ml.md:4",
+          "docs/USER_GUIDE.md:9",
+          "docs/USER_GUIDE.md:4",
+          "docs/PARALLEL_FORECAST.md:1",
+          "docs/ADMIN_GUIDE.md:6",
+          "docs/USER_GUIDE.md:3"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0
+      }
+    },
+    {
+      "id": "holdout-en-07",
+      "language": "en",
+      "relevant": [
+        [
+          "docs/ADMIN_GUIDE.md",
+          "1. Windows без установки (один компьютер или небольшая сеть)"
+        ]
+      ],
+      "fts": {
+        "ids": [
+          "docs/ADMIN_GUIDE.md:3",
+          "docs/ADMIN_GUIDE.md:10",
+          "docs/ADMIN_GUIDE.md:2",
+          "docs/ADMIN_GUIDE.md:9",
+          "docs/PARALLEL_FORECAST.md:4",
+          "docs/editions-and-ml.md:3"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0
+      },
+      "vector": {
+        "ids": [
+          "docs/ADMIN_GUIDE.md:1",
+          "docs/ADMIN_GUIDE.md:3",
+          "docs/ADMIN_GUIDE.md:9",
+          "docs/USER_GUIDE.md:5",
+          "docs/ADMIN_GUIDE.md:2",
+          "docs/PARALLEL_FORECAST.md:4",
+          "docs/editions-and-ml.md:3",
+          "docs/editions-and-ml.md:1",
+          "docs/ADMIN_GUIDE.md:11",
+          "docs/INTEGRATION.md:2"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "hybrid": {
+        "ids": [
+          "docs/ADMIN_GUIDE.md:3",
+          "docs/ADMIN_GUIDE.md:9",
+          "docs/ADMIN_GUIDE.md:2",
+          "docs/PARALLEL_FORECAST.md:4",
+          "docs/editions-and-ml.md:3",
+          "docs/ADMIN_GUIDE.md:1",
+          "docs/ADMIN_GUIDE.md:10",
+          "docs/USER_GUIDE.md:5",
+          "docs/editions-and-ml.md:1",
+          "docs/ADMIN_GUIDE.md:11"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.16666666666666666
+      }
+    },
+    {
+      "id": "holdout-en-08",
+      "language": "en",
+      "relevant": [
+        [
+          "docs/USER_GUIDE.md",
+          "Продавец-флорист"
+        ]
+      ],
+      "fts": {
+        "ids": [
+          "docs/ADMIN_GUIDE.md:6",
+          "docs/INTEGRATION.md:4"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0
+      },
+      "vector": {
+        "ids": [
+          "docs/USER_GUIDE.md:1",
+          "docs/USER_GUIDE.md:6",
+          "docs/USER_GUIDE.md:7",
+          "docs/PARALLEL_FORECAST.md:2",
+          "docs/USER_GUIDE.md:4",
+          "docs/USER_GUIDE.md:3",
+          "docs/editions-and-ml.md:4",
+          "docs/USER_GUIDE.md:9",
+          "docs/USER_GUIDE.md:8",
+          "docs/stock-safety.md:1"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5
+      },
+      "hybrid": {
+        "ids": [
+          "docs/ADMIN_GUIDE.md:6",
+          "docs/USER_GUIDE.md:1",
+          "docs/INTEGRATION.md:4",
+          "docs/USER_GUIDE.md:6",
+          "docs/USER_GUIDE.md:7",
+          "docs/PARALLEL_FORECAST.md:2",
+          "docs/USER_GUIDE.md:4",
+          "docs/USER_GUIDE.md:3",
+          "docs/editions-and-ml.md:4",
+          "docs/USER_GUIDE.md:9"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.25
+      }
+    },
+    {
+      "id": "holdout-en-09",
+      "language": "en",
+      "relevant": [
+        [
+          "docs/PARALLEL_FORECAST.md",
+          "Воспроизводимый эксперимент"
+        ]
+      ],
+      "fts": {
+        "ids": [
+          "docs/PARALLEL_FORECAST.md:1",
+          "docs/ADMIN_GUIDE.md:4"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr@10": 0
+      },
+      "vector": {
+        "ids": [
+          "docs/PARALLEL_FORECAST.md:1",
+          "docs/USER_GUIDE.md:8",
+          "docs/editions-and-ml.md:1",
+          "docs/editions-and-ml.md:4",
+          "docs/PARALLEL_FORECAST.md:3",
+          "docs/USER_GUIDE.md:4",
+          "docs/USER_GUIDE.md:3",
+          "docs/stock-safety.md:2",
+          "docs/editions-and-ml.md:5",
+          "docs/PARALLEL_FORECAST.md:2"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.2
+      },
+      "hybrid": {
+        "ids": [
+          "docs/PARALLEL_FORECAST.md:1",
+          "docs/ADMIN_GUIDE.md:4",
+          "docs/USER_GUIDE.md:8",
+          "docs/editions-and-ml.md:1",
+          "docs/editions-and-ml.md:4",
+          "docs/PARALLEL_FORECAST.md:3",
+          "docs/USER_GUIDE.md:4",
+          "docs/USER_GUIDE.md:3",
+          "docs/stock-safety.md:2",
+          "docs/editions-and-ml.md:5"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.16666666666666666
+      }
+    },
+    {
+      "id": "holdout-en-10",
+      "language": "en",
+      "relevant": [
+        [
+          "docs/LOGGING.md",
+          "Формат и наблюдение"
+        ]
+      ],
+      "fts": {
+        "ids": [
+          "docs/LOGGING.md:2",
+          "docs/LOGGING.md:1"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0
+      },
+      "vector": {
+        "ids": [
+          "docs/LOGGING.md:1",
+          "docs/USER_GUIDE.md:5",
+          "docs/USER_GUIDE.md:10",
+          "docs/LOGGING.md:2",
+          "docs/ADMIN_GUIDE.md:11",
+          "docs/USER_GUIDE.md:4",
+          "docs/INTEGRATION.md:3",
+          "docs/USER_GUIDE.md:1",
+          "docs/LOGGING.md:3",
+          "docs/ADMIN_GUIDE.md:6"
+        ],
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.25
+      },
+      "hybrid": {
+        "ids": [
+          "docs/LOGGING.md:1",
+          "docs/LOGGING.md:2",
+          "docs/USER_GUIDE.md:5",
+          "docs/USER_GUIDE.md:10",
+          "docs/ADMIN_GUIDE.md:11",
+          "docs/USER_GUIDE.md:4",
+          "docs/INTEGRATION.md:3",
+          "docs/USER_GUIDE.md:1",
+          "docs/LOGGING.md:3",
+          "docs/ADMIN_GUIDE.md:6"
+        ],
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.5
+      }
+    }
+  ],
+  "corpus_sha256": "60712102ad127733950cbd56fd22d7b57db8d73dd8a98088b2096c826e3a1424",
+  "documents": 41,
+  "corpus_kind": "documentation",
+  "source_csv_sha256": null,
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "dimensions": 384,
+  "index": "exact cosine (not HNSW)",
+  "postgres": "PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "pgvector": "0.8.0",
+  "index_build_s": null,
+  "packages": {
+    "fastembed": "0.10.0",
+    "onnxruntime": "1.32.0",
+    "psycopg2-binary": "2.9.13"
+  },
+  "model_checkpoint": {
+    "repository": "Qdrant/paraphrase-multilingual-MiniLM-L12-v2-onnx-Q",
+    "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+    "onnx_sha256": "634d0f66c29dc934c8fa72b8a4fe91dd4d420a22f1d82a241058d4316e659a99",
+    "max_input_tokens": 128
+  },
+  "queries_sha256": "3d3f1fba96bb08ea43f84dc95ee676e817d5c01af9611e40313e6da416c67075"
+}

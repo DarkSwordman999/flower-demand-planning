@@ -36,6 +36,13 @@ def test_log_templates_ids_and_privacy(session, events):
     def diagnostic_error():
         raise ValueError("private-password-marker")
 
+    # When a production frontend was built first, its catch-all route is
+    # already registered. Keep diagnostic routes ahead of it in this test.
+    fallback = [route for route in app.router.routes if getattr(route, "path", "") == "/{path:path}"]
+    for route in fallback:
+        app.router.routes.remove(route)
+        app.router.routes.append(route)
+
     with TestClient(app) as c:
         first = c.get("/diagnostic/private-path-marker?secret=private-query-marker",
                       headers={"Authorization": "Bearer private-token-marker",

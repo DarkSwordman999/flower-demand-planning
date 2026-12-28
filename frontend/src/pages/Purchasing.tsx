@@ -50,7 +50,12 @@ export function CalcPopover({ calc }: { calc: any }) {
       title="Обоснование расчёта"
       content={
         <div style={{ maxWidth: 360 }}>
-          <div>Уровень обслуживания α = {num(calc.alpha, 3)} (Cu / (Cu + Co))</div>
+          <div>Целевой уровень α = {num(calc.alpha, 3)} (Cu / (Cu + Co))</div>
+          {calc.economics && <div>
+            Продажа {money(calc.economics.sale_price)}, закупка {money(calc.economics.purchase_cost)} за ед.<br />
+            Cu — упущенная маржа {money(calc.economics.cu)}; Co — чистые потери {money(calc.economics.co)}.
+            Возврат стоимости {money(calc.economics.recovery)}. α до ограничения: {num(calc.economics.alpha_raw, 3)}.
+          </div>}
           <div>
             Спрос до следующей поставки: средний {num(calc.mean_demand)}, квантиль α — D = {num(calc.D)} ({calc.days} дн.)
           </div>
@@ -58,6 +63,8 @@ export function CalcPopover({ calc }: { calc: any }) {
           <div>Заказы в пути: Z = {num(calc.Z)}</div>
           <div>Q = max(0, D − S − Z) = {num(calc.q_raw)}</div>
           <div>Предел — продажи за срок годности: {num(calc.cap_shelf_life)}</div>
+          {calc.after_pack_qty !== undefined && <div>После предела {num(calc.before_pack_qty)} → после кратности {num(calc.after_pack_qty)} (до общей суммы и бюджета).</div>}
+          {calc.sensitivity?.length > 0 && <div>Чувствительность α (до общей суммы и бюджета): {calc.sensitivity.map((x: any) => `${num(x.alpha, 2)} → ${num(x.qty_before_supplier_budget)}`).join("; ")}</div>}
           {calc.scenario_days?.length > 0 && <div>Сценарий праздника: {calc.scenario_days.map(d).join(", ")}</div>}
           {calc.notes?.map((n: string) => (
             <div key={n}>• {n}</div>

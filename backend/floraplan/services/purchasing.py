@@ -63,11 +63,19 @@ def abc_classes(db: Session, until: date, days: int = 90) -> dict[int, str]:
     return out
 
 
-def service_level(price: float, cost: float, salvage: float, lo: float, hi: float) -> float:
+def order_economics(price: float, cost: float, salvage: float, lo: float, hi: float) -> dict:
+    """Newsvendor costs per unit; salvage is expected net recovery / purchase cost."""
     cu = max(price - cost, 0.0)
-    co = max(cost * (1 - salvage), 0.01)
-    return min(max(cu / (cu + co), lo), hi)
+    recovery = cost * salvage
+    co = max(cost - recovery, 0.01)
+    raw = cu / (cu + co)
+    return {"cu": cu, "co": co, "sale_price": price, "purchase_cost": cost,
+            "recovery": recovery, "salvage_share": salvage, "alpha_raw": raw,
+            "alpha_min": lo, "alpha_max": hi, "alpha": min(max(raw, lo), hi)}
 
+
+def service_level(price: float, cost: float, salvage: float, lo: float, hi: float) -> float:
+    return order_economics(price, cost, salvage, lo, hi)["alpha"]
 
 def ceil_to(q: float, pack: int) -> float:
     pack = max(int(pack), 1)
@@ -213,8 +221,9 @@ def plan(db: Session, supplier_id: int, order_date: date | None = None, delivery
                     dem[d] = dem[d] / max(base_coef, 1e-6) * k     # 4.3.2: коэффициент сценария вместо календарного
                     factor_days.append(d)
         window = [dem[d] for d in sorted(dem) if d < window_end]
-        alpha = service_level(p.price, c.price, float(s["salvage_share"]), float(s["service_level_min"]),
-                              float(s["service_level_max"]))
+        economics = order_economics(p.price, c.price, float(s["salvage_share"]), float(s["service_level_min"]),
+                                    float(s["service_level_max"]))
+        alpha = economics["alpha"]
         D = tm.period_quantile(window, sigma.get(p.id, 0.5), alpha)
         S = usable_stock(stock[p.id], {d: v for d, v in dem.items() if d < window_end}, order_date)
         Z = transit[p.id]
@@ -228,10 +237,16 @@ def plan(db: Session, supplier_id: int, order_date: date | None = None, delivery
             "abc": abc.get(p.id, "C"), "price": c.price, "pack_multiple": c.pack_multiple,
             "recommended_qty": q, "ordered_qty": q,
             "calc": {"D": round(D, 1), "S": round(S, 1), "Z": round(Z, 1), "alpha": round(alpha, 3),
+                     "economics": economics, "before_pack_qty": round(q_cap, 3), "after_pack_qty": q,
                      "mean_demand": round(sum(window), 1), "q_raw": round(q_raw, 1),
                      "cap_shelf_life": round(cap, 1), "days": len(window),
                      "scenario_days": [str(d) for d in sorted(factor_days)], "notes": []},
         })
+        for target in (0.8, 0.9):
+            if float(s["service_level_min"]) <= target <= float(s["service_level_max"]):
+                alternative = tm.period_quantile(window, sigma.get(p.id, 0.5), target)
+                lines[-1]["calc"].setdefault("sensitivity", []).append({
+                    "alpha": target, "qty_before_supplier_budget": ceil_to(min(max(0, alternative - S - Z), cap), c.pack_multiple)})
         if q_raw > cap + 1e-9:
             lines[-1]["calc"]["notes"].append(f"ограничено продажами за срок годности ({p.shelf_life_days} дн.)")
     total = lambda: sum(x["ordered_qty"] * x["price"] for x in lines)  # noqa: E731

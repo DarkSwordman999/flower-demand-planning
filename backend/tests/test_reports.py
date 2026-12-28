@@ -52,7 +52,8 @@ def test_turnover(session, data):
 
 
 def test_accuracy_weekly_wape(session, data):
-    run = ForecastRun(base_date=D1, status="ok", model_id=1)
+    run = ForecastRun(base_date=D1, status="ok", model_id=1,
+                      finished_at=datetime.combine(D1-timedelta(days=1), datetime.min.time()))
     session.add(run)
     session.flush()
     session.execute(insert(Forecast), [
@@ -68,7 +69,8 @@ def test_accuracy_weekly_wape(session, data):
 
 
 def test_accuracy_by_location_keeps_errors_separate(session, data):
-    run = ForecastRun(base_date=D1, status="ok", model_id=1)
+    run = ForecastRun(base_date=D1, status="ok", model_id=1,
+                      finished_at=datetime.combine(D1-timedelta(days=1), datetime.min.time()))
     session.add(run)
     session.flush()
     session.execute(insert(Forecast), [
@@ -99,7 +101,7 @@ def test_abcxyz(session, data):
 
 def test_api_reports_and_xlsx(client, login, session, data):
     h = login("director")
-    assert len(client.get("/api/reports", headers=h).json()) == 6
+    assert len(client.get("/api/reports", headers=h).json()) == 8
     r = client.get("/api/reports/sales", headers=h, params={"date_from": str(D1), "group_by": "group"}).json()
     assert r["columns"][0]["title"] == "Группа" and r["totals"]["revenue"] > 0
     x = client.get("/api/reports/writeoffs/xlsx", headers=h, params={"date_from": str(D1), "group_by": "reason"})
@@ -118,3 +120,42 @@ def test_every_report_exports_to_xlsx(client, login, data):
         x = client.get(f"/api/reports/{rep['code']}/xlsx", headers=h, params={"date_from": str(D1)})
         assert x.status_code == 200 and x.content[:2] == b"PK", rep["code"]
         assert "/" not in x.headers["content-disposition"].split("''", 1)[1]
+
+
+def test_backdated_finished_run_not_historical_evidence(session, data):
+    run=ForecastRun(base_date=D1,status="ok",model_id=1,finished_at=datetime.now())
+    session.add(run); session.flush()
+    session.execute(insert(Forecast), [{"run_id":run.id,"product_id":data.rose.id,
+        "location_id":data.salon.id,"day":D1,"p50":10,"p80":12,"p95":14,"algorithm":"x"}])
+    session.commit()
+    assert an.accuracy(session,D1,D1,"product")["rows"]==[]
+
+
+def test_planning_quality_measures_only_observed_activity(session, data):
+    r=an.planning_quality(session,D1,T,"product",data.salon.id)
+    rose=next(x for x in r["rows"] if x["key"]==data.rose.name)
+    chrys=next(x for x in r["rows"] if x["key"]==data.chr.name)
+    assert rose["sold_qty"]==30 and rose["written_off_qty"]==5
+    assert rose["waste_flow_pct"]==pytest.approx(14.29)
+    assert rose["observed_sku_days"]==2 and rose["planned_alpha_pct"] is None
+    assert rose["wape_pct"] is None and chrys["discounted_qty"]==5
+    foreign=an.planning_quality(session,D1,T,"product",data.online.id)
+    assert not any(row["sold_qty"] for row in foreign["rows"])
+
+
+def test_calibration_metrics_exclude_backfill_and_missing_targets(session, data):
+    finished=datetime.combine(D1-timedelta(days=1), datetime.min.time())
+    ontime=ForecastRun(base_date=D1,status="ok",model_id=1,finished_at=finished)
+    late=ForecastRun(base_date=D1,status="ok",model_id=1,finished_at=datetime.now())
+    session.add_all([ontime,late]); session.flush()
+    session.execute(insert(Forecast), [
+        {"run_id":r.id,"product_id":data.rose.id,"location_id":data.salon.id,
+         "day":D1+timedelta(days=i),"p50":p50,"p80":p80,"p95":p95,"algorithm":"x"}
+        for r,i,p50,p80,p95 in [(ontime,0,8,10,12),(ontime,1,25,26,30),(ontime,2,2,3,4),(late,0,100,100,100)]
+    ])
+    session.commit()
+    result=an.calibration(session,D1,T,"group",data.salon.id)
+    assert result["totals"]["n"]==2
+    assert result["totals"]["p50_coverage_pct"]==50
+    assert result["totals"]["p80_coverage_pct"]==100
+    assert result["totals"]["p50_pinball"]==pytest.approx(1.75)

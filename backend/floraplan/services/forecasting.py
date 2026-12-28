@@ -55,18 +55,28 @@ def published_model(db: Session) -> ForecastModel:
     return m
 
 
-def load(db: Session, start: date, end: date) -> Data:
+def load(db: Session, start: date, end: date, *, historical: bool = False) -> Data:
     d = Data(start, end)
-    prods = db.query(Product).filter(Product.active.is_(True)).all()
-    d.group_of = {p.id: p.group_id for p in prods}
-    locs = [x.id for x in db.query(Location).filter(Location.type.in_(SALE_LOCATIONS), Location.active.is_(True))]
-    for pid in d.group_of:
-        for lid in locs:
-            d.series[(pid, lid)] = np.zeros(d.n)
-            d.stockout[(pid, lid)] = np.zeros(d.n, dtype=bool)
+    products = db.query(Product)
+    points = db.query(Location).filter(Location.type.in_(SALE_LOCATIONS))
+    if not historical:
+        products = products.filter(Product.active.is_(True))
+        points = points.filter(Location.active.is_(True))
+    d.group_of = {p.id: p.group_id for p in products}
+    locs = {x.id for x in points}
+    # Retrospective cohort comes only from dated historical sales, not today's
+    # active flags or products that have not yet been sold by the origin.
+    if not historical:
+        for pid in d.group_of:
+            for lid in locs:
+                d.series[(pid, lid)] = np.zeros(d.n)
+                d.stockout[(pid, lid)] = np.zeros(d.n, dtype=bool)
     for r in db.query(DailySales.product_id, DailySales.location_id, DailySales.day, DailySales.qty).filter(
             DailySales.day >= start, DailySales.day <= end):
         k = (r.product_id, r.location_id)
+        if historical and r.product_id in d.group_of and r.location_id in locs and k not in d.series:
+            d.series[k] = np.zeros(d.n)
+            d.stockout[k] = np.zeros(d.n, dtype=bool)
         if k in d.series:
             d.series[k][(r.day - start).days] += max(0.0, r.qty)
     for r in db.query(StockoutDay).filter(StockoutDay.day >= start, StockoutDay.day <= end):
@@ -74,7 +84,6 @@ def load(db: Session, start: date, end: date) -> Data:
         if k in d.stockout:
             d.stockout[k][(r.day - start).days] = True
     return d
-
 
 # ---------------------------------------------------------------- календарные коэффициенты
 def _occurrences(e: CalendarEvent, start: date, end: date) -> list[date]:
@@ -149,7 +158,7 @@ def weather_betas(db: Session, data: Data, coef: dict) -> dict:
             b = _baseline(arr, i)
             if not b or b <= 0:
                 continue
-            xs.append(temps[d] - wx.normal(d))
+            xs.append(temps.get(d, wx.normal(d)) - wx.normal(d))
             ys.append(math.log((arr[i] + 1) / (b + 1)))
         if len(xs) < 60:
             continue
@@ -264,15 +273,17 @@ def _map(fn, jobs: list, workers: int):
 
 
 # ---------------------------------------------------------------- расчёт
-def compute(db: Session, base: date, h: int, model: ForecastModel, history_days: int) -> tuple[list[dict], dict]:
+def compute(db: Session, base: date, h: int, model: ForecastModel, history_days: int, *, backtest: bool = False) -> tuple[list[dict], dict]:
     """Прогноз всех рядов на [base, base + h). История — до base − 1."""
     start = base - timedelta(days=history_days)
-    data = load(db, start, base - timedelta(days=1))
+    data = load(db, start, base - timedelta(days=1), historical=backtest)
     end_f = base + timedelta(days=h - 1)
-    coef, info = event_coefficients(db, data, end_f)
+    # Mutable calendar/weather tables have no as-of revision history. Do not use
+    # their current contents in historical evaluations (including actual future weather).
+    coef, info = (defaultdict(lambda: 1.0), []) if backtest else event_coefficients(db, data, end_f)
     params = model.params or {}
-    betas = weather_betas(db, data, coef) if params.get("use_weather", True) else {}
-    temps = wx.temps(db, base, end_f)
+    betas = weather_betas(db, data, coef) if not backtest and params.get("use_weather", True) else {}
+    temps = {} if backtest else wx.temps(db, base, end_f)
     fut = [base + timedelta(days=i) for i in range(h)]
     hist_days = [data.start + timedelta(days=i) for i in range(data.n)]
     recent = 56
@@ -280,7 +291,7 @@ def compute(db: Session, base: date, h: int, model: ForecastModel, history_days:
     for g in set(data.group_of.values()):
         jobs[g] = GroupJob(np.array([coef[(g, d)] for d in hist_days]),
                            np.array([coef[(g, d)] for d in fut]),
-                           np.array([math.exp(betas.get(g, 0.0) * (temps[d] - wx.normal(d))) for d in fut]),
+                           np.array([math.exp(betas.get(g, 0.0) * (temps.get(d, wx.normal(d)) - wx.normal(d))) for d in fut]),
                            fut, params, model.algorithm)
     for (pid, lid), y_raw in data.series.items():
         if y_raw[-recent:].sum() <= 0:
@@ -355,7 +366,7 @@ def evaluate(db: Session, model: ForecastModel, holdout: int = 28, today: date |
     по неделям и товарным группам — WAPE и bias недельного прогноза."""
     today = today or date.today()
     base = today - timedelta(days=holdout)
-    rows, _ = compute(db, base, holdout, model, int(appsettings.get(db, "history_days")))
+    rows, _ = compute(db, base, holdout, model, int(appsettings.get(db, "history_days")), backtest=True)
     group_of = {p.id: p.group_id for p in db.query(Product)}
     fc = defaultdict(float)
     for x in rows:
@@ -377,4 +388,4 @@ def evaluate(db: Session, model: ForecastModel, holdout: int = 28, today: date |
         per_group[g] = {"wape": tm.wape([act[k] for k in ks], [fc[k] for k in ks]),
                         "actual": sum(act[k] for k in ks), "forecast": round(sum(fc[k] for k in ks), 1)}
     return {"wape": tm.wape(a, f), "bias": tm.bias(a, f), "period": [base, today - timedelta(days=1)],
-            "groups": per_group}
+            "groups": per_group, "protocol": "fixed_holdout_sales_only_no_mutable_calendar_weather"}

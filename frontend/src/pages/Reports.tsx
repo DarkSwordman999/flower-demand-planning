@@ -8,6 +8,8 @@ import { useLoad, useRefs } from "../hooks";
 import { iso, num } from "../format";
 
 const KINDS: Record<string, { name: string; groups: [string, string][]; chart?: string; days: number }> = {
+  calibration: { name: "Калибровка квантилей", groups: [["group", "по группам"], ["product", "по товарам"], ["horizon", "по горизонту"]], chart: "p80_coverage_pct", days: 30 },
+  planning_quality: { name: "Качество планирования", groups: [["group", "по группам"], ["product", "по товарам"]], chart: "waste_flow_pct", days: 30 },
   sales: { name: "Продажи и маржа", groups: [["group", "по группам"], ["product", "по товарам"], ["location", "по точкам"], ["day", "по дням"], ["week", "по неделям"], ["month", "по месяцам"]], chart: "revenue", days: 30 },
   writeoffs: { name: "Списания", groups: [["reason", "по причинам"], ["group", "по группам"], ["product", "по товарам"], ["location", "по местам"], ["week", "по неделям"]], chart: "cost", days: 30 },
   turnover: { name: "Оборачиваемость", groups: [["product", "по товарам"], ["group", "по группам"], ["location", "по местам"]], chart: "turnover_days", days: 30 },

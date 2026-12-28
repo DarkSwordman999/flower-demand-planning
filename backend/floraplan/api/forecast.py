@@ -151,7 +151,8 @@ def _evaluate_pair(db: Session, cand: ForecastModel) -> tuple[dict, dict]:
 
 def _js(ev: dict) -> dict:
     return {"period": [str(ev["period"][0]), str(ev["period"][1])],
-            "groups": {str(k): v for k, v in ev["groups"].items()}, "wape": ev["wape"], "bias": ev["bias"]}
+            "groups": {str(k): v for k, v in ev["groups"].items()}, "wape": ev["wape"], "bias": ev["bias"],
+            "protocol": ev.get("protocol", "unspecified")}
 
 
 @router.post("/models", summary="Пересчитать параметры: новая версия-кандидат с оценкой на отложенном периоде")

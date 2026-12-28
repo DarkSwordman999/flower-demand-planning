@@ -11,7 +11,7 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from ..errors import DomainError
-from ..models import (ORDER_STATUSES, Batch, Forecast, ForecastRun, Location, Product, PurchaseOrder, Sale, SaleLine,
+from ..models import (ORDER_STATUSES, Batch, DailySales, Forecast, ForecastRun, Location, Product, PurchaseOrder, PurchaseOrderLine, Sale, SaleLine, StockoutDay,
                       StockMove, Supplier, WriteOff, WriteOffReason)
 from . import tsmodels as tm
 
@@ -112,7 +112,7 @@ def writeoffs(db: Session, date_from=None, date_to=None, group_by="group", locat
         agg[k]["qty"] += qty
         agg[k]["cost"] += qty * cost
         agg[k]["acts"] += 1
-    purchased = received_cost(db, a, b)
+    purchased = received_cost(db, a, b, location_id=location_id)
     rows = [{"key": k, "qty": round(v["qty"], 1), "cost": round(v["cost"], 2), "items": v["acts"],
              "share_pct": round(v["cost"] / purchased * 100, 2) if purchased else None}
             for k, v in sorted(agg.items(), key=lambda kv: -kv[1]["cost"])]
@@ -194,20 +194,22 @@ def accuracy(db: Session, date_from=None, date_to=None, group_by="group", locati
     a, b = _period(date_from, date_to)
     b = min(b, date.today() - timedelta(days=1))
     prods, locs = _refs(db)
-    runs = sorted((r.base_date, r.id) for r in db.query(ForecastRun).filter(
-        ForecastRun.status == "ok", ForecastRun.base_date <= b, ForecastRun.base_date >= a - timedelta(days=30)))
+    # A backdated run is not historical evidence: only runs completed before
+    # the target calendar day are eligible, excluding same-day partial sales.
+    runs = sorted((r.base_date, r.id, r.finished_at.date()) for r in db.query(ForecastRun).filter(
+        ForecastRun.status == "ok", ForecastRun.finished_at.is_not(None),
+        ForecastRun.base_date <= b, ForecastRun.base_date >= a - timedelta(days=60)))
     if not runs:
         return {"title": "Точность прогноза", "columns": [("key", "—")], "rows": [], "totals": {},
                 "note": "За период нет рассчитанных прогнозов"}
-    bases = [x[0] for x in runs]
     fc = defaultdict(float)
     act = defaultdict(float)
     by_run = defaultdict(list)
     d = a
     while d <= b:
-        j = bisect_right(bases, d) - 1
-        if j >= 0:
-            by_run[runs[j][1]].append(d)
+        eligible = [r for r in runs if r[0] <= d and r[2] < d]
+        if eligible:
+            by_run[eligible[-1][1]].append(d)
         d += timedelta(days=1)
     by_location = group_by == "location"
     for rid, days in by_run.items():
@@ -219,7 +221,7 @@ def accuracy(db: Session, date_from=None, date_to=None, group_by="group", locati
             q = q.add_columns(Forecast.location_id).group_by(Forecast.location_id)
         for pid, day, value, *place in q.group_by(Forecast.product_id, Forecast.day):
             fc[(pid, day, place[0] if place else None)] += value
-    covered = {d for ds in by_run.values() for d in ds}
+    covered = {day for _, day, _ in fc}
     sq = (db.query(SaleLine.product_id, Sale.day, func.sum(SaleLine.qty)).join(Sale)
           .filter(Sale.day >= a, Sale.day <= b))
     if location_id:
@@ -232,6 +234,9 @@ def accuracy(db: Session, date_from=None, date_to=None, group_by="group", locati
     for pid, day, value, *place in sq.group_by(SaleLine.product_id, Sale.day):
         if day in covered:
             act[(pid, day, place[0] if place else None)] += value
+    # No transaction record is not proof of a zero-sale day. Compare only
+    # explicit observed sales; unforecast observed items in covered days score as zero.
+    fc = {k: v for k, v in fc.items() if k in act}
     cell_f, cell_a = defaultdict(float), defaultdict(float)
     for daily, weekly in ((fc, cell_f), (act, cell_a)):
         for (pid, day, lid), value in daily.items():
@@ -259,7 +264,7 @@ def accuracy(db: Session, date_from=None, date_to=None, group_by="group", locati
             "rows": rows, "totals": {"key": "Итого", "actual": round(sum(A), 1), "forecast": round(sum(F), 1),
                                      "wape_pct": round(w * 100, 1) if w is not None else None,
                                      "bias_pct": round(bs * 100, 1) if bs is not None else None},
-            "note": "Критерий успеха проекта: WAPE недельного прогноза по основным группам не более 25 %"}
+            "note": "Только завершённые до начала целевого дня прогнозы, сравнение с зарегистрированными продажами (не истинным спросом). Отсутствие записи не считается нулём. Цель WAPE ≤ 25 %."}
 
 
 def _acc_key(gb: str, p: Product) -> str:
@@ -308,6 +313,8 @@ def purchases(db: Session, date_from=None, date_to=None, group_by="supplier", lo
     q = (db.query(PurchaseOrder).join(Supplier)
          .filter(PurchaseOrder.order_date >= a, PurchaseOrder.order_date <= b))
     agg = defaultdict(lambda: {"orders": 0, "sum": 0.0, "received": 0.0, "ordered_qty": 0.0, "received_qty": 0.0})
+    if location_id is not None:
+        q = q.filter(PurchaseOrder.location_id == location_id)
     for o in q:
         k = o.supplier.name if group_by == "supplier" else ORDER_STATUSES[o.status]
         r = agg[k]
@@ -331,7 +338,132 @@ def purchases(db: Session, date_from=None, date_to=None, group_by="supplier", lo
                                      "received": round(sum(r["received"] for r in rows), 2)}}
 
 
+def calibration(db: Session, date_from=None, date_to=None, group_by="group", location_id=None) -> dict:
+    """Coverage and pinball on genuine as-of forecast runs and explicit targets."""
+    from .backtest import quantile_metrics
+    if group_by not in ("group", "product", "horizon"):
+        raise DomainError("Группировка: group, product или horizon")
+    a,b=_period(date_from,date_to)
+    b=min(b,date.today()-timedelta(days=1))
+    if (b-a).days>89:
+        raise DomainError("Калибровка: период не более 90 дней")
+    prods,_=_refs(db)
+    locs=[location_id] if location_id is not None else [x.id for x in db.query(Location).filter(Location.type.in_(("salon","online")))]
+    fq=db.query(Forecast,ForecastRun).join(ForecastRun).filter(
+        Forecast.day>=a,Forecast.day<=b,Forecast.location_id.in_(locs),ForecastRun.status=="ok",
+        ForecastRun.finished_at.is_not(None),ForecastRun.base_date>=a-timedelta(days=60))
+    chosen={}
+    for f,r in fq:
+        if r.finished_at.date()>=f.day or r.base_date>f.day:
+            continue
+        key=(f.product_id,f.location_id,f.day)
+        rank=(r.base_date,r.id)
+        if key not in chosen or rank>chosen[key][0]:
+            chosen[key]=(rank,f,(f.day-r.base_date).days+1)
+    actual={(p,l,d):float(q) for p,l,d,q in db.query(DailySales.product_id,DailySales.location_id,DailySales.day,DailySales.qty)
+            .filter(DailySales.day>=a,DailySales.day<=b,DailySales.location_id.in_(locs))}
+    censored={(p,l,d) for p,l,d in db.query(StockoutDay.product_id,StockoutDay.location_id,StockoutDay.day)
+              .filter(StockoutDay.day>=a,StockoutDay.day<=b,StockoutDay.location_id.in_(locs))}
+    groups=defaultdict(list)
+    accepted=[]
+    for key,(_,f,lead) in chosen.items():
+        qty=actual.get(key)
+        if qty is None or qty<0 or key in censored:
+            continue
+        p=prods[f.product_id]
+        label=f"День {lead}" if group_by=="horizon" else (p.group.name if group_by=="group" else p.name)
+        row={"actual":qty,"p50":f.p50,"p80":f.p80,"p95":f.p95}
+        groups[label].append(row)
+        accepted.append(row)
+    def out(label,items):
+        quant=quantile_metrics(items)
+        row={"key":label,"n":len(items)}
+        for name,v in quant.items():
+            row[name+"_coverage_pct"]=round(v["coverage"]*100,2) if v["coverage"] is not None else None
+            row[name+"_pinball"]=round(v["pinball_loss"],3) if v["pinball_loss"] is not None else None
+        return row
+    columns=[("key",{"group":"Группа","product":"Товар","horizon":"Горизонт"}[group_by]),("n","Наблюдений")]
+    for name in ("p50","p80","p95"):
+        columns += [(name+"_coverage_pct",f"{name.upper()} покрытие, %"),(name+"_pinball",f"{name.upper()} pinball, ед.")]
+    return {"title":f"Калибровка на наблюдаемых продажах {a:%d.%m.%Y}–{b:%d.%m.%Y}",
+            "columns":columns,"rows":[out(k,v) for k,v in sorted(groups.items())],
+            "totals":out("Итого",accepted),
+            "note":f"Принято {len(accepted)} из {len(chosen)} прогнозных товаро-дней. Исключены отсутствующий факт, отрицательные нетто-продажи и дни дефицита. Прогноз должен быть завершён до целевого календарного дня. P50 — центральный прогноз, покрытие 50/80/95 % проверяется, но не гарантируется. Pinball сравним только в одинаковых единицах."}
+
+
+def planning_quality(db: Session, date_from=None, date_to=None, group_by="group", location_id=None) -> dict:
+    """Measured activity, not a reconstruction of unobserved demand."""
+    if group_by not in ("group", "product"):
+        raise DomainError("Группировка: group или product")
+    a,b = _period(date_from,date_to)
+    if (b-a).days > 89:
+        raise DomainError("Качество планирования: период не более 90 дней")
+    prods, _ = _refs(db)
+    def key(pid):
+        return prods[pid].group.name if group_by=="group" else prods[pid].name
+    agg = defaultdict(lambda: {"sold":0., "discounted":0., "waste":0., "days":0, "stockouts":0,
+                               "alpha_sum":0., "alpha_weight":0.})
+    sq = db.query(SaleLine.product_id,func.sum(SaleLine.qty)).join(Sale).filter(Sale.day>=a,Sale.day<=b,SaleLine.qty>0)
+    if location_id is not None:
+        sq=sq.filter(Sale.location_id==location_id)
+    for pid,qty in sq.group_by(SaleLine.product_id):
+        agg[key(pid)]["sold"] += qty or 0
+    for pid,qty in sq.filter(SaleLine.discount>0).group_by(SaleLine.product_id):
+        agg[key(pid)]["discounted"] += qty or 0
+    wq=db.query(StockMove.product_id,func.sum(StockMove.qty)).filter(StockMove.kind=="writeoff",StockMove.day>=a,StockMove.day<=b)
+    if location_id is not None:
+        wq=wq.filter(StockMove.location_id==location_id)
+    for pid,qty in wq.group_by(StockMove.product_id):
+        agg[key(pid)]["waste"] += max(0.,-(qty or 0))
+    observed_query=db.query(DailySales.product_id,DailySales.location_id,DailySales.day).filter(DailySales.day>=a,DailySales.day<=b)
+    censored_query=db.query(StockoutDay.product_id,StockoutDay.location_id,StockoutDay.day).filter(StockoutDay.day>=a,StockoutDay.day<=b)
+    if location_id is not None:
+        observed_query=observed_query.filter(DailySales.location_id==location_id)
+        censored_query=censored_query.filter(StockoutDay.location_id==location_id)
+    else:
+        sale_locs=[r.id for r in db.query(Location).filter(Location.type.in_(("salon","online")))]
+        observed_query=observed_query.filter(DailySales.location_id.in_(sale_locs))
+        censored_query=censored_query.filter(StockoutDay.location_id.in_(sale_locs))
+    observed=set(observed_query)
+    censored=set(censored_query)
+    for pid,_,_ in observed|censored:
+        agg[key(pid)]["days"]+=1
+    for pid,_,_ in censored:
+        agg[key(pid)]["stockouts"]+=1
+    pq=db.query(PurchaseOrderLine.product_id,PurchaseOrderLine.ordered_qty,PurchaseOrderLine.calc).join(PurchaseOrder).filter(
+        PurchaseOrder.order_date>=a,PurchaseOrder.order_date<=b,PurchaseOrder.status.in_(("approved","sent","confirmed","in_transit","received","closed")))
+    if location_id is not None:
+        pq=pq.filter(PurchaseOrder.location_id==location_id)
+    for pid,qty,calc in pq:
+        alpha=(calc or {}).get("alpha")
+        if qty>0 and isinstance(alpha,(float,int)) and 0<=alpha<=1:
+            agg[key(pid)]["alpha_sum"] += qty*alpha
+            agg[key(pid)]["alpha_weight"] += qty
+    turns={r["key"]:r for r in turnover(db,a,b,group_by,location_id)["rows"]}
+    acc={r["key"]:r for r in accuracy(db,a,b,group_by,location_id)["rows"]}
+    def pct(n,d):
+        return round(n/d*100,2) if d>0 else None
+    def output(label,v):
+        return {"key":label,"sold_qty":round(v["sold"],2),"discounted_qty":round(v["discounted"],2),
+                "written_off_qty":round(v["waste"],2),"waste_flow_pct":pct(v["waste"],v["sold"]+v["waste"]),
+                "observed_sku_days":v["days"],"stockout_days":v["stockouts"],
+                "availability_proxy_pct":pct(v["days"]-v["stockouts"],v["days"]),
+                "planned_alpha_pct":pct(v["alpha_sum"],v["alpha_weight"]),
+                "turnover_days":turns.get(label,{}).get("turnover_days"),
+                "bias_pct":acc.get(label,{}).get("bias_pct"),"wape_pct":acc.get(label,{}).get("wape_pct")}
+    rows=[output(k,agg[k]) for k in sorted(set(agg)|set(turns)|set(acc))]
+    return {"title":f"Качество планирования {a:%d.%m.%Y}–{b:%d.%m.%Y}",
+            "columns":[("key","Группа" if group_by=="group" else "Товар"),("sold_qty","Продано, ед."),
+                       ("discounted_qty","Продано со скидкой, ед."),("written_off_qty","Списано, ед."),
+                       ("waste_flow_pct","Списания / (продажи + списания), %"),("observed_sku_days","Наблюдаемые товаро-дни"),
+                       ("stockout_days","Дни дефицита по товарам"),("availability_proxy_pct","Без отметки дефицита, %"),
+                       ("planned_alpha_pct","Целевой α заказов, %"),("turnover_days","Запас в днях продаж"),
+                       ("bias_pct","Смещение прогноза, %"),("wape_pct","WAPE, %")],
+            "rows":rows,"totals":{},
+            "note":"Продажи — положительные строки (до возвратов). Показатели только по зарегистрированным операциям; без отметки дефицита ≠ service level/fill rate (утраченный спрос неизвестен). Доля списания — поток за период, не судьба когорты партии. Скидка не означает спасение от списания. Количество сопоставимо только в одной единице; α — цель, а не измеренный факт. Нет знаменателя или данных прогноза — нет метрики."}
+
+
 REPORTS = {"sales": sales, "writeoffs": writeoffs, "turnover": turnover, "accuracy": accuracy, "abcxyz": abcxyz,
-           "purchases": purchases}
+           "purchases": purchases, "planning_quality": planning_quality, "calibration": calibration}
 TITLES = {"sales": "Продажи", "writeoffs": "Списания", "turnover": "Оборачиваемость", "accuracy": "Точность прогноза",
-          "abcxyz": "ABC/XYZ-анализ", "purchases": "Закупки"}
+          "abcxyz": "ABC/XYZ-анализ", "purchases": "Закупки", "planning_quality": "Качество планирования", "calibration": "Калибровка квантилей"}

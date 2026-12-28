@@ -218,3 +218,47 @@ def test_concurrent_publish_has_one_active_model(client, login, session, monkeyp
     session.expire_all()
     published = session.query(ForecastModel).filter_by(status="published").one()
     assert published.algorithm == "croston"
+
+
+def test_strict_backtest_ignores_mutable_future_features(session, monkeypatch):
+    from floraplan.services import backtest
+    ref=reference(session)
+    history.make(session, ref, T-timedelta(days=1), days=120, events=False)
+    m=fs.published_model(session)
+    def unavailable(*a,**k):
+        raise AssertionError("mutable exogenous feature used in backtest")
+    monkeypatch.setattr(fs,"event_coefficients",unavailable)
+    monkeypatch.setattr(fs,"weather_betas",unavailable)
+    monkeypatch.setattr(fs.wx,"temps",unavailable)
+    ev=fs.evaluate(session,m)
+    assert ev["protocol"].startswith("fixed_holdout")
+    result=backtest.rolling_origin(session,m,T-timedelta(days=1),folds=2,horizon=14)
+    assert result["evaluated_folds"]==2 and result["metrics"]["n"]>0
+    assert result["metrics"]["quantiles"]["p80"]["pinball_loss"]>=0
+    assert set(result["by_horizon"])=={str(i) for i in range(1,15)}
+    assert result["folds"][0]["end"]<result["folds"][1]["origin"]
+
+
+def test_quantile_metrics_observed_only():
+    from floraplan.services.backtest import metrics
+    rows=[{"actual":10,"p50":8,"p80":10,"p95":12,"naive":5},
+          {"actual":20,"p50":25,"p80":26,"p95":30,"naive":20}]
+    r=metrics(rows)
+    assert r["quantiles"]["p50"]["coverage"]==.5
+    assert r["quantiles"]["p80"]["coverage"]==1
+    assert r["quantiles"]["p50"]["pinball_loss"]==pytest.approx(1.75)
+    assert metrics([])["quantiles"]["p80"]["coverage"] is None
+
+
+def test_backtest_cohort_ignores_today_active_flags(session):
+    ref=reference(session)
+    history.make(session, ref, T-timedelta(days=1), days=120, events=False)
+    m=fs.published_model(session)
+    base=T-timedelta(days=14)
+    before,_=fs.compute(session,base,14,m,90,backtest=True)
+    ref.rose.active=False
+    session.commit()
+    after,_=fs.compute(session,base,14,m,90,backtest=True)
+    key=lambda r:(r["product_id"],r["location_id"],r["day"])
+    assert sorted(before,key=key)==sorted(after,key=key)
+    assert any(r["product_id"]==ref.rose.id for r in after)

@@ -60,6 +60,8 @@ def test_plan_follows_formula(session, ready):
     ln = next(x for x in p["lines"] if x["product_id"] == ref.rose.id)
     c = ln["calc"]
     assert c["alpha"] == pytest.approx(0.6)
+    assert c["economics"]["cu"] == 90 and c["economics"]["co"] == 60
+    assert c["after_pack_qty"] % 20 == 0 and c["sensitivity"]
     assert c["S"] == pytest.approx(40, abs=0.01)             # всё продастся до истечения срока
     assert c["D"] > c["mean_demand"] * 0.99
     expected = pur.ceil_to(min(max(0, c["D"] - c["S"] - c["Z"]), c["cap_shelf_life"]), 20)
@@ -313,3 +315,10 @@ def test_concurrent_submissions_respect_weekly_budget(client, login, session, re
         results = [f.result(timeout=15) for f in responses]
     assert all(r.status_code == 200 for r in results)
     assert sorted(r.json()["status"] for r in results) == ["approval", "approved"]
+
+
+def test_order_economics_recovery_and_bounds():
+    r=pur.order_economics(120,45,0,0.5,0.95)
+    assert r["cu"]==75 and r["co"]==45 and r["alpha"]==pytest.approx(.625)
+    r=pur.order_economics(120,45,.5,.5,.95)
+    assert r["co"]==22.5 and r["recovery"]==22.5 and r["alpha"]==pytest.approx(75/97.5)

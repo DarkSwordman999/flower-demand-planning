@@ -23,6 +23,8 @@ services:
       retries: 20
 
   api:
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
     build: { context: .., dockerfile: deploy/Dockerfile.backend }
     image: ${IMAGE_PREFIX:-floraplan}/backend:${TAG:-latest}
     restart: unless-stopped
@@ -55,6 +57,8 @@ services:
       retries: 30
 
   scheduler:
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
     build: { context: .., dockerfile: deploy/Dockerfile.backend }
     image: ${IMAGE_PREFIX:-floraplan}/backend:${TAG:-latest}
     restart: unless-stopped

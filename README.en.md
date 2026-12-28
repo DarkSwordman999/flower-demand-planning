@@ -125,3 +125,8 @@ Structured API and scheduler events, request IDs and privacy-safe route template
 ### Documentation retrieval
 
 [Isolated PostgreSQL + pgvector: methodology, measured results and limits (Russian)](research/retrieval/README.md).
+
+
+## Procurement economics and measured planning quality
+
+Each proposed order explains the unit underage cost (lost gross margin), overage cost (purchase cost minus assumed net salvage), bounded target fractile, shelf-life cap, package rounding and pre-budget sensitivity. The Planning Quality report uses recorded sales, discounted units, write-offs, stockout markers, inventory days and observed forecast errors. Quantile Calibration reports empirical coverage and pinball loss only for forecasts completed before their target day and explicitly recorded non-stockout observations. These measures do not establish true lost demand, markdown elasticity or production cost savings. The offline 12 × 14-day rolling-origin backtest is available for a validated historical snapshot, not a live database. See the [methodology and assumptions (Russian)](docs/PLANNING_QUALITY.md).

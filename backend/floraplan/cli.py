@@ -110,6 +110,21 @@ def cmd_forecast(args) -> None:
         print(r.status, r.message)
 
 
+def cmd_backtest(args) -> None:
+    import json
+    from datetime import date
+    from pathlib import Path
+    from . import db
+    from .services import forecasting, backtest
+    with db.session() as s:
+        result = backtest.rolling_origin(s, forecasting.published_model(s),
+                                         date.fromisoformat(args.end), folds=args.folds, horizon=args.horizon)
+    text = json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False)
+    if args.output:
+        Path(args.output).write_text(text + "\n", encoding="utf-8")
+    print(text)
+
+
 def _safe_url() -> str:
     from .config import get_settings
     url = get_settings().db_url
@@ -142,6 +157,12 @@ def main(argv: list[str] | None = None) -> None:
     a = sub.add_parser("demo", help="загрузить демонстрационные данные (в пустую БД)")
     a.add_argument("--reset", action="store_true", help="сначала удалить все данные")
     a.set_defaults(func=cmd_demo)
+    a = sub.add_parser("backtest", help="rolling-origin на копии исторической БД без записи прогнозов")
+    a.add_argument("--end", required=True, help="последняя завершённая дата (YYYY-MM-DD)")
+    a.add_argument("--folds", type=int, default=12)
+    a.add_argument("--horizon", type=int, default=14)
+    a.add_argument("--output")
+    a.set_defaults(func=cmd_backtest)
     sub.add_parser("scheduler", help="планировщик задач отдельным процессом").set_defaults(func=cmd_scheduler)
     sub.add_parser("backup", help="резервная копия БД").set_defaults(func=cmd_backup)
     a = sub.add_parser("restore", help="восстановить БД из резервной копии")

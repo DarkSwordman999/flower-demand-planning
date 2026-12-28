@@ -40,6 +40,12 @@ services:
       FLORAPLAN_SMTP_FROM: ${SMTP_FROM:-zakupki@floraplan.local}
       FLORAPLAN_SHOP_WEBHOOK_URL: ${SHOP_WEBHOOK_URL:-}
       FLORAPLAN_SCHEDULER_ENABLED: "false"
+      # Only the private Docker ingress can reach api:8000; nginx overwrites forwarded headers.
+      FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-*}
+      UVICORN_TIMEOUT_KEEP_ALIVE: ${UVICORN_TIMEOUT_KEEP_ALIVE:-65}
+      FLORAPLAN_HSTS_ENABLED: ${HSTS_ENABLED:-false}
+      FLORAPLAN_CSP_POLICY: "${CSP_POLICY:-default-src 'self'; img-src 'self' data: https:; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'}"
+      FLORAPLAN_RATE_LIMIT_REDIS_URL: ${RATE_LIMIT_REDIS_URL:-}
     volumes:
       - floradata:/data
     healthcheck:
@@ -63,6 +69,9 @@ services:
     image: ${IMAGE_PREFIX:-floraplan}/web:${TAG:-latest}
     restart: unless-stopped
     depends_on: [api]
+    environment:
+      HSTS_ENABLED: "${HSTS_ENABLED:-false}"
+      CSP_POLICY: "${CSP_POLICY:-default-src 'self'; img-src 'self' data: https:; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'}"
     ports:
       - "${HTTP_PORT:-8080}:80"
 

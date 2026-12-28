@@ -1,14 +1,15 @@
 """Планирование закупок и заказы поставщикам (П-6…П-8, П-12, С-7…С-11, С-15)."""
 from datetime import date, timedelta
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
+from ..request_limits import InputModel
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session, joinedload
 
 from ..db import get_db
 from ..errors import DomainError, NotFound
 from ..models import ORDER_STATUSES, HolidayScenario, PurchaseOrder, PurchaseOrderLine, Supplier, User
-from ..security import require
+from ..security import check_location, location_scope, require
 from ..services import purchasing as svc
 from ..services import xlsx
 
@@ -17,7 +18,7 @@ buyers = require("buyer")
 viewers = require("buyer", "director", "storekeeper", "analyst")
 
 
-class PlanIn(BaseModel):
+class PlanIn(InputModel):
     supplier_id: int
     delivery_date: date | None = None
     scenario_id: int | None = None
@@ -25,7 +26,7 @@ class PlanIn(BaseModel):
 
 @router.post("/plan", summary="Рассчитать рекомендуемый заказ (без сохранения)")
 def plan(body: PlanIn, _: User = Depends(require("buyer", "director")), db: Session = Depends(get_db)):
-    return svc.plan(db, body.supplier_id, delivery_date=body.delivery_date, scenario_id=body.scenario_id)
+    return svc.plan(db, body.supplier_id, delivery_date=body.delivery_date, scenario_id=body.scenario_id, location_id=location_scope(_))
 
 
 def order_out(o: PurchaseOrder, lines: bool = True) -> dict:
@@ -44,59 +45,64 @@ def order_out(o: PurchaseOrder, lines: bool = True) -> dict:
     return d
 
 
-def _load(db: Session, oid: int) -> PurchaseOrder:
+def _load(db: Session, oid: int, me: User) -> PurchaseOrder:
     o = db.get(PurchaseOrder, oid, options=[joinedload(PurchaseOrder.lines).joinedload(PurchaseOrderLine.product),
                                             joinedload(PurchaseOrder.supplier), joinedload(PurchaseOrder.location)])
     if o is None:
         raise NotFound("Заказ не найден")
+    check_location(me, o.location_id)
     return o
 
 
 @router.post("/orders", summary="Сформировать черновик заказа по рекомендации")
 def create(body: PlanIn, me: User = Depends(buyers), db: Session = Depends(get_db)):
-    p = svc.plan(db, body.supplier_id, delivery_date=body.delivery_date, scenario_id=body.scenario_id)
+    p = svc.plan(db, body.supplier_id, delivery_date=body.delivery_date, scenario_id=body.scenario_id, location_id=location_scope(me))
     o = svc.create_order(db, p, me)
+    check_location(me, o.location_id)
     db.commit()
-    return order_out(_load(db, o.id))
+    return order_out(_load(db, o.id, me))
 
 
 @router.get("/orders")
-def orders(status: str = "", supplier_id: int | None = None, date_from: date | None = None,
+def orders(status: str = "", supplier_id: int | None = None, date_from: date | None = None, limit: int = Query(100, ge=1, le=100), offset: int = Query(0, ge=0, le=100000),
            _: User = Depends(viewers), db: Session = Depends(get_db)):
     q = db.query(PurchaseOrder).options(joinedload(PurchaseOrder.supplier), joinedload(PurchaseOrder.location))
+    loc = location_scope(_)
+    if loc is not None:
+        q = q.filter(PurchaseOrder.location_id == loc)
     if status:
         q = q.filter(PurchaseOrder.status.in_(status.split(",")))
     if supplier_id:
         q = q.filter(PurchaseOrder.supplier_id == supplier_id)
     if date_from:
         q = q.filter(PurchaseOrder.order_date >= date_from)
-    return [order_out(o, lines=False) for o in q.order_by(PurchaseOrder.id.desc()).limit(1000)]
+    return [order_out(o, lines=False) for o in q.order_by(PurchaseOrder.id.desc()).offset(offset).limit(limit)]
 
 
 @router.get("/orders/{oid}")
-def order(oid: int, _: User = Depends(viewers), db: Session = Depends(get_db)):
-    return order_out(_load(db, oid))
+def order(oid: int, me: User = Depends(viewers), db: Session = Depends(get_db)):
+    return order_out(_load(db, oid, me))
 
 
-class LineEdit(BaseModel):
+class LineEdit(InputModel):
     line_id: int | None = None
     product_id: int | None = None
     ordered_qty: float = Field(ge=0)
     change_reason: str = ""
 
 
-class LinesIn(BaseModel):
-    items: list[LineEdit]
+class LinesIn(InputModel):
+    items: list[LineEdit] = Field(min_length=1, max_length=100)
 
 
 @router.put("/orders/{oid}/lines", summary="Корректировка количеств (кратность, причина при отклонении > 30 %)")
 def edit_lines(oid: int, body: LinesIn, me: User = Depends(buyers), db: Session = Depends(get_db)):
-    o = svc.update_lines(db, _load(db, oid), [i.model_dump() for i in body.items], me)
+    o = svc.update_lines(db, _load(db, oid, me), [i.model_dump() for i in body.items], me)
     db.commit()
-    return order_out(_load(db, o.id))
+    return order_out(_load(db, o.id, me))
 
 
-class ActionIn(BaseModel):
+class ActionIn(InputModel):
     comment: str = ""
 
 
@@ -108,14 +114,14 @@ def action(oid: int, action: str, body: ActionIn | None = None,
     if me.role == "director" and action not in ("approve", "reject"):
         raise DomainError("Директор утверждает или возвращает заказы; остальное делает менеджер по закупкам",
                           status=403)
-    o = svc.transition(db, _load(db, oid), action, me, (body.comment if body else "").strip())
+    o = svc.transition(db, _load(db, oid, me), action, me, (body.comment if body else "").strip())
     db.commit()
-    return order_out(_load(db, o.id))
+    return order_out(_load(db, o.id, me))
 
 
 @router.get("/orders/{oid}/xlsx", summary="Заказ в XLSX (как отправляется поставщику)")
-def order_file(oid: int, _: User = Depends(viewers), db: Session = Depends(get_db)):
-    o = _load(db, oid)
+def order_file(oid: int, me: User = Depends(viewers), db: Session = Depends(get_db)):
+    o = _load(db, oid, me)
     return xlsx.response(svc.order_xlsx(db, o), f"{o.number}.xlsx")
 
 

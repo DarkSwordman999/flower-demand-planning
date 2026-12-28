@@ -2,11 +2,17 @@ services:
   - type: web
     name: floraplan-demo
     runtime: docker
+    branch: main
+    autoDeployTrigger: commit
     plan: free
     region: frankfurt
     dockerfilePath: ./deploy/Dockerfile.render
     healthCheckPath: /api/health
     envVars:
+      - key: FLORAPLAN_ENVIRONMENT
+        value: production
+      - key: UVICORN_TIMEOUT_KEEP_ALIVE
+        value: "65"
       - key: FLORAPLAN_DATABASE_URL
         fromDatabase:
           name: floraplan-demo-db

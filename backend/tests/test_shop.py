@@ -281,3 +281,86 @@ def test_online_reserve_races_with_pos_sale(client, login, session):
     batch = session.get(Batch, b.id)
     assert batch.available == 0
     assert (batch.qty, batch.reserved) in ((0, 0), (5, 5))
+
+
+def test_channel_cannot_replay_or_read_another_channel_order(client, login, session):
+    ref = reference(session)
+    _stock(session, ref)
+    ch = client.post("/api/admin/channels", headers=login("admin"), json={
+        "code": "market", "name": "Маркет", "location_id": ref.online.id,
+        "price_factor": 1.0,
+    }).json()
+    key = {"X-API-Key": ch["api_key"]}
+    body = _order("77", 5)
+    assert client.post("/api/shop/orders", headers=key, json=body).status_code == 200
+    assert client.get("/api/shop/orders/market:77", headers=KEY).status_code == 404
+    assert client.post("/api/shop/orders", headers=KEY, json=_order("market:77", 5)).status_code == 409
+    assert client.post("/api/shop/orders", headers=KEY, json=_order("market:78", 5)).status_code == 400
+    assert client.post("/api/shop/orders", headers=key, json=body).json()["created"] is False
+    assert client.post("/api/shop/orders", headers=key, json=_order("77", 6)).status_code == 409
+    assert client.post("/api/shop/orders", headers=key, json=dict(body, phone="+70000000001")).status_code == 409
+    assert session.query(OnlineOrder).count() == 1
+
+
+def test_replan_replaces_expired_reserve_atomically_and_preserves_receipt(client, login, session):
+    ref = reference(session)
+    old = inv.create_batch(session, ref.rose, ref.online.id, 5, 60, T, T + timedelta(days=4))
+    session.commit()
+    body = _order("REPLAN", 5)
+    oid = client.post("/api/shop/orders", headers=KEY, json=body).json()["order_id"]
+    h = login("shop_manager")
+    newday = str(T + timedelta(days=4))
+    r = client.post(f"/api/online-orders/{oid}/replan", headers=h, json={"delivery_date": newday})
+    assert r.status_code == 409
+    session.expire_all()
+    assert session.get(Batch, old.id).reserved == 5
+    assert str(session.get(OnlineOrder, oid).delivery_date) == body["delivery_date"]
+    fresh = inv.create_batch(session, ref.rose, ref.online.id, 5, 70, T, T + timedelta(days=8))
+    session.commit()
+    ref_product_price = ref.rose.price
+    ref.rose.price += 30
+    session.commit()
+    r = client.post(f"/api/online-orders/{oid}/replan", headers=h, json={"delivery_date": newday})
+    assert r.status_code == 200 and r.json()["status"] == "reserved"
+    session.expire_all()
+    assert session.get(Batch, old.id).reserved == 0
+    assert session.get(Batch, fresh.id).reserved == 5
+    assert r.json()["total"] == ref_product_price * 5
+    assert client.post("/api/shop/orders", headers=KEY, json=body).json()["created"] is False
+    assert client.post(f"/api/online-orders/{oid}/complete", headers=h).status_code == 200
+    session.expire_all()
+    assert session.get(Batch, fresh.id).qty == 0
+    assert session.get(Batch, old.id).qty == 5
+    assert session.query(Sale).one().total == ref_product_price * 5
+
+
+def test_replan_preorder_is_explicit_and_pd_masked(client, login, session):
+    ref = reference(session)
+    b = inv.create_batch(session, ref.rose, ref.online.id, 5, 60, T, T + timedelta(days=4))
+    session.commit()
+    oid = client.post("/api/shop/orders", headers=KEY, json=_order("REPLAN-WAIT", 5,
+                      comment="Адрес доставки: Ленина 1")).json()["order_id"]
+    link = client.get("/api/online-orders", headers=login("director")).json()[0]
+    assert link["customer_name"] != "Петрова" and link["comment"] == "" and link["phone"] != "+79001234567"
+    assert client.get("/api/online-orders", headers=login("shop_manager")).json()[0]["comment"].startswith("Адрес")
+    body = {"delivery_date": str(T + timedelta(days=4)), "allow_preorder": True}
+    assert client.post(f"/api/online-orders/{oid}/replan", headers=login("director"), json=body).status_code == 403
+    r = client.post(f"/api/online-orders/{oid}/replan", headers=login("shop_manager"), json=body)
+    assert r.status_code == 200 and r.json()["status"] == "preorder"
+    session.expire_all()
+    assert session.get(Batch, b.id).reserved == 0
+
+
+def test_assigned_manager_cannot_read_or_change_foreign_location_order(client, login, session):
+    ref = reference(session)
+    _stock(session, ref)
+    oid = client.post("/api/shop/orders", headers=KEY, json=_order("scope-1", 2)).json()["order_id"]
+    from floraplan.models import Location
+    manager = session.query(User).filter_by(login="shop_manager").one()
+    manager.location_id = session.query(Location).filter(Location.id != ref.online.id).first().id
+    session.commit()
+    h = login("shop_manager")
+    assert client.get("/api/online-orders", headers=h).json() == []
+    assert client.post(f"/api/online-orders/{oid}/cancel", headers=h).status_code == 403
+    assert client.get("/api/inventory/batches", params={"location_id": ref.online.id}, headers=h).status_code == 403
+    assert client.get("/api/online-orders", headers=login("director")).json()[0]["id"] == oid

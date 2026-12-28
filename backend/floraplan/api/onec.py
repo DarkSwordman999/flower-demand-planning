@@ -2,6 +2,7 @@
 from datetime import datetime as dt
 
 from fastapi import APIRouter, Depends
+from ..request_limits import InputModel
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
@@ -28,7 +29,7 @@ class Receipt(BaseModel):
     lines: list[ReceiptLine]
 
 
-class ReceiptsIn(BaseModel):
+class ReceiptsIn(InputModel):
     receipts: list[Receipt]
 
 

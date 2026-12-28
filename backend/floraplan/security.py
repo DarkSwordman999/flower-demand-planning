@@ -43,12 +43,13 @@ def current_user(token: str | None = Depends(oauth2)) -> User:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Требуется вход в систему",
                             headers={"WWW-Authenticate": "Bearer"})
     try:
-        payload = jwt.decode(token, get_settings().token_secret, algorithms=["HS256"])
-    except jwt.PyJWTError:
+        payload = jwt.decode(token, get_settings().token_secret, algorithms=["HS256"], options={"require": ["sub", "exp"]})
+        uid = int(payload["sub"])
+    except (jwt.PyJWTError, ValueError, TypeError):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Сеанс истёк, войдите снова",
                             headers={"WWW-Authenticate": "Bearer"})
     with db_session("autocommit") as s:   # только чтение, без транзакции: не мешает записи в сессии запроса
-        user = s.get(User, int(payload["sub"]))
+        user = s.get(User, uid)
     if user is None or not user.active:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Пользователь заблокирован")
     return user
@@ -68,7 +69,20 @@ def api_key(system: str):
     def dep(x_api_key: str | None = Header(default=None)) -> str:
         s = get_settings()
         expected = {"shop": s.shop_api_key, "1c": s.onec_api_key}[system]
-        if not x_api_key or not hmac.compare_digest(x_api_key, expected):
+        if not x_api_key or not expected or not hmac.compare_digest(x_api_key, expected):
             raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Неверный ключ API")
         return system
     return dep
+
+
+def location_scope(user: User, requested: int | None = None) -> int | None:
+    """Назначенный сотрудник видит только своё место; глобальные роли без назначения — все."""
+    if user.role != "admin" and user.location_id is not None:
+        if requested is not None and requested != user.location_id:
+            raise HTTPException(403, "Недостаточно прав для этой точки")
+        return user.location_id
+    return requested
+
+
+def check_location(user: User, actual: int) -> None:
+    location_scope(user, actual)

@@ -9,6 +9,7 @@ RUN npx tsc --noEmit && npx vite build --outDir dist
 FROM nginx:1.27-alpine
 LABEL org.opencontainers.image.source="https://github.com/DarkSwordman999/flower-demand-planning" \
       org.opencontainers.image.description="ФлораПлан: веб-интерфейс (nginx)"
-COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
+ENV CSP_POLICY="default-src 'self'; img-src 'self' data: https:; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'" HSTS_ENABLED=false NGINX_ENVSUBST_FILTER="^(CSP_POLICY|HSTS_ENABLED)$"
+COPY deploy/nginx.conf /etc/nginx/templates/default.conf.template
 COPY --from=build /web/dist /usr/share/nginx/html
 EXPOSE 80

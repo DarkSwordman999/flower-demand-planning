@@ -19,7 +19,8 @@ def cmd_run(args) -> None:
     cmd_init_db(argparse.Namespace(admin_password="admin"))
     ssl = get_settings().ssl
     print(f"ФлораПлан: {'https' if ssl else 'http'}://{args.host}:{args.port}/   (API: /api/docs)")
-    uvicorn.run("floraplan.main:app", host=args.host, port=args.port, log_level="info", **ssl)
+    uvicorn.run("floraplan.main:app", host=args.host, port=args.port, log_level="info", timeout_keep_alive=get_settings().timeout_keep_alive,
+                proxy_headers=True, forwarded_allow_ips=get_settings().forwarded_allow_ips, **ssl)
 
 
 def cmd_create_user(args) -> None:
@@ -41,6 +42,9 @@ def cmd_demo(args) -> None:
     import time
     from . import db, migrate
     from .demo import DEMO_PASSWORD, generate, reset
+    from .config import get_settings
+    if get_settings().environment.lower() == "production":
+        raise SystemExit("Демо-данные запрещены в production")
     from .services import forecasting
     t0 = time.time()
     migrate.upgrade()

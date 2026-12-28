@@ -1,16 +1,18 @@
 """Учёт запасов и партий (П-3, С-4, С-13): остатки, перемещения, списания, инвентаризация."""
 from collections import defaultdict
-from datetime import date
+from datetime import date, timedelta
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
+from ..request_limits import InputModel
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session, joinedload
+from sqlalchemy import and_, func
 
 from .. import appsettings
 from ..db import get_db
 from ..errors import NotFound
 from ..models import BATCH_STATES, Batch, Product, StockMove, User, WriteOff
-from ..security import require
+from ..security import check_location, location_scope, require
 from ..services import inventory as inv
 from ..services import xlsx
 
@@ -21,21 +23,35 @@ storekeepers = require("storekeeper")
 
 @router.get("/batches")
 def batches(location_id: int | None = None, product_id: int | None = None, state: str = "", q: str = "",
-            only_active: bool = True, _: User = Depends(viewers), db: Session = Depends(get_db)):
+            only_active: bool = True, limit: int = Query(100, ge=1, le=100), offset: int = Query(0, ge=0, le=100000), _: User = Depends(viewers), db: Session = Depends(get_db)):
     today = date.today()
     exp = inv.expiring_days(db)
     qry = db.query(Batch).options(joinedload(Batch.product), joinedload(Batch.location))
     if only_active:
         qry = qry.filter(Batch.qty > 1e-9)
+    location_id = location_scope(_, location_id)
     if location_id:
         qry = qry.filter(Batch.location_id == location_id)
     if product_id:
         qry = qry.filter(Batch.product_id == product_id)
     if q:
         qry = qry.join(Product).filter(Product.name.ilike(f"%{q}%") | Product.barcode.ilike(f"%{q}%"))
-    rows = [inv.batch_row(b, today, exp) for b in qry.order_by(Batch.expiry_date, Batch.id).limit(5000)]
     if state:
-        rows = [r for r in rows if r["state"] == state]
+        available = Batch.qty > 1e-9
+        valid = Batch.expiry_date >= today
+        through = today + timedelta(days=exp)
+        filters = {
+            "written_off": and_(~available, Batch.written_off.is_(True)),
+            "sold": and_(~available, Batch.written_off.is_(False)),
+            "expired": and_(available, ~valid),
+            "marked_down": and_(available, valid, Batch.discount_pct > 0),
+            "expiring": and_(available, valid, Batch.discount_pct <= 0, Batch.expiry_date <= through),
+            "fresh": and_(available, valid, Batch.discount_pct <= 0, Batch.expiry_date > through),
+        }
+        if state not in filters:
+            return []
+        qry = qry.filter(filters[state])
+    rows = [inv.batch_row(b, today, exp) for b in qry.order_by(Batch.expiry_date, Batch.id).offset(offset).limit(limit)]
     return rows
 
 
@@ -50,6 +66,7 @@ def stock(location_id: int | None = None, _: User = Depends(viewers), db: Sessio
     today = date.today()
     exp = inv.expiring_days(db)
     qry = db.query(Batch).options(joinedload(Batch.product), joinedload(Batch.location)).filter(Batch.qty > 1e-9)
+    location_id = location_scope(_, location_id)
     if location_id:
         qry = qry.filter(Batch.location_id == location_id)
     agg: dict = defaultdict(lambda: {"qty": 0.0, "available": 0.0, "reserved": 0.0, "expiring": 0.0,
@@ -76,13 +93,15 @@ def stock(location_id: int | None = None, _: User = Depends(viewers), db: Sessio
 
 @router.get("/batches/{bid}/moves")
 def batch_moves(bid: int, _: User = Depends(viewers), db: Session = Depends(get_db)):
-    if db.get(Batch, bid) is None:
+    batch = db.get(Batch, bid)
+    if batch is None:
         raise NotFound("Партия не найдена")
+    check_location(_, batch.location_id)
     return [{"ts": m.ts, "kind": m.kind, "qty": m.qty, "ref": m.ref}
             for m in db.query(StockMove).filter(StockMove.batch_id == bid).order_by(StockMove.id)]
 
 
-class TransferIn(BaseModel):
+class TransferIn(InputModel):
     product_id: int
     from_location_id: int
     to_location_id: int
@@ -91,40 +110,48 @@ class TransferIn(BaseModel):
 
 @router.post("/transfer")
 def transfer(body: TransferIn, me: User = Depends(storekeepers), db: Session = Depends(get_db)):
+    check_location(me, body.from_location_id)
     out = inv.transfer(db, body.product_id, body.from_location_id, body.to_location_id, body.qty, me)
     db.commit()
     return {"batches": [b.id for b in out]}
 
 
-class WriteOffItem(BaseModel):
+class WriteOffItem(InputModel):
     batch_id: int
     qty: float = Field(gt=0)
 
 
-class WriteOffIn(BaseModel):
-    items: list[WriteOffItem]
+class WriteOffIn(InputModel):
+    items: list[WriteOffItem] = Field(min_length=1, max_length=100)
     reason_id: int
     comment: str = ""
 
 
 @router.post("/writeoff")
 def writeoff(body: WriteOffIn, me: User = Depends(require("storekeeper", "florist")), db: Session = Depends(get_db)):
+    for item in body.items:
+        b = db.get(Batch, item.batch_id)
+        if b is None:
+            raise NotFound("Партия не найдена")
+        check_location(me, b.location_id)
     act = inv.writeoff(db, [i.model_dump() for i in body.items], body.reason_id, me, body.comment)
     db.commit()
     return {"act_number": act}
 
 
-def _act_rows(db: Session, act: str):
+def _act_rows(db: Session, act: str, user: User):
     rows = db.query(WriteOff).options(joinedload(WriteOff.batch).joinedload(Batch.product),
                                       joinedload(WriteOff.batch).joinedload(Batch.location),
                                       joinedload(WriteOff.reason)).filter(WriteOff.act_number == act).all()
     if not rows:
         raise NotFound("Акт списания не найден")
+    for row in rows:
+        check_location(user, row.batch.location_id)
     return rows
 
 
 @router.get("/writeoffs")
-def writeoff_acts(date_from: date | None = None, date_to: date | None = None, _: User = Depends(viewers),
+def writeoff_acts(date_from: date | None = None, date_to: date | None = None, limit: int = Query(100, ge=1, le=100), offset: int = Query(0, ge=0, le=100000), _: User = Depends(viewers),
                   db: Session = Depends(get_db)):
     q = db.query(WriteOff).options(joinedload(WriteOff.batch).joinedload(Batch.product),
                                    joinedload(WriteOff.batch).joinedload(Batch.location), joinedload(WriteOff.reason))
@@ -132,8 +159,12 @@ def writeoff_acts(date_from: date | None = None, date_to: date | None = None, _:
         q = q.filter(WriteOff.ts >= date_from)
     if date_to:
         q = q.filter(WriteOff.ts < date.fromordinal(date_to.toordinal() + 1))
+    loc = location_scope(_)
+    if loc is not None:
+        q = q.join(Batch, WriteOff.batch_id == Batch.id).filter(Batch.location_id == loc)
     acts: dict = {}
-    for w in q.order_by(WriteOff.ts.desc()).limit(5000):
+    ids = q.with_entities(WriteOff.act_number).group_by(WriteOff.act_number).order_by(func.max(WriteOff.ts).desc(), WriteOff.act_number).offset(offset).limit(limit).subquery()
+    for w in q.filter(WriteOff.act_number.in_(ids.select())).order_by(WriteOff.ts.desc()):
         a = acts.setdefault(w.act_number, {"act_number": w.act_number, "ts": w.ts, "reason": w.reason.name,
                                            "location": w.batch.location.name, "items": 0, "qty": 0.0, "cost": 0.0,
                                            "comment": w.comment})
@@ -145,7 +176,7 @@ def writeoff_acts(date_from: date | None = None, date_to: date | None = None, _:
 
 @router.get("/writeoffs/{act}")
 def writeoff_act(act: str, _: User = Depends(viewers), db: Session = Depends(get_db)):
-    rows = _act_rows(db, act)
+    rows = _act_rows(db, act, _)
     return {"act_number": act, "ts": rows[0].ts, "reason": rows[0].reason.name, "comment": rows[0].comment,
             "items": [{"batch_id": w.batch_id, "product": w.batch.product.name, "location": w.batch.location.name,
                        "expiry_date": w.batch.expiry_date, "qty": w.qty, "cost": w.cost, "sum": w.qty * w.cost}
@@ -154,7 +185,7 @@ def writeoff_act(act: str, _: User = Depends(viewers), db: Session = Depends(get
 
 @router.get("/writeoffs/{act}/xlsx")
 def writeoff_act_xlsx(act: str, _: User = Depends(viewers), db: Session = Depends(get_db)):
-    rows = _act_rows(db, act)
+    rows = _act_rows(db, act, _)
     company = appsettings.get(db, "company_name")
     data = xlsx.build(
         f"Акт списания № {act}", ["№", "Товар", "Место", "Партия", "Годен до", "Количество", "Себестоимость", "Сумма"],
@@ -168,17 +199,22 @@ def writeoff_act_xlsx(act: str, _: User = Depends(viewers), db: Session = Depend
     return xlsx.response(data, f"{act}.xlsx")
 
 
-class CountItem(BaseModel):
+class CountItem(InputModel):
     batch_id: int
     qty: float
 
 
-class CountIn(BaseModel):
-    items: list[CountItem]
+class CountIn(InputModel):
+    items: list[CountItem] = Field(min_length=1, max_length=100)
 
 
 @router.post("/count")
 def inventory_count(body: CountIn, me: User = Depends(storekeepers), db: Session = Depends(get_db)):
+    for item in body.items:
+        b = db.get(Batch, item.batch_id)
+        if b is None:
+            raise NotFound("Партия не найдена")
+        check_location(me, b.location_id)
     res = inv.count(db, [i.model_dump() for i in body.items], me)
     db.commit()
     return res

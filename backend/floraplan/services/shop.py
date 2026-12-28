@@ -1,6 +1,7 @@
 """Интернет-магазин (П-11, С-14): остатки и цены для сайта, заказы с резервированием, предзаказы.
 Каналы продаж (Р-4): маркетплейсы и другие сайты работают через тот же API со своим ключом."""
 import hashlib
+import json
 import math
 from collections import defaultdict
 import re
@@ -50,7 +51,10 @@ def channel_by_key(db: Session, key: str) -> Channel | None:
 
 
 def channel_location(db: Session, ch: Channel) -> Location:
-    return db.get(Location, ch.location_id) if ch.location_id else online_location(db)
+    loc = db.get(Location, ch.location_id) if ch.location_id else online_location(db)
+    if loc is None or not loc.active:
+        raise Conflict("Точка канала продаж отключена")
+    return loc
 
 
 def channel_price(p: Product, ch: Channel) -> float:
@@ -59,7 +63,7 @@ def channel_price(p: Product, ch: Channel) -> float:
 
 def online_location(db: Session) -> Location:
     loc = (db.query(Location).filter(Location.type == "online", Location.active.is_(True)).order_by(Location.id).first()
-           or db.query(Location).filter(Location.type == "warehouse").order_by(Location.id).first())
+           or db.query(Location).filter(Location.type == "warehouse", Location.active.is_(True)).order_by(Location.id).first())
     if loc is None:
         raise DomainError("Не задано место хранения интернет-магазина")
     return loc
@@ -136,32 +140,93 @@ def shortage(db: Session, order_lines: list[tuple[Product, float]], location_id:
     return out
 
 
+def _order_key(ch: Channel, external_id: str) -> str:
+    if not external_id or external_id != external_id.strip() or any(ord(c) < 32 for c in external_id):
+        raise DomainError("Номер заказа должен быть непустым, без управляющих символов и крайних пробелов")
+    key = ch.order_id(external_id)
+    if len(key) > 100:
+        raise DomainError("Номер заказа с префиксом канала длиннее 100 символов")
+    return key
+
+
+def order_for_channel(db: Session, external_id: str, ch: Channel) -> OnlineOrder | None:
+    key = _order_key(ch, external_id)
+    return db.query(OnlineOrder).filter(OnlineOrder.external_id == key, OnlineOrder.channel_id == ch.id).first()
+
+
+def _basket(lines) -> dict[int, float]:
+    result = defaultdict(list)
+    for product_id, qty in lines:
+        result[product_id].append(float(qty))
+    return {pid: math.fsum(qties) for pid, qties in result.items()}
+
+
+def _fingerprint(delivery_date: date, basket: dict[int, float], allow_preorder: bool) -> str:
+    # Не включаем имя, телефон, адрес и комментарий: они удаляются по сроку хранения.
+    payload = {"delivery_date": delivery_date.isoformat(), "basket": sorted(basket.items()),
+               "allow_preorder": bool(allow_preorder)}
+    return hashlib.sha256(json.dumps(payload, separators=(",", ":"), sort_keys=True).encode()).hexdigest()
+
+
+def _resolve_lines(db: Session, lines: list[dict], *, existing: bool = False) -> list:
+    resolved = []
+    for ln in lines:
+        p = db.get(Product, int(ln["product_id"])) if ln.get("product_id") else None
+        barcode = str(ln.get("barcode") or "").strip()
+        if barcode:
+            other = db.query(Product).filter(Product.barcode == barcode).first()
+            if ln.get("product_id") and (p is None or other is None or p.id != other.id):
+                raise DomainError("Номер товара и штрихкод указывают на разные товары")
+            if p is None:
+                p = other
+        if p is None or (not existing and not p.active):
+            raise NotFound(f"Товар не найден: {ln.get('product_id') or barcode}")
+        qty = float(ln["qty"])
+        if not math.isfinite(qty) or qty <= 0:
+            raise DomainError("Количество должно быть больше нуля")
+        resolved.append((p, qty))
+    if not resolved:
+        raise DomainError("Заказ без позиций")
+    try:
+        if not all(math.isfinite(q) for q in _basket((p.id, q) for p, q in resolved).values()):
+            raise ValueError()
+    except (OverflowError, ValueError):
+        raise DomainError("Некорректное суммарное количество")
+    return resolved
+
+
 def create_order(db: Session, external_id: str, delivery_date: date, lines: list[dict], customer_name: str = "",
                  phone: str = "", comment: str = "", allow_preorder: bool = False,
                  ch: Channel = SITE) -> tuple[OnlineOrder, bool]:
     lock_stock(db)
-    external_id = ch.order_id(external_id)
-    old = db.query(OnlineOrder).filter(OnlineOrder.external_id == external_id).first()
+    key = _order_key(ch, external_id)
+    old = db.query(OnlineOrder).filter(OnlineOrder.external_id == key).first()
+    if old is not None and old.channel_id != ch.id:
+        # Другой канал не может прочитать или присвоить заказ, даже при совпадении строкового номера.
+        raise Conflict("Номер недоступен для этого канала")
+    resolved = _resolve_lines(db, lines, existing=old is not None)
+    basket = _basket((p.id, q) for p, q in resolved)
+    fingerprint = _fingerprint(delivery_date, basket, allow_preorder)
     if old is not None:
+        same = old.request_fingerprint == fingerprint if old.request_fingerprint else (
+            delivery_date == old.delivery_date and basket == _basket((ln.product_id, ln.qty) for ln in old.lines))
+        # До обезличивания защищаем также от случайной подмены покупателя. Не сохраняем хеш его ПДн.
+        if old.customer_name != ANONYMIZED:
+            same = same and (old.customer_name, old.phone, old.comment) == (customer_name, phone, comment)
+        if not same:
+            raise Conflict("Номер уже использован для другого содержания заказа")
         return old, False
+    if ch.id is None and ":" in external_id:
+        raise DomainError("Двоеточие зарезервировано для префиксов каналов продаж")
     if delivery_date < date.today():
         raise DomainError("Дата доставки уже прошла")
     loc = channel_location(db, ch)
-    resolved = []
-    for ln in lines:
-        p = (db.get(Product, int(ln["product_id"])) if ln.get("product_id")
-             else db.query(Product).filter(Product.barcode == str(ln.get("barcode", ""))).first())
-        if p is None or not p.active:
-            raise NotFound(f"Товар не найден: {ln.get('product_id') or ln.get('barcode')}")
-        if not math.isfinite(float(ln["qty"])) or float(ln["qty"]) <= 0:
-            raise DomainError("Количество должно быть больше нуля")
-        resolved.append((p, float(ln["qty"])))
-    if not resolved:
-        raise DomainError("Заказ без позиций")
+    external_id = key
     short = shortage(db, resolved, loc.id, delivery_date)
     if short and not allow_preorder:
         raise Conflict("Недостаточно товара для заказа", data={"shortage": short})
-    order = OnlineOrder(external_id=external_id, channel_id=ch.id, delivery_date=delivery_date, location_id=loc.id,
+    order = OnlineOrder(external_id=external_id, channel_id=ch.id, request_fingerprint=fingerprint,
+                        delivery_date=delivery_date, location_id=loc.id,
                         customer_name=customer_name, phone=phone, comment=comment, status="new")
     db.add(order)
     db.flush()
@@ -221,6 +286,33 @@ def _release(db: Session, order: OnlineOrder) -> None:
             db.flush()
 
 
+def replan(db: Session, order: OnlineOrder, delivery_date: date, user: User, *,
+           allow_preorder: bool = False) -> OnlineOrder:
+    """Перенос доставки или замена партий без создания нового заказа/изменения исходной цены.
+    Если свежего товара нет и предзаказ не разрешён, транзакция целиком откатывается.
+    """
+    lock_stock(db)
+    db.refresh(order)
+    if order.status not in ("reserved", "preorder"):
+        raise Conflict("Перепланировать можно только резерв или предзаказ")
+    if delivery_date < date.today():
+        raise DomainError("Дата доставки уже прошла")
+    old_date, old_status = order.delivery_date, order.status
+    _release(db, order)
+    order.delivery_date = delivery_date
+    short = shortage(db, [(ln.product, ln.qty) for ln in order.lines], order.location_id, delivery_date)
+    if short and not allow_preorder:
+        raise Conflict("Недостаточно свежих партий на новую дату", data={"shortage": short})
+    if short:
+        order.status = "preorder"
+    else:
+        _reserve(db, order)
+    audit.log(db, user, "Перепланирование доставки и резерва", "online_order", order.id,
+              f"{old_date} -> {delivery_date}; {old_status} -> {order.status}")
+    db.flush()
+    return order
+
+
 def complete(db: Session, order: OnlineOrder, user: User) -> OnlineOrder:
     lock_stock(db)
     db.refresh(order)
@@ -238,7 +330,7 @@ def complete(db: Session, order: OnlineOrder, user: User) -> OnlineOrder:
             b = db.get(Batch, r.batch_id, populate_existing=True)
             if (b is None or b.product_id != ln.product_id or b.location_id != order.location_id
                     or r.qty <= 0 or b.expiry_date <= date_of_use):
-                raise Conflict("Партия не годна к доставке; отмените резерв и оформите заказ на свежую партию")
+                raise Conflict("Партия не годна к доставке; перепланируйте доставку и резерв на свежую партию")
             totals[b.id] += r.qty
             if totals[b.id] > min(b.qty, b.reserved) + 1e-9:
                 raise Conflict("Недостаточный резерв; требуется сверка заказа")

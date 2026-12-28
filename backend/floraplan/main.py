@@ -3,6 +3,8 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from .request_limits import RequestLimitsMiddleware
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from sqlalchemy import text
@@ -10,6 +12,8 @@ from sqlalchemy import text
 from . import __version__, db
 from .config import get_settings
 from .errors import DomainError
+from .http_security import SecurityHeadersMiddleware, swagger_response, revision, HSTS
+from .rate_limit import RateLimitMiddleware
 from .login_limit import LoginLimiter
 
 STATIC = Path(__file__).resolve().parent / "static"
@@ -18,7 +22,7 @@ STATIC = Path(__file__).resolve().parent / "static"
 def _routers():
     from .api import (admin, auth, dashboard, expiry, forecast, inventory, nsi, onec, purchasing, receiving,
                       reports, sales, shop)
-    return [m.router for m in (auth, admin, nsi, inventory, sales, onec, shop, forecast, purchasing, receiving,
+    return [admin.operations] + [m.router for m in (auth, admin, nsi, inventory, sales, onec, shop, forecast, purchasing, receiving,
                                expiry, reports, dashboard)]
 
 
@@ -40,20 +44,36 @@ def create_app() -> FastAPI:
     app = FastAPI(title="ФлораПлан API", version=__version__, lifespan=lifespan,
                   description="Информационная система планирования закупок и продаж цветочной продукции. "
                               "Методы интернет-магазина: GET /api/shop/stock, GET /api/shop/prices, POST /api/shop/orders.",
-                  docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json")
+                  debug=False, docs_url=None, redoc_url=None, openapi_url="/api/openapi.json")
     app.state.login_limiter = LoginLimiter()
 
-    @app.middleware("http")
-    async def security_headers(request: Request, call_next):
-        response = await call_next(request)
-        response.headers.setdefault("X-Content-Type-Options", "nosniff")
-        response.headers.setdefault("X-Frame-Options", "DENY")
-        response.headers.setdefault("Referrer-Policy", "same-origin")
-        return response
+
+    @app.get("/api/docs", include_in_schema=False)
+    def docs():
+        return swagger_response(openapi_url=app.openapi_url, title=app.title + " — API")
 
     if s.cors_origins:
         app.add_middleware(CORSMiddleware, allow_origins=[o.strip() for o in s.cors_origins.split(",")],
                            allow_methods=["*"], allow_headers=["*"])
+
+    app.add_middleware(RequestLimitsMiddleware)
+    app.add_middleware(RateLimitMiddleware, namespace="floraplan", enabled=s.rate_limit_enabled,
+                       ordinary=s.rate_limit_ordinary, auth=s.rate_limit_auth, heavy=s.rate_limit_heavy,
+                       redis_url=s.rate_limit_redis_url, production=s.environment.lower() == "production")
+    app.add_middleware(SecurityHeadersMiddleware, csp=s.csp_policy, hsts_enabled=s.use_hsts)
+
+    @app.exception_handler(RequestValidationError)
+    async def _invalid(_: Request, exc: RequestValidationError):
+        return JSONResponse(status_code=422, content={"detail": [{"loc": list(e["loc"]), "msg": e["msg"], "type": e["type"]} for e in exc.errors()]})
+
+    @app.exception_handler(Exception)
+    async def _unexpected(request: Request, exc: Exception):
+        headers = {"Content-Security-Policy": s.csp_policy, "X-Content-Type-Options": "nosniff",
+                   "X-Frame-Options": "DENY", "Referrer-Policy": "same-origin",
+                   "Permissions-Policy": "camera=(), microphone=(), geolocation=()"}
+        if s.use_hsts and request.url.scheme == "https":
+            headers["Strict-Transport-Security"] = HSTS
+        return JSONResponse({"detail": "Внутренняя ошибка сервера"}, 500, headers=headers)
 
     @app.exception_handler(DomainError)
     async def _domain(_: Request, exc: DomainError):
@@ -66,7 +86,8 @@ def create_app() -> FastAPI:
     def health():
         with db.engine().connect() as c:
             c.execute(text("SELECT 1"))
-        return {"status": "ok", "version": __version__}
+        return JSONResponse({"status": "ok", "version": __version__, "revision": revision()},
+                            headers={"Cache-Control": "no-store"})
 
     # веб-интерфейс (сборка React кладётся в floraplan/static)
     if (STATIC / "index.html").exists():

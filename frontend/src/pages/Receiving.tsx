@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { Alert, App, Button, Card, Checkbox, Empty, Input, InputNumber, List, Result, Space, Table, Tabs, Tag, Typography } from "antd";
 import { BarcodeOutlined, DownloadOutlined, PrinterOutlined } from "@ant-design/icons";
 import { api, download, openHtml } from "../api";
-import { useAction, useLoad } from "../hooks";
+import { useAction, usePagedLoad } from "../hooks";
 import { d, dt, num } from "../format";
 
 export default function Receiving() {
@@ -30,7 +30,7 @@ interface LineState {
 }
 
 function ToReceive() {
-  const { data, loading, reload } = useLoad<any[]>(() => api.get("/api/receiving/orders"));
+  const { data, loading, reload, pagination } = usePagedLoad<any>("/api/receiving/orders");
   const [order, setOrder] = useState<any>(null);
   const [done, setDone] = useState<any>(null);
   const { message } = App.useApp();
@@ -98,6 +98,7 @@ function ToReceive() {
       locale={{ emptyText: <Empty description="Нет поставок в пути" /> }}
       grid={{ gutter: 12, xs: 1, sm: 2, lg: 3 }}
       dataSource={data || []}
+      pagination={pagination}
       renderItem={(o: any) => (
         <List.Item>
           <Card
@@ -215,13 +216,14 @@ function ReceiveOrder({ order, onBack, onDone }: { order: any; onBack: () => voi
 }
 
 function Acts() {
-  const { data, loading } = useLoad<any[]>(() => api.get("/api/receiving/acts"));
+  const { data, loading, pagination } = usePagedLoad<any>("/api/receiving/acts");
   return (
     <Table<any>
       rowKey="id"
       size="small"
       loading={loading}
       dataSource={data || []}
+      pagination={pagination}
       scroll={{ x: 700 }}
       expandable={{
         expandedRowRender: (a) => (

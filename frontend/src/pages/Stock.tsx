@@ -3,7 +3,7 @@ import { Button, Drawer, Form, Input, InputNumber, Modal, Select, Space, Table, 
 import { DownloadOutlined, SwapOutlined } from "@ant-design/icons";
 import { api, download } from "../api";
 import { useAuth } from "../auth";
-import { useAction, useLoad, useRefs } from "../hooks";
+import { useAction, useLoad, usePagedLoad, useRefs } from "../hooks";
 import { BATCH_STATES, d, dt, money, num } from "../format";
 
 export default function Stock() {
@@ -45,7 +45,7 @@ function Batches() {
   const [sel, setSel] = useState<any[]>([]);
   const [moves, setMoves] = useState<any>(null);
   const [mode, setMode] = useState<"" | "writeoff" | "count" | "transfer">("");
-  const { data, loading, reload } = useLoad(() => api.get("/api/inventory/batches", { location_id: loc, state, q }), [loc, state, q]);
+  const { data, loading, reload, pagination } = usePagedLoad<any>("/api/inventory/batches", { location_id: loc, state, q });
 
   const showMoves = async (b: any) => setMoves({ batch: b, rows: await api.get(`/api/inventory/batches/${b.id}/moves`) });
 
@@ -87,7 +87,7 @@ function Batches() {
         loading={loading}
         dataSource={data || []}
         scroll={{ x: 1000 }}
-        pagination={{ pageSize: 50, showSizeChanger: false }}
+        pagination={pagination}
         rowSelection={can("storekeeper", "florist") ? { selectedRowKeys: sel.map((x) => x.id), onChange: (_, rows) => setSel(rows) } : undefined}
         rowClassName={(r) => (r.state === "expired" ? "row-bad" : r.state === "expiring" ? "row-warn" : "")}
         columns={[
@@ -295,7 +295,7 @@ function Summary() {
 }
 
 function Acts() {
-  const { data, loading } = useLoad(() => api.get("/api/inventory/writeoffs"));
+  const { data, loading, pagination } = usePagedLoad<any>("/api/inventory/writeoffs");
   const [act, setAct] = useState<any>(null);
   return (
     <>
@@ -304,7 +304,7 @@ function Acts() {
         size="small"
         loading={loading}
         dataSource={data || []}
-        pagination={{ pageSize: 30, showSizeChanger: false }}
+        pagination={pagination}
         scroll={{ x: 800 }}
         columns={[
           { title: "Акт", dataIndex: "act_number", render: (v) => <a onClick={async () => setAct(await api.get(`/api/inventory/writeoffs/${encodeURIComponent(v)}`))}>{v}</a> },

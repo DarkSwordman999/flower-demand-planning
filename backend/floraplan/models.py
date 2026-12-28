@@ -391,6 +391,7 @@ class OnlineOrder(Base):
     __tablename__ = "online_orders"
     id: Mapped[int] = mapped_column(primary_key=True)
     external_id: Mapped[str] = mapped_column(String(100), unique=True)   # у каналов — «код:номер»
+    request_fingerprint: Mapped[str | None] = mapped_column(String(64), nullable=True)  # исходная корзина, без ПДн
     channel_id: Mapped[int | None] = mapped_column(ForeignKey("sales_channels.id"), nullable=True)
     channel: Mapped[SalesChannel | None] = relationship()
     created_at: Mapped[datetime] = mapped_column(DateTime, default=_now)

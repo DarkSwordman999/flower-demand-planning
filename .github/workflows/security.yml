@@ -1,0 +1,24 @@
+name: Security · аудит зависимостей
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "15 5 * * 1"
+permissions:
+  contents: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        lock: [requirements-runtime-linux.lock, requirements-dev-linux.lock]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pip-audit==2.10.1
+      - name: Проверка зафиксированных зависимостей
+        run: pip-audit --disable-pip --no-deps --require-hashes -r backend/${{ matrix.lock }}

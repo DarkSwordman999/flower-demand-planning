@@ -87,8 +87,26 @@ let settingsCache: Promise<SystemSettings> | undefined;
 export function useSettings(): SystemSettings {
   const [s, setS] = useState<SystemSettings>(SETTINGS_DEFAULTS);
   useEffect(() => {
-    if (!settingsCache) settingsCache = api.get<SystemSettings>("/api/admin/settings").catch(() => SETTINGS_DEFAULTS);
+    if (!settingsCache) settingsCache = api.get<SystemSettings>("/api/settings").catch(() => SETTINGS_DEFAULTS);
     settingsCache.then((v) => setS({ ...SETTINGS_DEFAULTS, ...v }));
   }, []);
   return s;
+}
+
+
+// Серверная пагинация: не выгружаем весь журнал. Следующая страница доступна,
+ // пока предыдущая полная; пустая последняя страница возможна при точной кратности.
+export function usePagedLoad<T>(path: string, params: Record<string, any> = {}) {
+  const size = 100;
+  const key = JSON.stringify(params);
+  const [state, setState] = useState({ key, page: 1 });
+  const page = state.key === key ? state.page : 1;
+  const result = useLoad<T[]>(() => api.get<T[]>(path, { ...params, limit: size, offset: (page - 1) * size }), [path, key, page]);
+  const count = result.data?.length ?? 0;
+  const pagination = {
+    current: page, pageSize: size, total: (page - 1) * size + count + (count === size ? 1 : 0),
+    showSizeChanger: false, showTotal: () => `Страница ${page}`,
+    onChange: (next: number) => setState({ key, page: next }),
+  };
+  return { ...result, pagination };
 }

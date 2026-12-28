@@ -27,6 +27,7 @@ def server(tmp_path_factory):
     data = tmp_path_factory.mktemp("e2e")
     env = dict(os.environ, FLORAPLAN_DATA_DIR=str(data), FLORAPLAN_SCHEDULER_ENABLED="false",
                FLORAPLAN_WEATHER_ENABLED="false", PYTHONIOENCODING="utf-8")
+    env["FLORAPLAN_RATE_LIMIT_ENABLED"] = "false"  # functional browser suite; limiter tested separately
     prep = ("from floraplan import db, migrate\n"
             "from floraplan.demo import generate\n"
             "from floraplan.services import forecasting\n"
@@ -41,7 +42,7 @@ def server(tmp_path_factory):
     base = f"http://127.0.0.1:{port}"
     for _ in range(100):
         try:
-            if httpx.get(base + "/api/health").status_code == 200:
+            if httpx.get(base + "/api/health", trust_env=False).status_code == 200:
                 break
         except httpx.HTTPError:
             time.sleep(0.2)
@@ -53,7 +54,7 @@ def server(tmp_path_factory):
 @pytest.fixture(scope="module")
 def browser():
     with pw.sync_playwright() as p:
-        b = p.chromium.launch()
+        b = p.chromium.launch(executable_path=os.environ.get("E2E_BROWSER_PATH"))
         yield b
         b.close()
 
@@ -155,7 +156,7 @@ def test_director_sees_reports_and_audit(server, browser):
     page = login(browser, server, "director")
     page.goto(server + "/reports")
     page.wait_for_selector("tr.ant-table-row")
-    page.goto(server + "/admin")
+    page.goto(server + "/operations")
     page.click(".ant-tabs-tab:has-text('Журнал действий')")
     page.wait_for_selector("td:has-text('Вход в систему')")
     assert not page.errors
@@ -177,15 +178,15 @@ def test_admin_connects_sales_channel(server, browser):
     assert key.startswith("ch_")
     page.click(".ant-modal-confirm button:has-text('OK')")
     page.wait_for_selector("td:has-text('market')")
-    assert httpx.get(server + "/api/shop/stock", headers={"X-API-Key": key}).status_code == 200
+    assert httpx.get(server + "/api/shop/stock", trust_env=False, headers={"X-API-Key": key}).status_code == 200
     # новый ключ: старый перестаёт действовать
     page.click("tr.ant-table-row:has-text('market')")
     page.click(".ant-modal:visible button:has-text('Новый ключ API')")
     page.click(".ant-modal-confirm button:has-text('Выдать')")
     new_key = page.locator(".ant-modal-confirm code:has-text('ch_')").inner_text().strip()
     assert new_key != key
-    assert httpx.get(server + "/api/shop/stock", headers={"X-API-Key": key}).status_code == 401
-    assert httpx.get(server + "/api/shop/stock", headers={"X-API-Key": new_key}).status_code == 200
+    assert httpx.get(server + "/api/shop/stock", trust_env=False, headers={"X-API-Key": key}).status_code == 401
+    assert httpx.get(server + "/api/shop/stock", trust_env=False, headers={"X-API-Key": new_key}).status_code == 200
     assert not page.errors
 
 

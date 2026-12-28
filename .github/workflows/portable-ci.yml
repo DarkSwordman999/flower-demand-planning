@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: "python -m pip install --require-hashes --only-binary=:all: -r requirements-portable-linux.lock"
-      - run: python -m pip check && python -m pip install pytest==8.3.4
+      - run: python -m pip check && python -m pip install pytest==9.0.3
       - run: python -c "import ml.portable_serve; import importlib.util as u; assert all(u.find_spec(n) is None for n in ('lightgbm','catboost','PIL','joblib','sklearn'))"
       - run: python -m pytest -q ml/tests/test_portable_ops.py ml/tests/test_runtime_guards.py ml/tests/test_portable.py ml/tests/test_conditional_calibration.py
         env:

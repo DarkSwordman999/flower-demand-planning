@@ -3,6 +3,5 @@
 # сертификат собственного центра Caddy (для проверки в локальной сети).
 {$DOMAIN:localhost} {
 	encode gzip
-	header Strict-Transport-Security "max-age=31536000"
-	reverse_proxy web:80
+	reverse_proxy web:8081
 }

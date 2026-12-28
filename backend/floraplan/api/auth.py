@@ -1,7 +1,8 @@
 """Вход в систему и сведения о текущем пользователе."""
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.security import OAuth2PasswordRequestForm
-from pydantic import BaseModel
+from ..request_limits import InputModel
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from .. import audit
@@ -37,6 +38,8 @@ class TokenOut(BaseModel):
 @router.post("/token", response_model=TokenOut, summary="Получить токен по логину и паролю")
 def login(request: Request, form: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
     username = form.username.strip()
+    if not 1 <= len(username) <= 64 or not 1 <= len(form.password) <= 128:
+        raise HTTPException(422, "Недопустимая длина логина или пароля")
     request.app.state.login_limiter.check(request, username)
     # поиск и проверка пароля (PBKDF2, ~0,3 с) — вне пишущей транзакции, чтобы входы не держали блокировку записи
     with db_session("autocommit") as s:
@@ -53,9 +56,9 @@ def me(user: User = Depends(current_user)):
     return user_out(user)
 
 
-class PasswordIn(BaseModel):
-    old_password: str
-    new_password: str
+class PasswordIn(InputModel):
+    old_password: str = Field(max_length=128)
+    new_password: str = Field(min_length=6, max_length=128)
 
 
 @router.post("/password", summary="Сменить свой пароль")

@@ -9,6 +9,7 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text
 
+os.environ.setdefault("FLORAPLAN_RATE_LIMIT_ENABLED", "false")
 os.environ.setdefault("FLORAPLAN_SCHEDULER_ENABLED", "false")
 os.environ.setdefault("FLORAPLAN_WEATHER_ENABLED", "false")
 os.environ.setdefault("FLORAPLAN_FORECAST_WORKERS", "1")   # параллельный расчёт проверяется отдельным тестом

@@ -1,7 +1,8 @@
 """Администрирование: пользователи и роли, журнал действий, параметры системы, каналы продаж."""
 from datetime import date, datetime, time
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request, Query
+from ..request_limits import InputModel
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -12,7 +13,8 @@ from ..security import hash_password, require
 from ..services import shop
 from .auth import UserOut, user_out
 
-router = APIRouter(prefix="/api/admin", tags=["Администрирование"])
+router = APIRouter(prefix="/api/admin", tags=["Администрирование"], dependencies=[Depends(require("admin"))])
+operations = APIRouter(prefix="/api", tags=["Рабочие параметры"])
 admin_only = require("admin")
 
 
@@ -26,12 +28,12 @@ def users(_: User = Depends(admin_only), db: Session = Depends(get_db)):
     return [user_out(u) for u in db.query(User).order_by(User.login)]
 
 
-class UserIn(BaseModel):
+class UserIn(InputModel):
     login: str = Field(min_length=2, max_length=64)
     full_name: str
     role: str
     location_id: int | None = None
-    password: str | None = None
+    password: str | None = Field(default=None, max_length=128)
     active: bool = True
 
 
@@ -78,8 +80,9 @@ def update_user(user_id: int, body: UserIn, me: User = Depends(admin_only), db: 
     return user_out(u)
 
 
+@operations.get("/audit")
 @router.get("/audit")
-def audit_log(date_from: date | None = None, date_to: date | None = None, q: str = "", limit: int = 500,
+def audit_log(date_from: date | None = None, date_to: date | None = None, q: str = "", limit: int = Query(100, ge=1, le=100), offset: int = Query(0, ge=0, le=100000),
               _: User = Depends(require("director")), db: Session = Depends(get_db)):
     qry = db.query(AuditLog)
     if date_from:
@@ -89,26 +92,29 @@ def audit_log(date_from: date | None = None, date_to: date | None = None, q: str
     if q:
         like = f"%{q}%"
         qry = qry.filter((AuditLog.action.ilike(like)) | (AuditLog.details.ilike(like)) | (AuditLog.user_login.ilike(like)))
-    rows = qry.order_by(AuditLog.ts.desc()).limit(min(limit, 5000)).all()
+    rows = qry.order_by(AuditLog.ts.desc()).offset(offset).limit(limit).all()
     return [{"id": r.id, "ts": r.ts, "user": r.user_login, "action": r.action, "entity": r.entity,
              "entity_id": r.entity_id, "details": r.details} for r in rows]
 
 
+@operations.get("/integration-log")
 @router.get("/integration-log")
-def integration_log(system: str = "", limit: int = 200, _: User = Depends(require("analyst", "director")),
+def integration_log(system: str = "", limit: int = Query(100, ge=1, le=100), offset: int = Query(0, ge=0, le=100000), _: User = Depends(require("analyst", "director")),
                     db: Session = Depends(get_db)):
     q = db.query(IntegrationLog)
     if system:
         q = q.filter(IntegrationLog.system == system)
     return [{"id": r.id, "ts": r.ts, "system": r.system, "direction": r.direction, "status": r.status,
-             "message": r.message} for r in q.order_by(IntegrationLog.ts.desc()).limit(min(limit, 2000))]
+             "message": r.message} for r in q.order_by(IntegrationLog.ts.desc()).offset(offset).limit(limit)]
 
 
+@operations.get("/settings")
 @router.get("/settings")
 def get_settings_(_: User = Depends(require()), db: Session = Depends(get_db)):
     return appsettings.get_all(db)
 
 
+@operations.put("/settings")
 @router.put("/settings")
 def put_settings(values: dict, me: User = Depends(require("director")), db: Session = Depends(get_db)):
     try:
@@ -144,6 +150,7 @@ def download_backup(name: str, _: User = Depends(admin_only)):
     return FileResponse(backup.path_of(name), filename=name)
 
 
+@operations.get("/jobs")
 @router.get("/jobs")
 def jobs(request: Request, _: User = Depends(require("analyst", "director"))):
     """Задачи планировщика и время следующего запуска."""
@@ -159,7 +166,7 @@ def jobs(request: Request, _: User = Depends(require("analyst", "director"))):
 
 
 # ------------------------------------------------------------ каналы продаж (Р-4)
-class ChannelIn(BaseModel):
+class ChannelIn(InputModel):
     code: str = Field(min_length=2, max_length=30, description="латиница, цифры, - и _; префикс номеров заказов")
     name: str = Field(min_length=1, max_length=100)
     location_id: int

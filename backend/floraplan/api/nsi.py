@@ -4,6 +4,7 @@ from binascii import Error as Base64Error
 from datetime import date
 
 from fastapi import APIRouter, Depends, HTTPException
+from ..request_limits import InputModel
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -39,7 +40,7 @@ def _get(db: Session, model, pk: int, what: str):
 
 
 # ------------------------------------------------------------------ группы
-class GroupIn(BaseModel):
+class GroupIn(InputModel):
     name: str = Field(min_length=1, max_length=100)
 
 
@@ -65,7 +66,7 @@ def update_group(gid: int, body: GroupIn, me: User = Depends(editors), db: Sessi
 
 
 # ------------------------------------------------------------------ товары
-class ProductIn(BaseModel):
+class ProductIn(InputModel):
     name: str = Field(min_length=1, max_length=200)
     kind: str = ""
     variety: str = ""
@@ -148,7 +149,7 @@ def update_product(pid: int, body: ProductIn, me: User = Depends(editors), db: S
 
 
 # ------------------------------------------------------------------ поставщики и условия
-class SupplierIn(BaseModel):
+class SupplierIn(InputModel):
     name: str = Field(min_length=1, max_length=200)
     country: str = "Россия"
     lead_time_days: int = Field(ge=0, le=60)
@@ -228,7 +229,7 @@ def update_supplier(sid: int, body: SupplierIn, me: User = Depends(require("buye
     return supplier_out(s)
 
 
-class ConditionIn(BaseModel):
+class ConditionIn(InputModel):
     supplier_id: int
     product_id: int
     price: float = Field(gt=0)
@@ -279,7 +280,7 @@ def delete_condition(cid: int, me: User = Depends(require("buyer")), db: Session
 
 
 # ------------------------------------------------------------------ места хранения
-class LocationIn(BaseModel):
+class LocationIn(InputModel):
     name: str = Field(min_length=1, max_length=100)
     type: str = "salon"
     active: bool = True
@@ -312,7 +313,7 @@ def update_location(lid: int, body: LocationIn, me: User = Depends(require("admi
 
 
 # ------------------------------------------------------------------ календарь событий
-class EventIn(BaseModel):
+class EventIn(InputModel):
     date: date
     name: str = Field(min_length=1, max_length=200)
     type: str = "holiday"
@@ -360,7 +361,7 @@ def delete_event(eid: int, me: User = Depends(editors), db: Session = Depends(ge
 
 
 # ------------------------------------------------------------------ сценарии праздников (С-15)
-class ScenarioIn(BaseModel):
+class ScenarioIn(InputModel):
     name: str = Field(min_length=1, max_length=200)
     event_date: date
     days_before: int = Field(default=2, ge=0, le=14)

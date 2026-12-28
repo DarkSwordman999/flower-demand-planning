@@ -88,9 +88,10 @@ def sales(db: Session, date_from=None, date_to=None, group_by="group", location_
 
 
 # ---------------------------------------------------------------- списания
-def received_cost(db: Session, a: date, b: date) -> float:
+def received_cost(db: Session, a: date, b: date, location_id: int | None = None) -> float:
     v = db.query(func.coalesce(func.sum(StockMove.qty * StockMove.cost), 0.0)).filter(
-        StockMove.kind == "receipt", StockMove.day >= a, StockMove.day <= b).scalar()
+        StockMove.kind == "receipt", StockMove.day >= a, StockMove.day <= b,
+        StockMove.location_id == location_id if location_id is not None else True).scalar()
     return float(v)
 
 

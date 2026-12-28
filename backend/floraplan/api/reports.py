@@ -6,9 +6,9 @@ from sqlalchemy.orm import Session
 
 from .. import appsettings, audit
 from ..db import get_db
-from ..errors import NotFound
+from ..errors import DomainError, NotFound
 from ..models import User
-from ..security import require
+from ..security import location_scope, require
 from ..services import analytics as an
 from ..services import xlsx
 
@@ -22,6 +22,8 @@ def list_reports(_: User = Depends(viewers)):
 
 
 def _build(kind, db, date_from, date_to, group_by, location_id):
+    if date_from and date_to and (date_to < date_from or (date_to - date_from).days > 1096):
+        raise DomainError("Период отчёта: не более трёх лет", status=422)
     if kind not in an.REPORTS:
         raise NotFound("Нет такого отчёта")
     kw = {"date_from": date_from, "date_to": date_to, "location_id": location_id}
@@ -33,14 +35,14 @@ def _build(kind, db, date_from, date_to, group_by, location_id):
 @router.get("/{kind}")
 def report(kind: str, date_from: date | None = None, date_to: date | None = None, group_by: str = "",
            location_id: int | None = None, _: User = Depends(viewers), db: Session = Depends(get_db)):
-    r = _build(kind, db, date_from, date_to, group_by, location_id)
+    r = _build(kind, db, date_from, date_to, group_by, location_scope(_, location_id))
     return {**r, "columns": [{"key": k, "title": t} for k, t in r["columns"]]}
 
 
 @router.get("/{kind}/xlsx")
 def report_xlsx(kind: str, date_from: date | None = None, date_to: date | None = None, group_by: str = "",
                 location_id: int | None = None, me: User = Depends(viewers), db: Session = Depends(get_db)):
-    r = _build(kind, db, date_from, date_to, group_by, location_id)
+    r = _build(kind, db, date_from, date_to, group_by, location_scope(me, location_id))
     keys = [k for k, _ in r["columns"]]
     rows = [[row.get(k) for k in keys] for row in r["rows"]]
     if r.get("totals"):

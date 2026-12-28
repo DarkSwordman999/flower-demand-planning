@@ -2,7 +2,8 @@
 from collections import defaultdict
 from datetime import date, datetime, timedelta
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
+from ..request_limits import InputModel
 from pydantic import BaseModel, Field
 from sqlalchemy import func
 from sqlalchemy.orm import Session
@@ -12,7 +13,7 @@ from ..db import get_db, get_db_long
 from ..errors import DomainError, NotFound
 from ..models import (ALGORITHMS, MODEL_STATUSES, DailySales, Forecast, ForecastModel, ForecastRun, Location, Product,
                       User, Weather)
-from ..security import require
+from ..security import location_scope, require
 from ..services import forecasting as fs
 from ..services import weather as wx
 
@@ -35,8 +36,8 @@ def run_now(me: User = Depends(require("analyst", "buyer")), db: Session = Depen
 
 
 @router.get("/runs")
-def runs(limit: int = 30, _: User = Depends(viewers), db: Session = Depends(get_db)):
-    return [run_out(r) for r in db.query(ForecastRun).order_by(ForecastRun.id.desc()).limit(min(limit, 500))]
+def runs(limit: int = Query(30, ge=1, le=100), offset: int = Query(0, ge=0, le=100000), _: User = Depends(viewers), db: Session = Depends(get_db)):
+    return [run_out(r) for r in db.query(ForecastRun).order_by(ForecastRun.id.desc()).offset(offset).limit(limit)]
 
 
 @router.get("/status")
@@ -59,12 +60,12 @@ def _sale_locations(db: Session, location_id: int | None) -> list[int]:
 
 
 @router.get("/series", summary="Факт продаж и прогноз P50/P80/P95 по товару (и точке)")
-def series(product_id: int, location_id: int | None = None, history: int = 56, _: User = Depends(viewers),
+def series(product_id: int, location_id: int | None = None, history: int = Query(56, ge=1, le=730), _: User = Depends(viewers),
            db: Session = Depends(get_db)):
     p = db.get(Product, product_id)
     if p is None:
         raise NotFound("Товар не найден")
-    locs = _sale_locations(db, location_id)
+    locs = _sale_locations(db, location_scope(_, location_id))
     cur = fs.current_run(db)
     start = (cur.base_date if cur else date.today()) - timedelta(days=history)
     hist = defaultdict(float)
@@ -103,7 +104,7 @@ def table(location_id: int | None = None, group_id: int | None = None, _: User =
     cur = fs.current_run(db)
     if cur is None:
         return {"run": None, "rows": []}
-    locs = _sale_locations(db, location_id)
+    locs = _sale_locations(db, location_scope(_, location_id))
     q = db.query(Forecast.product_id, func.sum(Forecast.p50), func.sum(Forecast.p80), func.sum(Forecast.p95),
                  func.max(Forecast.algorithm)).filter(Forecast.run_id == cur.id, Forecast.location_id.in_(locs))
     agg = {r[0]: r[1:] for r in q.group_by(Forecast.product_id)}
@@ -133,7 +134,7 @@ def models(_: User = Depends(viewers), db: Session = Depends(get_db)):
     return [model_out(m) for m in db.query(ForecastModel).order_by(ForecastModel.version.desc())]
 
 
-class ModelIn(BaseModel):
+class ModelIn(InputModel):
     algorithm: str = "auto"
     holdout: int = Field(default=28, ge=14, le=56)
     trend: bool = False

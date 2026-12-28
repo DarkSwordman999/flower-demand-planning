@@ -20,6 +20,8 @@ def make_engine(url: str):
     kw = {"pool_pre_ping": True}
     if url.startswith("sqlite"):
         kw["connect_args"] = {"check_same_thread": False, "timeout": 30}
+    elif url.startswith("postgresql"):
+        kw.update(connect_args={"connect_timeout": 10, "options": f"-c statement_timeout={get_settings().statement_timeout_ms} -c lock_timeout=5000"}, pool_timeout=10)
     eng = create_engine(url, **kw)
     if url.startswith("sqlite"):
         @event.listens_for(eng, "connect")

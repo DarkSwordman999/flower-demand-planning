@@ -12,6 +12,7 @@ case "$FLORAPLAN_DATABASE_URL" in
 esac
 export FLORAPLAN_DATABASE_URL
 
+export FLORAPLAN_ENVIRONMENT="${FLORAPLAN_ENVIRONMENT:-production}"
 python - <<'PYTHON'
 import os
 from floraplan import db, migrate
@@ -22,4 +23,6 @@ with db.session() as session:
     ensure_base(session, admin_password=os.environ["FLORAPLAN_ADMIN_PASSWORD"])
 PYTHON
 
-exec uvicorn floraplan.main:app --host 0.0.0.0 --port "${PORT:-10000}" --proxy-headers
+unset FLORAPLAN_ADMIN_PASSWORD
+exec uvicorn floraplan.main:app --host 0.0.0.0 --port "${PORT:-10000}" --proxy-headers \
+    --forwarded-allow-ips "${FORWARDED_ALLOW_IPS:-*}" --timeout-keep-alive "${UVICORN_TIMEOUT_KEEP_ALIVE:-65}"

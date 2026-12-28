@@ -10,6 +10,11 @@ jobs:
     name: Бэкенд — тесты (SQLite и PostgreSQL)
     runs-on: ubuntu-latest
     services:
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-retries 20
       postgres:
         image: postgres:16-alpine
         env:
@@ -26,9 +31,11 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: backend/pyproject.toml
-      - run: pip install -e ".[dev]"
-      - name: pytest (SQLite)
+          cache-dependency-path: backend/requirements-dev-linux.lock
+      - run: pip install --require-hashes -r requirements-dev-linux.lock && pip install --no-deps -e .
+      - name: pytest (SQLite и общие счётчики Redis)
+        env:
+          TEST_RATE_LIMIT_REDIS_URL: redis://localhost:6379/0
         run: pytest -q
       - name: pytest (PostgreSQL)
         env:
@@ -68,12 +75,12 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: backend/pyproject.toml
+          cache-dependency-path: backend/requirements-dev-linux.lock
       - uses: actions/download-artifact@v8
         with:
           name: static
           path: backend/floraplan/static
-      - run: pip install -e ".[dev]"
+      - run: pip install --require-hashes -r requirements-dev-linux.lock && pip install --no-deps -e .
       - run: python -m playwright install --with-deps chromium
       - run: pytest -q tests_e2e
 

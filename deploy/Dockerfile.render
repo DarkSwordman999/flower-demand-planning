@@ -6,13 +6,15 @@ COPY frontend/ ./
 RUN npm run build
 
 FROM python:3.12-slim
+ARG RENDER_GIT_COMMIT
+ENV APP_REVISION=${RENDER_GIT_COMMIT}
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
     FLORAPLAN_DATA_DIR=/tmp/floraplan
 WORKDIR /app
-COPY backend/pyproject.toml ./
+COPY backend/pyproject.toml backend/requirements-runtime-linux.lock ./
 COPY backend/floraplan ./floraplan
 COPY --from=frontend /app/backend/floraplan/static ./floraplan/static
 COPY deploy/start-render.sh ./
-RUN pip install . && useradd --system --uid 1000 flora
+RUN pip install --require-hashes -r requirements-runtime-linux.lock && pip install --no-deps . && useradd --system --uid 1000 flora
 USER flora
 CMD ["sh", "/app/start-render.sh"]

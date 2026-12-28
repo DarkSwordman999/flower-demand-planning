@@ -4,7 +4,7 @@ import { DownloadOutlined, PlusOutlined } from "@ant-design/icons";
 import type { Dayjs } from "dayjs";
 import { api, download } from "../api";
 import { useAuth } from "../auth";
-import { refreshRefs, useAction, useLoad, useRefs } from "../hooks";
+import { refreshRefs, useAction, useLoad, usePagedLoad, useRefs } from "../hooks";
 import { dt, iso } from "../format";
 
 export default function Admin() {
@@ -214,7 +214,7 @@ const SETTINGS: [string, string, "number" | "text" | "share", number?, number?, 
 
 function Settings() {
   const { can } = useAuth();
-  const { data, reload } = useLoad<any>(() => api.get("/api/admin/settings"));
+  const { data, reload } = useLoad<any>(() => api.get("/api/settings"));
   const [form] = Form.useForm();
   const { busy, run } = useAction();
   const editable = can("director");
@@ -236,7 +236,7 @@ function Settings() {
       cancelText: "Отмена",
       async onOk() {
         try {
-          await api.put("/api/admin/settings", { weekly_budget });
+          await api.put("/api/settings", { weekly_budget });
           refreshRefs("settings");
           reload();
           message.success("Недельный бюджет утверждён");
@@ -250,7 +250,7 @@ function Settings() {
   const save = async () => {
     const v = await form.validateFields();
     const changes = Object.fromEntries(Object.entries(v).filter(([key, value]) => value !== data?.[key]));
-    if (await run(() => api.put("/api/admin/settings", changes), "Параметры сохранены")) {
+    if (await run(() => api.put("/api/settings", changes), "Параметры сохранены")) {
       refreshRefs("settings");
       reload();
     }
@@ -282,7 +282,7 @@ function Settings() {
 function Audit() {
   const [range, setRange] = useState<[Dayjs, Dayjs] | null>(null);
   const [q, setQ] = useState("");
-  const { data, loading } = useLoad<any[]>(() => api.get("/api/admin/audit", { date_from: iso(range?.[0]), date_to: iso(range?.[1]), q }), [range, q]);
+  const { data, loading, pagination } = usePagedLoad<any>("/api/audit", { date_from: iso(range?.[0]), date_to: iso(range?.[1]), q });
   return (
     <>
       <div className="toolbar">
@@ -294,7 +294,7 @@ function Audit() {
         size="small"
         loading={loading}
         dataSource={data || []}
-        pagination={{ pageSize: 50, showSizeChanger: false }}
+        pagination={pagination}
         scroll={{ x: 900 }}
         columns={[
           { title: "Время", dataIndex: "ts", width: 150, render: dt },
@@ -311,8 +311,8 @@ function Audit() {
 function Integration() {
   const { can } = useAuth();
   const [system, setSystem] = useState<string | undefined>();
-  const log = useLoad<any[]>(() => api.get("/api/admin/integration-log", { system }), [system]);
-  const jobs = useLoad<any>(() => api.get("/api/admin/jobs"));
+  const log = usePagedLoad<any>("/api/integration-log", { system });
+  const jobs = useLoad<any>(() => api.get("/api/jobs"));
   const { busy, run } = useAction();
   const SYS: Record<string, string> = { "1c": "«1С» и кассы", shop: "Интернет-магазин", weather: "Погода", scheduler: "Планировщик", forecast: "Прогноз" };
   return (
@@ -349,7 +349,7 @@ function Integration() {
         size="small"
         loading={log.loading}
         dataSource={log.data || []}
-        pagination={{ pageSize: 50, showSizeChanger: false }}
+        pagination={log.pagination}
         scroll={{ x: 800 }}
         columns={[
           { title: "Время", dataIndex: "ts", width: 150, render: dt },

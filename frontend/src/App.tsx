@@ -55,7 +55,8 @@ const ITEMS: Item[] = [
   { key: "/purchasing", label: "Закупки", icon: <ShoppingCartOutlined />, roles: ["buyer", "director", "storekeeper", "analyst"] },
   { key: "/reports", label: "Отчёты", icon: <BarChartOutlined />, roles: ["director", "analyst", "buyer"] },
   { key: "/nsi", label: "Справочники", icon: <DatabaseOutlined />, roles: [] },
-  { key: "/admin", label: "Администрирование", icon: <SettingOutlined />, roles: ["director", "analyst"] },
+  { key: "/operations", label: "Рабочие параметры", icon: <SettingOutlined />, roles: ["director", "analyst"] },
+  { key: "/admin", label: "Администрирование", icon: <SettingOutlined />, roles: ["admin"] },
 ];
 
 export default function App() {
@@ -133,7 +134,8 @@ export default function App() {
             <Route path="/purchasing/orders/:id" element={<OrderCard />} />
             <Route path="/reports" element={<Reports />} />
             <Route path="/nsi" element={<Nsi />} />
-            <Route path="/admin" element={<Admin />} />
+            <Route path="/operations" element={can("director", "analyst") ? <Admin /> : <Navigate to="/" replace />} />
+            <Route path="/admin" element={user.role === "admin" ? <Admin /> : <Navigate to="/" replace />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

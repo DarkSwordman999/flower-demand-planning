@@ -78,18 +78,18 @@ def test_change_password(client, login):
 
 def test_settings(client, login):
     h = login("director")
-    s = client.get("/api/admin/settings", headers=h).json()
+    s = client.get("/api/settings", headers=h).json()
     assert s["expiring_days"] == 2 and s["discrepancy_pct"] == 2.0
-    r = client.put("/api/admin/settings", headers=h, json={"weekly_budget": 500000})
+    r = client.put("/api/settings", headers=h, json={"weekly_budget": 500000})
     assert r.json()["weekly_budget"] == 500000
-    assert client.put("/api/admin/settings", headers=h, json={"нет_такого": 1}).status_code == 400
+    assert client.put("/api/settings", headers=h, json={"нет_такого": 1}).status_code == 400
     for bad in ({"weekly_budget": "много"}, {"forecast_hour": 25}, {"forecast_horizon": 7.5},
                 {"markdown_min": 60, "markdown_max": 50}, {"service_level_min": 0.99, "service_level_max": 0.9},
                 {"company_name": "  "}, {"expiring_days": True}):
-        r = client.put("/api/admin/settings", headers=h, json=bad)
+        r = client.put("/api/settings", headers=h, json=bad)
         assert r.status_code == 400 and r.json()["detail"], bad
-    assert client.get("/api/admin/settings", headers=h).json()["forecast_hour"] == 3
-    assert client.put("/api/admin/settings", headers=login("florist"), json={"weekly_budget": 1}).status_code == 403
+    assert client.get("/api/settings", headers=h).json()["forecast_hour"] == 3
+    assert client.put("/api/settings", headers=login("florist"), json={"weekly_budget": 1}).status_code == 403
 
 
 def test_backup(client, login):
@@ -101,7 +101,7 @@ def test_backup(client, login):
     f = client.get(f"/api/admin/backups/{name}", headers=h)
     assert f.status_code == 200 and f.content[:5] == (b"PGDMP" if PG else b"SQLit")
     assert client.get("/api/admin/backups/..%2Fsecret", headers=h).status_code == 404
-    assert client.get("/api/admin/jobs", headers=login("director")).json() == {"running": False, "jobs": []}
+    assert client.get("/api/jobs", headers=login("director")).json() == {"running": False, "jobs": []}
 
 
 

@@ -4,7 +4,7 @@ import { Alert, Button, Card, Col, DatePicker, Empty, Popover, Progress, Row, Se
 import dayjs, { type Dayjs } from "dayjs";
 import { api } from "../api";
 import { useAuth } from "../auth";
-import { useAction, useLoad, useRefs } from "../hooks";
+import { useAction, useLoad, usePagedLoad, useRefs } from "../hooks";
 import { d, iso, money, num, ORDER_COLORS } from "../format";
 
 export default function Purchasing() {
@@ -180,7 +180,7 @@ function Plan({ onCreated }: { onCreated: () => void }) {
 function Orders() {
   const nav = useNavigate();
   const [status, setStatus] = useState<string | undefined>();
-  const { data, loading } = useLoad<any[]>(() => api.get("/api/purchasing/orders", { status }), [status]);
+  const { data, loading, pagination } = usePagedLoad<any>("/api/purchasing/orders", { status });
   return (
     <>
       <div className="toolbar">
@@ -204,7 +204,7 @@ function Orders() {
         size="small"
         loading={loading}
         dataSource={data || []}
-        pagination={{ pageSize: 30, showSizeChanger: false }}
+        pagination={pagination}
         scroll={{ x: 800 }}
         onRow={(r) => ({ onClick: () => nav(`/purchasing/orders/${r.id}`), style: { cursor: "pointer" } })}
         columns={[

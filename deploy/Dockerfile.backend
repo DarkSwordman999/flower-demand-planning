@@ -11,9 +11,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends postgresql-clie
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-COPY backend/pyproject.toml ./
+COPY backend/pyproject.toml backend/requirements-runtime-linux.lock ./
 COPY backend/floraplan ./floraplan
-RUN pip install .
+RUN pip install --require-hashes -r requirements-runtime-linux.lock && pip install --no-deps .
 
 RUN useradd -r -u 1000 flora && mkdir -p /data && chown flora /data
 USER flora
@@ -21,4 +21,4 @@ VOLUME /data
 EXPOSE 8000
 
 # миграции применяются при старте; планировщик — отдельным сервисом (scheduler)
-CMD ["sh", "-c", "floraplan init-db --admin-password \"${FLORAPLAN_ADMIN_PASSWORD:-admin}\" && exec uvicorn floraplan.main:app --host 0.0.0.0 --port 8000 --proxy-headers"]
+CMD ["sh", "-c", "floraplan init-db --admin-password \"${FLORAPLAN_ADMIN_PASSWORD:-admin}\" && exec uvicorn floraplan.main:app --host 0.0.0.0 --port 8000 --proxy-headers --forwarded-allow-ips \"${FORWARDED_ALLOW_IPS:-127.0.0.1}\" --timeout-keep-alive \"${UVICORN_TIMEOUT_KEEP_ALIVE:-65}\""]

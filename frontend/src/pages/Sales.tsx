@@ -4,7 +4,7 @@ import { MinusCircleOutlined, PlusOutlined, UploadOutlined } from "@ant-design/i
 import dayjs, { type Dayjs } from "dayjs";
 import { api } from "../api";
 import { useAuth } from "../auth";
-import { useAction, useLoad, useRefs } from "../hooks";
+import { useAction, useLoad, usePagedLoad, useRefs } from "../hooks";
 import { d, dt, iso, money, num } from "../format";
 
 interface SaleBatch {
@@ -26,10 +26,7 @@ export default function Sales() {
   const [detail, setDetail] = useState<any>(null);
   const [sale, setSale] = useState(false);
   const [imp, setImp] = useState<any>(null);
-  const { data, loading, reload } = useLoad<any[]>(
-    () => api.get("/api/sales", { date_from: iso(range[0]), date_to: iso(range[1]), location_id: loc, channel }),
-    [range, loc, channel],
-  );
+  const { data, loading, reload, pagination } = usePagedLoad<any>("/api/sales", { date_from: iso(range[0]), date_to: iso(range[1]), location_id: loc, channel });
 
   const upload = async (file: File) => {
     const fd = new FormData();
@@ -89,7 +86,7 @@ export default function Sales() {
         size="small"
         loading={loading}
         dataSource={data || []}
-        pagination={{ pageSize: 50, showSizeChanger: false }}
+        pagination={pagination}
         scroll={{ x: 800 }}
         onRow={(r) => ({ onClick: async () => setDetail(await api.get(`/api/sales/${r.id}`)), style: { cursor: "pointer" } })}
         columns={[

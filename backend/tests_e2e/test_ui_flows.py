@@ -28,6 +28,7 @@ def server(tmp_path_factory):
     env = dict(os.environ, FLORAPLAN_DATA_DIR=str(data), FLORAPLAN_SCHEDULER_ENABLED="false",
                FLORAPLAN_WEATHER_ENABLED="false", PYTHONIOENCODING="utf-8")
     env["FLORAPLAN_RATE_LIMIT_ENABLED"] = "false"  # functional browser suite; limiter tested separately
+    env["FLORAPLAN_SUPPLIER_API_ALLOWED_ORIGINS"] = "https://supplier.example"  # test-only origin; no request is sent
     prep = ("from floraplan import db, migrate\n"
             "from floraplan.demo import generate\n"
             "from floraplan.services import forecasting\n"
@@ -208,6 +209,9 @@ def test_buyer_sets_supplier_order_method(server, browser):
     page.wait_for_selector(".ant-tabs-tabpane-active tr.ant-table-row")
     _supplier_method(page, "API поставщика", "")
     page.wait_for_selector(".ant-message-error:has-text('укажите адрес')")
+    page.locator(".ant-modal:visible .ant-form-item:has-text('Адрес API поставщика') input").fill("https://unapproved.example/orders")
+    page.click(".ant-modal:visible button:has-text('Сохранить')")
+    page.wait_for_selector(".ant-message-error:has-text('не разрешён')")
     page.locator(".ant-modal:visible .ant-form-item:has-text('Адрес API поставщика') input").fill("https://supplier.example/orders")
     page.click(".ant-modal:visible button:has-text('Сохранить')")
     success(page, "Сохранено")

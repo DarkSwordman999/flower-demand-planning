@@ -184,6 +184,8 @@ def _supplier_check(body: SupplierIn) -> None:
     if body.order_method not in supplier_send.ADAPTERS:
         raise HTTPException(400, "Неизвестный способ отправки заказа")
     if body.order_method == "api":
+        if not body.order_url.strip():
+            raise HTTPException(400, "Для API поставщика укажите адрес")
         try:
             validate_supplier_url(body.order_url)
         except DestinationError:

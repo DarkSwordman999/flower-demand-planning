@@ -1,0 +1,126 @@
+{
+  "sources": [
+    {
+      "year": 2023,
+      "sha256": "5df100d8b69a7a6486c1acdadb190f6c0a35b0f125706954bd256026aa1fe67d",
+      "rows": 112209
+    },
+    {
+      "year": 2024,
+      "sha256": "846dc7616321aa61051826501b06a9052c725c91f25bf2906790b6bcdcdb1c44",
+      "rows": 107923
+    },
+    {
+      "year": 2025,
+      "sha256": "2ae94957f15feec37abc59a2269360dbb4a137748bf0fcfac99eae69d6704a52",
+      "rows": 108895
+    },
+    {
+      "year": 2026,
+      "sha256": "621d535d54d42f47013e68cd54bd3c9f2ae0e951676f6e7e4239b39fc6cef2b1",
+      "rows": 72184
+    }
+  ],
+  "observed_test_rows": 2081,
+  "series": 20,
+  "horizon": "next calendar day; evaluated only on reported market/product days",
+  "forecast_metrics": {
+    "fixed_target": {
+      "mae": 11233.085094117856,
+      "rmse": 22404.707667664352,
+      "wape": 0.3992700711198164,
+      "smape": 0.3770951426722049
+    },
+    "moving_average": {
+      "mae": 9508.046701256459,
+      "rmse": 21268.61295534764,
+      "wape": 0.33795510768534126,
+      "smape": 0.32044662760872084
+    },
+    "gradient_boosting": {
+      "mae": 4366.01305067215,
+      "rmse": 9433.353075815812,
+      "wape": 0.15518607102555848,
+      "smape": 0.1737304704857859
+    }
+  },
+  "scenario_results": {
+    "3": {
+      "fixed_target": {
+        "ordered": 81103300.0,
+        "sold": 56152109.0,
+        "shortage": 2394854.0,
+        "expired": 24586689.0,
+        "ending_stock": 364502.0,
+        "stock_days": 115837343.0,
+        "shortage_days": 105,
+        "days": 2081,
+        "conditional_cost": 36482851.86,
+        "fill_rate": 0.9590951626303827
+      },
+      "moving_average": {
+        "ordered": 77788800.0,
+        "sold": 56814375.0,
+        "shortage": 1732588.0,
+        "expired": 20736313.0,
+        "ending_stock": 238112.00000000003,
+        "stock_days": 102084521.0,
+        "shortage_days": 110,
+        "days": 2081,
+        "conditional_cost": 29708355.419999998,
+        "fill_rate": 0.9704068680727299
+      },
+      "gradient_boosting": {
+        "ordered": 68214700.0,
+        "sold": 57946938.0,
+        "shortage": 600025.0,
+        "expired": 10091850.0,
+        "ending_stock": 175912.00000000003,
+        "stock_days": 58171226.0,
+        "shortage_days": 87,
+        "days": 2081,
+        "conditional_cost": 13655374.520000001,
+        "fill_rate": 0.9897513898372491
+      }
+    },
+    "7": {
+      "fixed_target": {
+        "ordered": 59472600.0,
+        "sold": 56152156.0,
+        "shortage": 2394807.0,
+        "expired": 2956008.0,
+        "ending_stock": 364436.0,
+        "stock_days": 127338212.0,
+        "shortage_days": 104,
+        "days": 2081,
+        "conditional_cost": 15082000.24,
+        "fill_rate": 0.9590959654047299
+      },
+      "moving_average": {
+        "ordered": 59436400.0,
+        "sold": 56814693.0,
+        "shortage": 1732270.0000000002,
+        "expired": 2383436.0,
+        "ending_stock": 238271.0,
+        "stock_days": 112681117.0,
+        "shortage_days": 111,
+        "days": 2081,
+        "conditional_cost": 11566138.34,
+        "fill_rate": 0.9704122996098021
+      },
+      "gradient_boosting": {
+        "ordered": 58508800.0,
+        "sold": 57946328.0,
+        "shortage": 600635.0000000001,
+        "expired": 386807.0,
+        "ending_stock": 175664.99999999997,
+        "stock_days": 60772027.0,
+        "shortage_days": 88,
+        "days": 2081,
+        "conditional_cost": 4004787.5400000005,
+        "fill_rate": 0.9897409708510414
+      }
+    }
+  },
+  "limitations": "Observed negotiated wholesale sales, not uncensored retail demand. Each series starts with an empty scenario inventory, same across policies. Pack=100 stems, shelf life 3 and 7 calendar days, one-day delivery; no sales or replenishment simulated on absent observation days. Costs in hypothetical units only (shortage 4, expired 1, holding .02 per stem-day); urgent demand proxy is shortage days, not actual emergency orders. No claim of realized savings."
+}

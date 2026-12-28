@@ -1,0 +1,431 @@
+{
+  "source": "Dingdong-Inc/FreshRetailNet-LT CC BY 4.0; normalized real sales quantities, not stems",
+  "source_sha256": {
+    "train": "e744c537ed16a8254c50f8456de7c5614866d4d8b6787e3cc3b67be02ea2f1e3",
+    "eval": "370ca7f995d2a059744e1659eb681e60db694bec2f80a84252426afdd2b6d626"
+  },
+  "code_sha256": "44184943a83e0045b6f0bc6bb95130f1cea6662510a28d043bd1d037b4d56672",
+  "sample": {
+    "sampled_series_before_history_filter": 249,
+    "sampled_train_rows": 116090,
+    "sampled_eval_rows": 1743,
+    "used_series": 176,
+    "rows": 297390,
+    "hash_modulus": 40,
+    "hash_remainder": 3,
+    "disjoint_prior_mod10_residues": [
+      0,
+      1,
+      2
+    ],
+    "scale_cutoff": "2024-12-31"
+  },
+  "protocol": {
+    "fixed_model": "HGB uncensored selected earlier on disjoint residue2; no model changes here",
+    "train_cutoff": "2025-04-30",
+    "profile_fit": [
+      "2025-05-15",
+      "2025-05-31"
+    ],
+    "profile_selection": [
+      "2025-06-15",
+      "2025-06-21"
+    ],
+    "calibration_refit": [
+      "2025-06-22",
+      "2025-06-29"
+    ],
+    "refit_pooled": [
+      [
+        "2025-05-15",
+        "2025-05-31"
+      ],
+      [
+        "2025-06-15",
+        "2025-06-21"
+      ],
+      [
+        "2025-06-22",
+        "2025-06-29"
+      ]
+    ],
+    "official_eval": [
+      "2025-07-14",
+      "2025-07-20"
+    ],
+    "criterion": "coverage corridor P50 .42-.58, P80 .78-.85, P95 .93-.98; choose minimal violation then mean pinball. no eval selection",
+    "n_train": 255675,
+    "n_fit": 4245,
+    "n_selection": 1581,
+    "n_refit_tail": 2055,
+    "n_test_all": 3696,
+    "n_test_uncensored": 1890,
+    "n_test_censored": 1806
+  },
+  "selected_profile": "joint_recent",
+  "validation": {
+    "global_pool": {
+      "metrics": {
+        "0.5": {
+          "coverage": 0.5534471853257432,
+          "pinball": 0.22260399271398307
+        },
+        "0.8": {
+          "coverage": 0.8266919671094244,
+          "pinball": 0.18846207003199164
+        },
+        "0.95": {
+          "coverage": 0.9860847564832385,
+          "pinball": 0.103879927200532
+        }
+      },
+      "score": [
+        true,
+        0.006084756483,
+        0.17164866331550221
+      ],
+      "fit_n": 4245
+    },
+    "horizon_pool": {
+      "metrics": {
+        "0.5": {
+          "coverage": 0.5509171410499684,
+          "pinball": 0.2221253065006229
+        },
+        "0.8": {
+          "coverage": 0.8241619228336496,
+          "pinball": 0.18780118246855423
+        },
+        "0.95": {
+          "coverage": 0.9841872232764073,
+          "pinball": 0.10456035938324712
+        }
+      },
+      "score": [
+        true,
+        0.004187223276,
+        0.17149561611747477
+      ],
+      "fit_n": 4245
+    },
+    "volume_pool": {
+      "metrics": {
+        "0.5": {
+          "coverage": 0.5705249841872233,
+          "pinball": 0.21686334891442374
+        },
+        "0.8": {
+          "coverage": 0.8519924098671727,
+          "pinball": 0.17347591899213807
+        },
+        "0.95": {
+          "coverage": 0.9759645793801391,
+          "pinball": 0.08573601947220921
+        }
+      },
+      "score": [
+        true,
+        0.001992409867,
+        0.15869176245959035
+      ],
+      "fit_n": 4245
+    },
+    "stockout_pool": {
+      "metrics": {
+        "0.5": {
+          "coverage": 0.5572422517394054,
+          "pinball": 0.2237102949646833
+        },
+        "0.8": {
+          "coverage": 0.8387096774193549,
+          "pinball": 0.19025760003208234
+        },
+        "0.95": {
+          "coverage": 0.9835547122074636,
+          "pinball": 0.1066870920123739
+        }
+      },
+      "score": [
+        true,
+        0.003554712207,
+        0.17355166233637986
+      ],
+      "fit_n": 4245
+    },
+    "joint_pool": {
+      "metrics": {
+        "0.5": {
+          "coverage": 0.571157495256167,
+          "pinball": 0.21922667843335245
+        },
+        "0.8": {
+          "coverage": 0.855787476280835,
+          "pinball": 0.18209166933016793
+        },
+        "0.95": {
+          "coverage": 0.9816571790006325,
+          "pinball": 0.09591174111074673
+        }
+      },
+      "score": [
+        true,
+        0.007444655281,
+        0.16574336295808903
+      ],
+      "fit_n": 4245
+    },
+    "horizon_recent": {
+      "metrics": {
+        "0.5": {
+          "coverage": 0.5028462998102466,
+          "pinball": 0.21589700313492738
+        },
+        "0.8": {
+          "coverage": 0.7938013915243517,
+          "pinball": 0.1807825631226363
+        },
+        "0.95": {
+          "coverage": 0.9582542694497154,
+          "pinball": 0.08631866589830302
+        }
+      },
+      "score": [
+        false,
+        0,
+        0.16099941071862223
+      ],
+      "fit_n": 2037
+    },
+    "joint_recent": {
+      "metrics": {
+        "0.5": {
+          "coverage": 0.5098039215686274,
+          "pinball": 0.21471753557475526
+        },
+        "0.8": {
+          "coverage": 0.814674256799494,
+          "pinball": 0.17712884943443616
+        },
+        "0.95": {
+          "coverage": 0.9658444022770398,
+          "pinball": 0.08471957997089521
+        }
+      },
+      "score": [
+        false,
+        0,
+        0.1588553216600289
+      ],
+      "fit_n": 2037
+    },
+    "horizon_conservative": {
+      "metrics": {
+        "0.5": {
+          "coverage": 0.5509171410499684,
+          "pinball": 0.2221253065006229
+        },
+        "0.8": {
+          "coverage": 0.8406072106261859,
+          "pinball": 0.193244598156885
+        },
+        "0.95": {
+          "coverage": 0.9955724225173941,
+          "pinball": 0.1409940934778021
+        }
+      },
+      "score": [
+        true,
+        0.015572422517,
+        0.18545466604510333
+      ],
+      "fit_n": 4245
+    },
+    "joint_conservative": {
+      "metrics": {
+        "0.5": {
+          "coverage": 0.571157495256167,
+          "pinball": 0.21922667843335245
+        },
+        "0.8": {
+          "coverage": 0.8690702087286527,
+          "pinball": 0.1872194071755914
+        },
+        "0.95": {
+          "coverage": 0.9936748893105629,
+          "pinball": 0.12304995930298639
+        }
+      },
+      "score": [
+        true,
+        0.032745098039,
+        0.17649868163731008
+      ],
+      "fit_n": 4245
+    }
+  },
+  "point_metrics": {
+    "n": 1890,
+    "series_dates": 630,
+    "wape": 0.26339814247911314,
+    "bias": -0.06183239194303356,
+    "mae": 0.4696188196103556
+  },
+  "eval_quantiles": {
+    "joint_recent": {
+      "0.5": {
+        "coverage": 0.3386243386243386,
+        "pinball": 0.2445339300970625
+      },
+      "0.8": {
+        "coverage": 0.6936507936507936,
+        "pinball": 0.20151041625686
+      },
+      "0.95": {
+        "coverage": 0.919047619047619,
+        "pinball": 0.10740804406113073
+      }
+    },
+    "horizon_pool": {
+      "0.5": {
+        "coverage": 0.4201058201058201,
+        "pinball": 0.2346689011745601
+      },
+      "0.8": {
+        "coverage": 0.7201058201058201,
+        "pinball": 0.21064031737756234
+      },
+      "0.95": {
+        "coverage": 0.9169312169312169,
+        "pinball": 0.12067564550755326
+      }
+    }
+  },
+  "by_horizon": {
+    "joint_recent": {
+      "1": {
+        "0.5": {
+          "coverage": 0.35555555555555557,
+          "pinball": 0.2314993700929735
+        },
+        "0.8": {
+          "coverage": 0.6968253968253968,
+          "pinball": 0.19096214764869102
+        },
+        "0.95": {
+          "coverage": 0.9095238095238095,
+          "pinball": 0.10464550336224178
+        }
+      },
+      "7": {
+        "0.5": {
+          "coverage": 0.3396825396825397,
+          "pinball": 0.2419298508971172
+        },
+        "0.8": {
+          "coverage": 0.6968253968253968,
+          "pinball": 0.20062922393432517
+        },
+        "0.95": {
+          "coverage": 0.926984126984127,
+          "pinball": 0.1071480079542583
+        }
+      },
+      "14": {
+        "0.5": {
+          "coverage": 0.32063492063492066,
+          "pinball": 0.2601725693010969
+        },
+        "0.8": {
+          "coverage": 0.6873015873015873,
+          "pinball": 0.21293987718756374
+        },
+        "0.95": {
+          "coverage": 0.9206349206349206,
+          "pinball": 0.11043062086689213
+        }
+      }
+    },
+    "horizon_pool": {
+      "1": {
+        "0.5": {
+          "coverage": 0.4444444444444444,
+          "pinball": 0.2245009372945983
+        },
+        "0.8": {
+          "coverage": 0.7174603174603175,
+          "pinball": 0.19983109022180823
+        },
+        "0.95": {
+          "coverage": 0.9174603174603174,
+          "pinball": 0.11650243974516651
+        }
+      },
+      "7": {
+        "0.5": {
+          "coverage": 0.4126984126984127,
+          "pinball": 0.23355603237975506
+        },
+        "0.8": {
+          "coverage": 0.7158730158730159,
+          "pinball": 0.20892164113654976
+        },
+        "0.95": {
+          "coverage": 0.9158730158730158,
+          "pinball": 0.11923391154096588
+        }
+      },
+      "14": {
+        "0.5": {
+          "coverage": 0.4031746031746032,
+          "pinball": 0.24594973384932692
+        },
+        "0.8": {
+          "coverage": 0.726984126984127,
+          "pinball": 0.22316822077432913
+        },
+        "0.95": {
+          "coverage": 0.9174603174603174,
+          "pinball": 0.12629058523652742
+        }
+      }
+    }
+  },
+  "paired_bootstrap_vs_horizon_pool": {
+    "difference": -0.004177491214874166,
+    "blocks": {
+      "store_id": {
+        "n_clusters": 150,
+        "ci95_descriptive": [
+          -0.009330051254985818,
+          0.000508412274907332
+        ]
+      },
+      "target": {
+        "n_clusters": 7,
+        "ci95_descriptive": [
+          -0.009679499941634898,
+          0.00041395624254674
+        ]
+      }
+    }
+  },
+  "artifact": {
+    "sha256": "967b7b15ca8105541af9b9ce2572c9a3a8aa73706eb3c8aa04c292f00aa1c5c8",
+    "roundtrip_max_abs_difference": 0.0,
+    "production_eligible": false
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0",
+    "pyarrow": "25.0.1",
+    "joblib": "1.5.3"
+  },
+  "limitations": [
+    "Independent series; same calendar/source, no new time window.",
+    "Only uncensored observed targets scored, no true lost demand.",
+    "Group-based empirical calibration, no formal guarantees; 7 target dates.",
+    "No flower identities, real lot/cost/1C stock data; no production promotion."
+  ]
+}

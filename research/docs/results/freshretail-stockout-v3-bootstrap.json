@@ -1,0 +1,26 @@
+{
+  "status": "diagnostic only",
+  "paired_wape_difference": -0.04951747938470614,
+  "candidate": "hgb_uncensored",
+  "baseline": "seasonal_known",
+  "n_rows": 1977,
+  "blocks": {
+    "store_id": {
+      "n_clusters": 171,
+      "replicates": 1000,
+      "percentile_95_interval": [
+        -0.06776450679447779,
+        -0.03260660915424762
+      ]
+    },
+    "target": {
+      "n_clusters": 7,
+      "replicates": 1000,
+      "percentile_95_interval": [
+        -0.06775269110716467,
+        -0.027818129422487042
+      ]
+    }
+  },
+  "limitations": "Same seven dates; clustering cannot remove all shared-day or store-product dependence. Not a new holdout; no causal claims."
+}

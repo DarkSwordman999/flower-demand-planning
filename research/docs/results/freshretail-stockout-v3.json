@@ -1,0 +1,681 @@
+{
+  "source": "Dingdong-Inc/FreshRetailNet-LT; CC BY 4.0; normalized real sales quantities, not stems",
+  "source_sha256": {
+    "train": "e744c537ed16a8254c50f8456de7c5614866d4d8b6787e3cc3b67be02ea2f1e3",
+    "eval": "370ca7f995d2a059744e1659eb681e60db694bec2f80a84252426afdd2b6d626"
+  },
+  "code_sha256": "481bd0a7d2debcdfc3541a087662e203035b67905cd460635b14089374c9df0f",
+  "sample": {
+    "sampled_series_before_history_filter": 275,
+    "sampled_train_rows": 131966,
+    "sampled_eval_rows": 1925,
+    "used_series": 192,
+    "forecast_rows": 335476,
+    "hash_modulus": 40,
+    "hash_remainder": 2,
+    "disjoint_prior_mod10_residues": [
+      0,
+      1
+    ],
+    "scale_cutoff": "2024-12-31"
+  },
+  "protocol": {
+    "rolling_folds": [
+      [
+        "2025-03-31",
+        "2025-04-15",
+        "2025-04-30"
+      ],
+      [
+        "2025-04-30",
+        "2025-05-15",
+        "2025-05-31"
+      ],
+      [
+        "2025-05-17",
+        "2025-06-01",
+        "2025-06-14"
+      ]
+    ],
+    "final_train_cutoff": "2025-05-31",
+    "calibration": [
+      "2025-06-15",
+      "2025-06-29"
+    ],
+    "official_eval": [
+      "2025-07-14",
+      "2025-07-20"
+    ],
+    "selection": "minimum unweighted mean of fold WAPE, before test scoring; same hyperparameters for HGB versions; scale weighting",
+    "weak_label": "on censored training rows max(observed sales, as-of seasonal uncensored estimate), 0.25 weight; not true demand",
+    "n_train": 306676,
+    "n_calibration_uncensored": 3918,
+    "n_test_all": 4032,
+    "n_test_uncensored": 1977,
+    "n_test_censored": 2055
+  },
+  "selected": "hgb_uncensored",
+  "validation": {
+    "seasonal_sales": [
+      {
+        "n": 4407,
+        "series_dates": 1469,
+        "wape": 0.3372927317529882,
+        "bias": 0.052045042319142115,
+        "mae": 0.48277656972852256
+      },
+      {
+        "n": 4686,
+        "series_dates": 1562,
+        "wape": 0.33304217412174175,
+        "bias": 0.029609416698950883,
+        "mae": 0.49084190581111736
+      },
+      {
+        "n": 3048,
+        "series_dates": 1016,
+        "wape": 0.32293673189951355,
+        "bias": -0.07631165748161721,
+        "mae": 0.5530310604846015
+      }
+    ],
+    "seasonal_known": [
+      {
+        "n": 4407,
+        "series_dates": 1469,
+        "wape": 0.33090581627476867,
+        "bias": 0.021455162795363462,
+        "mae": 0.4736347980404836
+      },
+      {
+        "n": 4686,
+        "series_dates": 1562,
+        "wape": 0.33184183494801467,
+        "bias": -0.03249656224548513,
+        "mae": 0.4890728302602335
+      },
+      {
+        "n": 3048,
+        "series_dates": 1016,
+        "wape": 0.32311333841034345,
+        "bias": -0.12084239454291865,
+        "mae": 0.5533335001773495
+      }
+    ],
+    "hgb_observed_sales": [
+      {
+        "n": 4407,
+        "series_dates": 1469,
+        "wape": 0.2632811867090084,
+        "bias": 0.06852807426042547,
+        "mae": 0.37684176451959284
+      },
+      {
+        "n": 4686,
+        "series_dates": 1562,
+        "wape": 0.2566753052459405,
+        "bias": -0.004913136067781684,
+        "mae": 0.3782914170969646
+      },
+      {
+        "n": 3048,
+        "series_dates": 1016,
+        "wape": 0.26288995224404405,
+        "bias": -0.07660434701682915,
+        "mae": 0.4502005957176435
+      }
+    ],
+    "hgb_uncensored": [
+      {
+        "n": 4407,
+        "series_dates": 1469,
+        "wape": 0.25571551840907153,
+        "bias": 0.04156496502637654,
+        "mae": 0.3660128107779444
+      },
+      {
+        "n": 4686,
+        "series_dates": 1562,
+        "wape": 0.2593488177092297,
+        "bias": -0.03727048662173173,
+        "mae": 0.3822316746819122
+      },
+      {
+        "n": 3048,
+        "series_dates": 1016,
+        "wape": 0.2676865188602008,
+        "bias": -0.09210451317624697,
+        "mae": 0.4584147443739927
+      }
+    ],
+    "hgb_low_weight_corrected": [
+      {
+        "n": 4407,
+        "series_dates": 1469,
+        "wape": 0.26318784372036325,
+        "bias": 0.07126562855171202,
+        "mae": 0.3767081600756663
+      },
+      {
+        "n": 4686,
+        "series_dates": 1562,
+        "wape": 0.2622225704644899,
+        "bias": 0.010988000618743037,
+        "mae": 0.38646704902434076
+      },
+      {
+        "n": 3048,
+        "series_dates": 1016,
+        "wape": 0.260954043400594,
+        "bias": -0.06053525903171892,
+        "mae": 0.44688534039070277
+      }
+    ]
+  },
+  "validation_mean_wape": {
+    "seasonal_sales": 0.3310905459247478,
+    "seasonal_known": 0.3286203298777089,
+    "hgb_observed_sales": 0.26094881473299764,
+    "hgb_uncensored": 0.26091695165950063,
+    "hgb_low_weight_corrected": 0.2621214858618157
+  },
+  "official_eval": {
+    "seasonal_sales": {
+      "point": {
+        "n": 1977,
+        "series_dates": 659,
+        "wape": 0.28841123663183543,
+        "bias": -0.03789177309671692,
+        "mae": 0.5825933238952753
+      },
+      "quantiles": {
+        "0.5": {
+          "coverage": 0.45776428932726354,
+          "pinball": 0.29129666365260454
+        },
+        "0.8": {
+          "coverage": 0.7986848760748609,
+          "pinball": 0.24823992143234352
+        },
+        "0.95": {
+          "coverage": 0.9433485078401619,
+          "pinball": 0.12479798861525185
+        }
+      },
+      "censored_below_observed_lower_bound_fraction": 0.5464720194647202
+    },
+    "seasonal_known": {
+      "point": {
+        "n": 1977,
+        "series_dates": 659,
+        "wape": 0.2819791140397405,
+        "bias": -0.05306151318270337,
+        "mae": 0.5696003776966707
+      },
+      "quantiles": {
+        "0.5": {
+          "coverage": 0.48710166919575115,
+          "pinball": 0.28483008016235645
+        },
+        "0.8": {
+          "coverage": 0.7971674253920081,
+          "pinball": 0.2435704671728739
+        },
+        "0.95": {
+          "coverage": 0.9534648457258472,
+          "pinball": 0.1253013275877024
+        }
+      },
+      "censored_below_observed_lower_bound_fraction": 0.5693430656934306
+    },
+    "hgb_observed_sales": {
+      "point": {
+        "n": 1977,
+        "series_dates": 659,
+        "wape": 0.2361630203448103,
+        "bias": -0.06872974269959259,
+        "mae": 0.4770514512909356
+      },
+      "quantiles": {
+        "0.5": {
+          "coverage": 0.3616590794132524,
+          "pinball": 0.24781017826146687
+        },
+        "0.8": {
+          "coverage": 0.7405159332321699,
+          "pinball": 0.20436260386712096
+        },
+        "0.95": {
+          "coverage": 0.9327263530601922,
+          "pinball": 0.11215504852152625
+        }
+      },
+      "censored_below_observed_lower_bound_fraction": 0.5581508515815086
+    },
+    "hgb_uncensored": {
+      "point": {
+        "n": 1977,
+        "series_dates": 659,
+        "wape": 0.23246163465503436,
+        "bias": -0.045542694057531266,
+        "mae": 0.4695746184975668
+      },
+      "quantiles": {
+        "0.5": {
+          "coverage": 0.37784522003034904,
+          "pinball": 0.23769620422880844
+        },
+        "0.8": {
+          "coverage": 0.7496206373292867,
+          "pinball": 0.217356395900289
+        },
+        "0.95": {
+          "coverage": 0.9317147192716236,
+          "pinball": 0.11821281203315986
+        }
+      },
+      "censored_below_observed_lower_bound_fraction": 0.537712895377129
+    },
+    "hgb_low_weight_corrected": {
+      "point": {
+        "n": 1977,
+        "series_dates": 659,
+        "wape": 0.22809549411319116,
+        "bias": -0.019664202813170304,
+        "mae": 0.4607549748506259
+      },
+      "quantiles": {
+        "0.5": {
+          "coverage": 0.3813859382903389,
+          "pinball": 0.23410016769506717
+        },
+        "0.8": {
+          "coverage": 0.753667172483561,
+          "pinball": 0.2043686000485977
+        },
+        "0.95": {
+          "coverage": 0.9408194233687405,
+          "pinball": 0.11416306956119228
+        }
+      },
+      "censored_below_observed_lower_bound_fraction": 0.5012165450121655
+    }
+  },
+  "by_horizon": {
+    "seasonal_sales": {
+      "1": {
+        "point": {
+          "n": 659,
+          "series_dates": 659,
+          "wape": 0.28728892911913706,
+          "bias": -0.030184359254121676,
+          "mae": 0.5803262525013468
+        },
+        "quantiles": {
+          "0.5": {
+            "coverage": 0.45220030349013657,
+            "pinball": 0.2901631301433113
+          },
+          "0.8": {
+            "coverage": 0.7890743550834598,
+            "pinball": 0.2413580692699695
+          },
+          "0.95": {
+            "coverage": 0.9423368740515933,
+            "pinball": 0.12316048387732777
+          }
+        }
+      },
+      "7": {
+        "point": {
+          "n": 659,
+          "series_dates": 659,
+          "wape": 0.28728892911913706,
+          "bias": -0.030184359254121676,
+          "mae": 0.5803262525013468
+        },
+        "quantiles": {
+          "0.5": {
+            "coverage": 0.45220030349013657,
+            "pinball": 0.2901631301433113
+          },
+          "0.8": {
+            "coverage": 0.7890743550834598,
+            "pinball": 0.2413580692699695
+          },
+          "0.95": {
+            "coverage": 0.9423368740515933,
+            "pinball": 0.12316048387732777
+          }
+        }
+      },
+      "14": {
+        "point": {
+          "n": 659,
+          "series_dates": 659,
+          "wape": 0.290655851657232,
+          "bias": -0.05330660078190741,
+          "mae": 0.5871274666831321
+        },
+        "quantiles": {
+          "0.5": {
+            "coverage": 0.46889226100151743,
+            "pinball": 0.293563730671191
+          },
+          "0.8": {
+            "coverage": 0.8179059180576631,
+            "pinball": 0.2620036257570915
+          },
+          "0.95": {
+            "coverage": 0.9453717754172989,
+            "pinball": 0.12807299809109998
+          }
+        }
+      }
+    },
+    "seasonal_known": {
+      "1": {
+        "point": {
+          "n": 659,
+          "series_dates": 659,
+          "wape": 0.27453082319070027,
+          "bias": -0.03493303262652969,
+          "mae": 0.5545547623671252
+        },
+        "quantiles": {
+          "0.5": {
+            "coverage": 0.4779969650986343,
+            "pinball": 0.27727738045669326
+          },
+          "0.8": {
+            "coverage": 0.7921092564491654,
+            "pinball": 0.23720533113816344
+          },
+          "0.95": {
+            "coverage": 0.952959028831563,
+            "pinball": 0.12314697695170855
+          }
+        }
+      },
+      "7": {
+        "point": {
+          "n": 659,
+          "series_dates": 659,
+          "wape": 0.2776669697948491,
+          "bias": -0.03988979736400243,
+          "mae": 0.5608898070611927
+        },
+        "quantiles": {
+          "0.5": {
+            "coverage": 0.4779969650986343,
+            "pinball": 0.2804449024291872
+          },
+          "0.8": {
+            "coverage": 0.7921092564491654,
+            "pinball": 0.23650857282241314
+          },
+          "0.95": {
+            "coverage": 0.9514415781487102,
+            "pinball": 0.12287510229295746
+          }
+        }
+      },
+      "14": {
+        "point": {
+          "n": 659,
+          "series_dates": 659,
+          "wape": 0.29373954913367206,
+          "bias": -0.08436170955757799,
+          "mae": 0.5933565636616941
+        },
+        "quantiles": {
+          "0.5": {
+            "coverage": 0.5053110773899848,
+            "pinball": 0.29676795760118896
+          },
+          "0.8": {
+            "coverage": 0.8072837632776935,
+            "pinball": 0.256997497558045
+          },
+          "0.95": {
+            "coverage": 0.9559939301972686,
+            "pinball": 0.12988190351844123
+          }
+        }
+      }
+    },
+    "hgb_observed_sales": {
+      "1": {
+        "point": {
+          "n": 659,
+          "series_dates": 659,
+          "wape": 0.22666870003220554,
+          "bias": -0.05774869347089303,
+          "mae": 0.457872837816497
+        },
+        "quantiles": {
+          "0.5": {
+            "coverage": 0.38391502276176026,
+            "pinball": 0.23765675987303533
+          },
+          "0.8": {
+            "coverage": 0.7405159332321699,
+            "pinball": 0.19382841830463987
+          },
+          "0.95": {
+            "coverage": 0.928679817905918,
+            "pinball": 0.10536500859907365
+          }
+        }
+      },
+      "7": {
+        "point": {
+          "n": 659,
+          "series_dates": 659,
+          "wape": 0.2350077944089122,
+          "bias": -0.058747381246708676,
+          "mae": 0.4747178843824312
+        },
+        "quantiles": {
+          "0.5": {
+            "coverage": 0.3626707132018209,
+            "pinball": 0.24706984073112975
+          },
+          "0.8": {
+            "coverage": 0.7405159332321699,
+            "pinball": 0.20438084080111693
+          },
+          "0.95": {
+            "coverage": 0.9301972685887708,
+            "pinball": 0.11123014289758486
+          }
+        }
+      },
+      "14": {
+        "point": {
+          "n": 659,
+          "series_dates": 659,
+          "wape": 0.246812566593313,
+          "bias": -0.08969315338117603,
+          "mae": 0.4985636316738785
+        },
+        "quantiles": {
+          "0.5": {
+            "coverage": 0.33839150227617604,
+            "pinball": 0.2587039341802355
+          },
+          "0.8": {
+            "coverage": 0.7405159332321699,
+            "pinball": 0.2148785524956061
+          },
+          "0.95": {
+            "coverage": 0.9393019726858877,
+            "pinball": 0.11986999406792025
+          }
+        }
+      }
+    },
+    "hgb_uncensored": {
+      "1": {
+        "point": {
+          "n": 659,
+          "series_dates": 659,
+          "wape": 0.2204413576149958,
+          "bias": -0.03212263398955113,
+          "mae": 0.4452935494356233
+        },
+        "quantiles": {
+          "0.5": {
+            "coverage": 0.38543247344461307,
+            "pinball": 0.2283666200169293
+          },
+          "0.8": {
+            "coverage": 0.7587253414264037,
+            "pinball": 0.20592161337339535
+          },
+          "0.95": {
+            "coverage": 0.9241274658573596,
+            "pinball": 0.11172894015162046
+          }
+        }
+      },
+      "7": {
+        "point": {
+          "n": 659,
+          "series_dates": 659,
+          "wape": 0.2320871725349722,
+          "bias": -0.03691711214445261,
+          "mae": 0.4688182016056745
+        },
+        "quantiles": {
+          "0.5": {
+            "coverage": 0.37025796661608495,
+            "pinball": 0.23682862084083564
+          },
+          "0.8": {
+            "coverage": 0.7511380880121397,
+            "pinball": 0.21508462513159385
+          },
+          "0.95": {
+            "coverage": 0.9301972685887708,
+            "pinball": 0.11797443661317977
+          }
+        }
+      },
+      "14": {
+        "point": {
+          "n": 659,
+          "series_dates": 659,
+          "wape": 0.2448563738151351,
+          "bias": -0.06758833603859006,
+          "mae": 0.4946121044514027
+        },
+        "quantiles": {
+          "0.5": {
+            "coverage": 0.37784522003034904,
+            "pinball": 0.24789337182866034
+          },
+          "0.8": {
+            "coverage": 0.7389984825493171,
+            "pinball": 0.23106294919587772
+          },
+          "0.95": {
+            "coverage": 0.9408194233687405,
+            "pinball": 0.12493505933467934
+          }
+        }
+      }
+    },
+    "hgb_low_weight_corrected": {
+      "1": {
+        "point": {
+          "n": 659,
+          "series_dates": 659,
+          "wape": 0.2184162808234355,
+          "bias": -0.006698646612751375,
+          "mae": 0.4412028758789466
+        },
+        "quantiles": {
+          "0.5": {
+            "coverage": 0.38239757207890746,
+            "pinball": 0.224472847505544
+          },
+          "0.8": {
+            "coverage": 0.7602427921092565,
+            "pinball": 0.1957792814170536
+          },
+          "0.95": {
+            "coverage": 0.9317147192716236,
+            "pinball": 0.10783015566209671
+          }
+        }
+      },
+      "7": {
+        "point": {
+          "n": 659,
+          "series_dates": 659,
+          "wape": 0.2273440869747724,
+          "bias": -0.010314963001850334,
+          "mae": 0.4592371255896804
+        },
+        "quantiles": {
+          "0.5": {
+            "coverage": 0.38088012139605465,
+            "pinball": 0.23339723754553648
+          },
+          "0.8": {
+            "coverage": 0.7556904400606981,
+            "pinball": 0.20181632618988893
+          },
+          "0.95": {
+            "coverage": 0.9423368740515933,
+            "pinball": 0.11409200887869807
+          }
+        }
+      },
+      "14": {
+        "point": {
+          "n": 659,
+          "series_dates": 659,
+          "wape": 0.23852611454136557,
+          "bias": -0.04197899882490921,
+          "mae": 0.4818249230832508
+        },
+        "quantiles": {
+          "0.5": {
+            "coverage": 0.38088012139605465,
+            "pinball": 0.24443041803412097
+          },
+          "0.8": {
+            "coverage": 0.7450682852807283,
+            "pinball": 0.21551019253885054
+          },
+          "0.95": {
+            "coverage": 0.9484066767830045,
+            "pinball": 0.12056704414278209
+          }
+        }
+      }
+    }
+  },
+  "artifact": {
+    "file": "model.joblib",
+    "sha256": "d5c5f19d458e6cd0f4ac8b51ef19e1638d165aac90e1b6597356d44bcf1e1e06",
+    "roundtrip_max_abs_difference": 0.0,
+    "production_eligible": false
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0",
+    "pyarrow": "25.0.1",
+    "joblib": "1.5.3"
+  },
+  "limitations": [
+    "Disjoint product/store series from earlier modulo cohorts, same public source and official dates, not a new domain or time window.",
+    "Stockout target demand unobserved, censored targets never scored as precise demand.",
+    "No flower SKU identity, stem units, costs, lot expiry or actual saved flowers; not production eligible.",
+    "Overlapping horizons, no independence assumptions; quantile residuals empirical, no guarantee."
+  ]
+}

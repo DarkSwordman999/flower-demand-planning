@@ -1,0 +1,423 @@
+{
+  "scope": "technical software fixtures only; neither demand data nor business metrics",
+  "fixture_sha256": "6ef69f2738afb24e1562c6dafcf70e3044be0ae7473819df53955770613ab4b4",
+  "kernel_source_sha256": "6c71cabdc1b51945e2175e1de1868abacd2e2d33c2263cf2bf98c367c9c05ee3",
+  "compiler_label": "g++ 14.2.0; -std=c++17 -O3 -Wall -Wextra -Wpedantic -Werror",
+  "large_fixture": "duplicate 12 technical SKU with -B suffix; budget 14000; MOQ 10000; transition cap 10000000",
+  "cases": {
+    "12_sku": {
+      "profile": {
+        "total_profiled_seconds": 0.4851010750000001,
+        "solver_internal_seconds": 0.370654535,
+        "dict_get_internal_seconds": 0.104108249,
+        "prepare_cumulative_seconds": 0.0008921430000000001,
+        "transitions": 897736,
+        "peak_states": 9591
+      },
+      "benchmark": {
+        "scope": "offline software runtime only; not business efficacy",
+        "environment": {
+          "python": "3.12.16",
+          "platform": "Linux",
+          "logical_cpus": 9
+        },
+        "workers_per_solver": 1,
+        "ipc_included": true,
+        "repeats": 9,
+        "exact_result_equivalence": true,
+        "result": {
+          "status": "optimal",
+          "reason": "minimum exact expected loss",
+          "spend_cents": 9786,
+          "loss_cents_bps": 24851000,
+          "lines": [
+            {
+              "sku_id": "TECH-01",
+              "units": 8,
+              "packs": 4,
+              "spend_cents": 160,
+              "loss_cents_bps": 1512000,
+              "max_full_pack_units": 34
+            },
+            {
+              "sku_id": "TECH-02",
+              "units": 12,
+              "packs": 4,
+              "spend_cents": 276,
+              "loss_cents_bps": 1260000,
+              "max_full_pack_units": 36
+            },
+            {
+              "sku_id": "TECH-03",
+              "units": 16,
+              "packs": 4,
+              "spend_cents": 416,
+              "loss_cents_bps": 1289000,
+              "max_full_pack_units": 36
+            },
+            {
+              "sku_id": "TECH-04",
+              "units": 15,
+              "packs": 3,
+              "spend_cents": 435,
+              "loss_cents_bps": 1584000,
+              "max_full_pack_units": 40
+            },
+            {
+              "sku_id": "TECH-05",
+              "units": 18,
+              "packs": 9,
+              "spend_cents": 576,
+              "loss_cents_bps": 1665000,
+              "max_full_pack_units": 42
+            },
+            {
+              "sku_id": "TECH-06",
+              "units": 21,
+              "packs": 7,
+              "spend_cents": 735,
+              "loss_cents_bps": 1744000,
+              "max_full_pack_units": 45
+            },
+            {
+              "sku_id": "TECH-07",
+              "units": 20,
+              "packs": 5,
+              "spend_cents": 760,
+              "loss_cents_bps": 2544000,
+              "max_full_pack_units": 44
+            },
+            {
+              "sku_id": "TECH-08",
+              "units": 25,
+              "packs": 5,
+              "spend_cents": 1025,
+              "loss_cents_bps": 2012000,
+              "max_full_pack_units": 45
+            },
+            {
+              "sku_id": "TECH-09",
+              "units": 26,
+              "packs": 13,
+              "spend_cents": 1144,
+              "loss_cents_bps": 2205000,
+              "max_full_pack_units": 50
+            },
+            {
+              "sku_id": "TECH-10",
+              "units": 27,
+              "packs": 9,
+              "spend_cents": 1269,
+              "loss_cents_bps": 2400000,
+              "max_full_pack_units": 51
+            },
+            {
+              "sku_id": "TECH-11",
+              "units": 28,
+              "packs": 7,
+              "spend_cents": 1400,
+              "loss_cents_bps": 3232000,
+              "max_full_pack_units": 52
+            },
+            {
+              "sku_id": "TECH-12",
+              "units": 30,
+              "packs": 6,
+              "spend_cents": 1590,
+              "loss_cents_bps": 3404000,
+              "max_full_pack_units": 55
+            }
+          ],
+          "peak_states": 9591,
+          "transitions": 897736,
+          "options": 180,
+          "probability_denominator": 10000
+        },
+        "seconds": {
+          "python": [
+            0.2525838219999059,
+            0.28474466199986637,
+            0.24604324100027952,
+            0.24447107500009224,
+            0.393955267000365,
+            0.269783637999808,
+            0.26642862800008515,
+            0.23762605499996425,
+            0.24650529099972118
+          ],
+          "native": [
+            0.04299916199988729,
+            0.036146144999747776,
+            0.037759200999971654,
+            0.029300596000211954,
+            0.05065688200011209,
+            0.027638256999580335,
+            0.021858531000361836,
+            0.02416306600025564,
+            0.028324637999958213
+          ]
+        },
+        "median_seconds": {
+          "python": 0.2525838219999059,
+          "native": 0.029300596000211954
+        },
+        "speedup": 8.620432908534651
+      }
+    },
+    "24_sku": {
+      "profile": {
+        "total_profiled_seconds": 1.5417551779999998,
+        "solver_internal_seconds": 1.198995367,
+        "dict_get_internal_seconds": 0.32129488700000003,
+        "prepare_cumulative_seconds": 0.0011921660000000001,
+        "transitions": 3124576,
+        "peak_states": 13791
+      },
+      "benchmark": {
+        "scope": "offline software runtime only; not business efficacy",
+        "environment": {
+          "python": "3.12.16",
+          "platform": "Linux",
+          "logical_cpus": 9
+        },
+        "workers_per_solver": 1,
+        "ipc_included": true,
+        "repeats": 9,
+        "exact_result_equivalence": true,
+        "result": {
+          "status": "optimal",
+          "reason": "minimum exact expected loss",
+          "spend_cents": 14000,
+          "loss_cents_bps": 131196000,
+          "lines": [
+            {
+              "sku_id": "TECH-01",
+              "units": 6,
+              "packs": 3,
+              "spend_cents": 120,
+              "loss_cents_bps": 2184000,
+              "max_full_pack_units": 34
+            },
+            {
+              "sku_id": "TECH-01-B",
+              "units": 8,
+              "packs": 4,
+              "spend_cents": 160,
+              "loss_cents_bps": 1512000,
+              "max_full_pack_units": 34
+            },
+            {
+              "sku_id": "TECH-02",
+              "units": 6,
+              "packs": 2,
+              "spend_cents": 138,
+              "loss_cents_bps": 3300000,
+              "max_full_pack_units": 36
+            },
+            {
+              "sku_id": "TECH-02-B",
+              "units": 6,
+              "packs": 2,
+              "spend_cents": 138,
+              "loss_cents_bps": 3300000,
+              "max_full_pack_units": 36
+            },
+            {
+              "sku_id": "TECH-03",
+              "units": 8,
+              "packs": 2,
+              "spend_cents": 208,
+              "loss_cents_bps": 3630000,
+              "max_full_pack_units": 36
+            },
+            {
+              "sku_id": "TECH-03-B",
+              "units": 8,
+              "packs": 2,
+              "spend_cents": 208,
+              "loss_cents_bps": 3630000,
+              "max_full_pack_units": 36
+            },
+            {
+              "sku_id": "TECH-04",
+              "units": 10,
+              "packs": 2,
+              "spend_cents": 290,
+              "loss_cents_bps": 3960000,
+              "max_full_pack_units": 40
+            },
+            {
+              "sku_id": "TECH-04-B",
+              "units": 10,
+              "packs": 2,
+              "spend_cents": 290,
+              "loss_cents_bps": 3960000,
+              "max_full_pack_units": 40
+            },
+            {
+              "sku_id": "TECH-05",
+              "units": 12,
+              "packs": 6,
+              "spend_cents": 384,
+              "loss_cents_bps": 4290000,
+              "max_full_pack_units": 42
+            },
+            {
+              "sku_id": "TECH-05-B",
+              "units": 12,
+              "packs": 6,
+              "spend_cents": 384,
+              "loss_cents_bps": 4290000,
+              "max_full_pack_units": 42
+            },
+            {
+              "sku_id": "TECH-06",
+              "units": 15,
+              "packs": 5,
+              "spend_cents": 525,
+              "loss_cents_bps": 3920000,
+              "max_full_pack_units": 45
+            },
+            {
+              "sku_id": "TECH-06-B",
+              "units": 15,
+              "packs": 5,
+              "spend_cents": 525,
+              "loss_cents_bps": 3920000,
+              "max_full_pack_units": 45
+            },
+            {
+              "sku_id": "TECH-07",
+              "units": 16,
+              "packs": 4,
+              "spend_cents": 608,
+              "loss_cents_bps": 4950000,
+              "max_full_pack_units": 44
+            },
+            {
+              "sku_id": "TECH-07-B",
+              "units": 16,
+              "packs": 4,
+              "spend_cents": 608,
+              "loss_cents_bps": 4950000,
+              "max_full_pack_units": 44
+            },
+            {
+              "sku_id": "TECH-08",
+              "units": 15,
+              "packs": 3,
+              "spend_cents": 615,
+              "loss_cents_bps": 7680000,
+              "max_full_pack_units": 45
+            },
+            {
+              "sku_id": "TECH-08-B",
+              "units": 15,
+              "packs": 3,
+              "spend_cents": 615,
+              "loss_cents_bps": 7680000,
+              "max_full_pack_units": 45
+            },
+            {
+              "sku_id": "TECH-09",
+              "units": 20,
+              "packs": 10,
+              "spend_cents": 880,
+              "loss_cents_bps": 5610000,
+              "max_full_pack_units": 50
+            },
+            {
+              "sku_id": "TECH-09-B",
+              "units": 20,
+              "packs": 10,
+              "spend_cents": 880,
+              "loss_cents_bps": 5610000,
+              "max_full_pack_units": 50
+            },
+            {
+              "sku_id": "TECH-10",
+              "units": 21,
+              "packs": 7,
+              "spend_cents": 987,
+              "loss_cents_bps": 6840000,
+              "max_full_pack_units": 51
+            },
+            {
+              "sku_id": "TECH-10-B",
+              "units": 21,
+              "packs": 7,
+              "spend_cents": 987,
+              "loss_cents_bps": 6840000,
+              "max_full_pack_units": 51
+            },
+            {
+              "sku_id": "TECH-11",
+              "units": 12,
+              "packs": 3,
+              "spend_cents": 600,
+              "loss_cents_bps": 17670000,
+              "max_full_pack_units": 52
+            },
+            {
+              "sku_id": "TECH-11-B",
+              "units": 24,
+              "packs": 6,
+              "spend_cents": 1200,
+              "loss_cents_bps": 6270000,
+              "max_full_pack_units": 52
+            },
+            {
+              "sku_id": "TECH-12",
+              "units": 25,
+              "packs": 5,
+              "spend_cents": 1325,
+              "loss_cents_bps": 7600000,
+              "max_full_pack_units": 55
+            },
+            {
+              "sku_id": "TECH-12-B",
+              "units": 25,
+              "packs": 5,
+              "spend_cents": 1325,
+              "loss_cents_bps": 7600000,
+              "max_full_pack_units": 55
+            }
+          ],
+          "peak_states": 13791,
+          "transitions": 3124576,
+          "options": 360,
+          "probability_denominator": 10000
+        },
+        "seconds": {
+          "python": [
+            0.9447507760000917,
+            0.9166442300002018,
+            0.9088337939997473,
+            0.9218289280001954,
+            0.9425563569998303,
+            0.8919237300001441,
+            0.9828046769998764,
+            0.9227539579997028,
+            0.9998609929998565
+          ],
+          "native": [
+            0.08432549000008294,
+            0.08631103400011853,
+            0.08078450500033796,
+            0.0723176430001331,
+            0.08090835799976048,
+            0.08307313500017699,
+            0.08825353799966251,
+            0.07204759499973079,
+            0.08063529999981256
+          ]
+        },
+        "median_seconds": {
+          "python": 0.9227539579997028,
+          "native": 0.08090835799976048
+        },
+        "speedup": 11.404927510733001
+      }
+    }
+  }
+}

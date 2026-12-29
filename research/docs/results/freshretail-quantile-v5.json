@@ -1,0 +1,5620 @@
+{
+  "dataset": "fresh",
+  "source": {
+    "sampled_series_before_history_filter": 1021,
+    "sampled_train_rows": 468144,
+    "sampled_eval_rows": 7147,
+    "sha256": {
+      "train": "e744c537ed16a8254c50f8456de7c5614866d4d8b6787e3cc3b67be02ea2f1e3",
+      "eval": "370ca7f995d2a059744e1659eb681e60db694bec2f80a84252426afdd2b6d626"
+    },
+    "hash_modulus": 10,
+    "hash_residue": 4
+  },
+  "protocol": {
+    "prefix": "2024-12-31",
+    "train": "2025-04-30",
+    "a": [
+      "2025-05-15",
+      "2025-05-31"
+    ],
+    "b": [
+      "2025-06-15",
+      "2025-06-21"
+    ],
+    "c": [
+      "2025-06-22",
+      "2025-06-29"
+    ],
+    "test": [
+      "2025-07-14",
+      "2025-07-20"
+    ]
+  },
+  "features": [
+    "adi",
+    "cv2",
+    "log_scale",
+    "lag0",
+    "recorded_lag0",
+    "lag1",
+    "recorded_lag1",
+    "lag2",
+    "recorded_lag2",
+    "lag7",
+    "recorded_lag7",
+    "lag14",
+    "recorded_lag14",
+    "lag28",
+    "recorded_lag28",
+    "mean7",
+    "posmean7",
+    "prob7",
+    "known7",
+    "st7",
+    "mean14",
+    "posmean14",
+    "prob14",
+    "known14",
+    "st14",
+    "mean28",
+    "posmean28",
+    "prob28",
+    "known28",
+    "st28",
+    "mean56",
+    "posmean56",
+    "prob56",
+    "known56",
+    "st56",
+    "croston",
+    "sba",
+    "tsb",
+    "gap_days",
+    "horizon",
+    "dow_sin",
+    "dow_cos",
+    "year_sin",
+    "year_cos",
+    "seasonal"
+  ],
+  "counts": {
+    "training": 110562,
+    "fit_calibration": 15946,
+    "selection": 5934,
+    "refit": 8091,
+    "test": 7470
+  },
+  "selected": "residual/horizon",
+  "selection": {
+    "residual/horizon": {
+      "score": [
+        0.10773845635321873,
+        1.0000121345931088,
+        0.10198292326704866
+      ],
+      "all": {
+        "n": 5934,
+        "series": 628,
+        "unique_target_dates": 1990,
+        "zero_rate": 0.0,
+        "wape_p50": 0.2959928461314513,
+        "bias_p50": -0.13513089017301386,
+        "mae_p50": 0.4810548661102032,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.37226154364678127,
+            "coverage_le": 0.37226154364678127,
+            "calibration_gap": 0.12773845635321873,
+            "pinball": 0.2405274330551021
+          },
+          "0.8": {
+            "coverage_lt": 0.6821705426356589,
+            "coverage_le": 0.6821705426356589,
+            "calibration_gap": 0.11782945736434114,
+            "pinball": 0.20878864855147417
+          },
+          "0.95": {
+            "coverage_lt": 0.8896191439164138,
+            "coverage_le": 0.8896191439164138,
+            "calibration_gap": 0.06038085608358612,
+            "pinball": 0.10756827705799639
+          }
+        },
+        "mean_pinball": 0.18562811955485756,
+        "mean_calibration_gap": 0.10198292326704866
+      },
+      "intermittent": {
+        "n": 24,
+        "series": 2,
+        "unique_target_dates": 8,
+        "zero_rate": 0.0,
+        "wape_p50": 0.5406185180240737,
+        "bias_p50": -0.29254584224636593,
+        "mae_p50": 0.47979893474636537,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.4583333333333333,
+            "coverage_le": 0.4583333333333333,
+            "calibration_gap": 0.041666666666666685,
+            "pinball": 0.23989946737318268
+          },
+          "0.8": {
+            "coverage_lt": 0.4583333333333333,
+            "coverage_le": 0.4583333333333333,
+            "calibration_gap": 0.34166666666666673,
+            "pinball": 0.28261156079135286
+          },
+          "0.95": {
+            "coverage_lt": 0.5416666666666666,
+            "coverage_le": 0.5416666666666666,
+            "calibration_gap": 0.4083333333333333,
+            "pinball": 0.2179024498649752
+          }
+        },
+        "mean_pinball": 0.2468044926765036,
+        "mean_calibration_gap": 0.2638888888888889
+      }
+    },
+    "residual/regime": {
+      "score": [
+        0.10908661948095717,
+        0.9842875334012531,
+        0.1047915964498371
+      ],
+      "all": {
+        "n": 5934,
+        "series": 628,
+        "unique_target_dates": 1990,
+        "zero_rate": 0.0,
+        "wape_p50": 0.29557545053676393,
+        "bias_p50": -0.1353282577704103,
+        "mae_p50": 0.4803765045060576,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.3709133805190428,
+            "coverage_le": 0.3709133805190428,
+            "calibration_gap": 0.12908661948095718,
+            "pinball": 0.24018825225302856
+          },
+          "0.8": {
+            "coverage_lt": 0.6727334007414897,
+            "coverage_le": 0.6727334007414897,
+            "calibration_gap": 0.12726659925851036,
+            "pinball": 0.20567499269587505
+          },
+          "0.95": {
+            "coverage_lt": 0.8919784293899562,
+            "coverage_le": 0.8919784293899562,
+            "calibration_gap": 0.05802157061004376,
+            "pinball": 0.10226443552441308
+          }
+        },
+        "mean_pinball": 0.1827092268244389,
+        "mean_calibration_gap": 0.1047915964498371
+      },
+      "intermittent": {
+        "n": 24,
+        "series": 2,
+        "unique_target_dates": 8,
+        "zero_rate": 0.0,
+        "wape_p50": 0.5406185180240737,
+        "bias_p50": -0.29254584224636593,
+        "mae_p50": 0.47979893474636537,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.4583333333333333,
+            "coverage_le": 0.4583333333333333,
+            "calibration_gap": 0.041666666666666685,
+            "pinball": 0.23989946737318268
+          },
+          "0.8": {
+            "coverage_lt": 0.4583333333333333,
+            "coverage_le": 0.4583333333333333,
+            "calibration_gap": 0.34166666666666673,
+            "pinball": 0.28261156079135286
+          },
+          "0.95": {
+            "coverage_lt": 0.5416666666666666,
+            "coverage_le": 0.5416666666666666,
+            "calibration_gap": 0.4083333333333333,
+            "pinball": 0.2179024498649752
+          }
+        },
+        "mean_pinball": 0.2468044926765036,
+        "mean_calibration_gap": 0.2638888888888889
+      }
+    },
+    "residual/scaled": {
+      "score": [
+        0.10908661948095717,
+        0.9842875334012531,
+        0.1047915964498371
+      ],
+      "all": {
+        "n": 5934,
+        "series": 628,
+        "unique_target_dates": 1990,
+        "zero_rate": 0.0,
+        "wape_p50": 0.29557545053676393,
+        "bias_p50": -0.1353282577704103,
+        "mae_p50": 0.4803765045060576,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.3709133805190428,
+            "coverage_le": 0.3709133805190428,
+            "calibration_gap": 0.12908661948095718,
+            "pinball": 0.24018825225302856
+          },
+          "0.8": {
+            "coverage_lt": 0.6727334007414897,
+            "coverage_le": 0.6727334007414897,
+            "calibration_gap": 0.12726659925851036,
+            "pinball": 0.20567499269587505
+          },
+          "0.95": {
+            "coverage_lt": 0.8919784293899562,
+            "coverage_le": 0.8919784293899562,
+            "calibration_gap": 0.05802157061004376,
+            "pinball": 0.10226443552441308
+          }
+        },
+        "mean_pinball": 0.1827092268244389,
+        "mean_calibration_gap": 0.1047915964498371
+      },
+      "intermittent": {
+        "n": 24,
+        "series": 2,
+        "unique_target_dates": 8,
+        "zero_rate": 0.0,
+        "wape_p50": 0.5406185180240737,
+        "bias_p50": -0.29254584224636593,
+        "mae_p50": 0.47979893474636537,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.4583333333333333,
+            "coverage_le": 0.4583333333333333,
+            "calibration_gap": 0.041666666666666685,
+            "pinball": 0.23989946737318268
+          },
+          "0.8": {
+            "coverage_lt": 0.4583333333333333,
+            "coverage_le": 0.4583333333333333,
+            "calibration_gap": 0.34166666666666673,
+            "pinball": 0.28261156079135286
+          },
+          "0.95": {
+            "coverage_lt": 0.5416666666666666,
+            "coverage_le": 0.5416666666666666,
+            "calibration_gap": 0.4083333333333333,
+            "pinball": 0.2179024498649752
+          }
+        },
+        "mean_pinball": 0.2468044926765036,
+        "mean_calibration_gap": 0.2638888888888889
+      }
+    },
+    "direct/none": {
+      "score": [
+        0.18192113245702737,
+        1.0,
+        0.17394113021008875
+      ],
+      "all": {
+        "n": 5934,
+        "series": 628,
+        "unique_target_dates": 1990,
+        "zero_rate": 0.0,
+        "wape_p50": 0.3044362069179323,
+        "bias_p50": -0.17805816700611887,
+        "mae_p50": 0.494777224085223,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.32271654870239297,
+            "coverage_le": 0.32271654870239297,
+            "calibration_gap": 0.17728345129760703,
+            "pinball": 0.24738861204261142
+          },
+          "0.8": {
+            "coverage_lt": 0.5980788675429727,
+            "coverage_le": 0.5980788675429727,
+            "calibration_gap": 0.20192113245702736,
+            "pinball": 0.20871834800395053
+          },
+          "0.95": {
+            "coverage_lt": 0.8073811931243681,
+            "coverage_le": 0.8073811931243681,
+            "calibration_gap": 0.1426188068756319,
+            "pinball": 0.10077064113490891
+          }
+        },
+        "mean_pinball": 0.1856258670604903,
+        "mean_calibration_gap": 0.17394113021008875
+      },
+      "intermittent": {
+        "n": 24,
+        "series": 2,
+        "unique_target_dates": 8,
+        "zero_rate": 0.0,
+        "wape_p50": 0.5309333231299102,
+        "bias_p50": -0.25666683840053023,
+        "mae_p50": 0.4712033242777953,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.4583333333333333,
+            "coverage_le": 0.4583333333333333,
+            "calibration_gap": 0.041666666666666685,
+            "pinball": 0.23560166213889758
+          },
+          "0.8": {
+            "coverage_lt": 0.625,
+            "coverage_le": 0.625,
+            "calibration_gap": 0.17500000000000004,
+            "pinball": 0.21508903784466327
+          },
+          "0.95": {
+            "coverage_lt": 0.8333333333333334,
+            "coverage_le": 0.8333333333333334,
+            "calibration_gap": 0.11666666666666659,
+            "pinball": 0.11739204801042837
+          }
+        },
+        "mean_pinball": 0.1893609159979964,
+        "mean_calibration_gap": 0.1111111111111111
+      }
+    },
+    "direct/horizon": {
+      "score": [
+        0.13470171890798785,
+        0.9366198625061061,
+        0.1268677676665543
+      ],
+      "all": {
+        "n": 5934,
+        "series": 628,
+        "unique_target_dates": 1990,
+        "zero_rate": 0.0,
+        "wape_p50": 0.297932292499936,
+        "bias_p50": -0.15629738432962334,
+        "mae_p50": 0.48420690213172574,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.34529828109201216,
+            "coverage_le": 0.34529828109201216,
+            "calibration_gap": 0.15470171890798784,
+            "pinball": 0.24210345106586326
+          },
+          "0.8": {
+            "coverage_lt": 0.6474553420963937,
+            "coverage_le": 0.6474553420963937,
+            "calibration_gap": 0.15254465790360638,
+            "pinball": 0.1952277979775098
+          },
+          "0.95": {
+            "coverage_lt": 0.8766430738119313,
+            "coverage_le": 0.8766430738119313,
+            "calibration_gap": 0.07335692618806866,
+            "pinball": 0.08425137320794641
+          }
+        },
+        "mean_pinball": 0.17386087408377315,
+        "mean_calibration_gap": 0.1268677676665543
+      },
+      "intermittent": {
+        "n": 24,
+        "series": 2,
+        "unique_target_dates": 8,
+        "zero_rate": 0.0,
+        "wape_p50": 0.5317234481442502,
+        "bias_p50": -0.24608526547334972,
+        "mae_p50": 0.4719045602280221,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.4583333333333333,
+            "coverage_le": 0.4583333333333333,
+            "calibration_gap": 0.041666666666666685,
+            "pinball": 0.23595228011401106
+          },
+          "0.8": {
+            "coverage_lt": 0.625,
+            "coverage_le": 0.625,
+            "calibration_gap": 0.17500000000000004,
+            "pinball": 0.21385756256051303
+          },
+          "0.95": {
+            "coverage_lt": 0.875,
+            "coverage_le": 0.875,
+            "calibration_gap": 0.07499999999999996,
+            "pinball": 0.11596812038944058
+          }
+        },
+        "mean_pinball": 0.1885926543546549,
+        "mean_calibration_gap": 0.09722222222222222
+      }
+    },
+    "direct/regime": {
+      "score": [
+        0.13642062689585446,
+        0.9333524782332189,
+        0.12928322660375238
+      ],
+      "all": {
+        "n": 5934,
+        "series": 628,
+        "unique_target_dates": 1990,
+        "zero_rate": 0.0,
+        "wape_p50": 0.29771194539074297,
+        "bias_p50": -0.1565850049854547,
+        "mae_p50": 0.4838487885810234,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.34563532187394674,
+            "coverage_le": 0.34563532187394674,
+            "calibration_gap": 0.15436467812605326,
+            "pinball": 0.2419243942905119
+          },
+          "0.8": {
+            "coverage_lt": 0.6435793731041456,
+            "coverage_le": 0.6435793731041456,
+            "calibration_gap": 0.15642062689585445,
+            "pinball": 0.19489060749551784
+          },
+          "0.95": {
+            "coverage_lt": 0.8729356252106505,
+            "coverage_le": 0.8729356252106505,
+            "calibration_gap": 0.07706437478934947,
+            "pinball": 0.08294808734926633
+          }
+        },
+        "mean_pinball": 0.17325436304509867,
+        "mean_calibration_gap": 0.12928322660375238
+      },
+      "intermittent": {
+        "n": 24,
+        "series": 2,
+        "unique_target_dates": 8,
+        "zero_rate": 0.0,
+        "wape_p50": 0.5317234481442502,
+        "bias_p50": -0.24608526547334972,
+        "mae_p50": 0.4719045602280221,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.4583333333333333,
+            "coverage_le": 0.4583333333333333,
+            "calibration_gap": 0.041666666666666685,
+            "pinball": 0.23595228011401106
+          },
+          "0.8": {
+            "coverage_lt": 0.625,
+            "coverage_le": 0.625,
+            "calibration_gap": 0.17500000000000004,
+            "pinball": 0.21385756256051303
+          },
+          "0.95": {
+            "coverage_lt": 0.875,
+            "coverage_le": 0.875,
+            "calibration_gap": 0.07499999999999996,
+            "pinball": 0.11596812038944058
+          }
+        },
+        "mean_pinball": 0.1885926543546549,
+        "mean_calibration_gap": 0.09722222222222222
+      }
+    },
+    "direct/scaled": {
+      "score": [
+        0.13861139197842945,
+        0.9324485019050766,
+        0.1317548590046062
+      ],
+      "all": {
+        "n": 5934,
+        "series": 628,
+        "unique_target_dates": 1990,
+        "zero_rate": 0.0,
+        "wape_p50": 0.2976199862994534,
+        "bias_p50": -0.15772812033003392,
+        "mae_p50": 0.4836993344002008,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.3444556791371756,
+            "coverage_le": 0.3444556791371756,
+            "calibration_gap": 0.15554432086282438,
+            "pinball": 0.2418496672001018
+          },
+          "0.8": {
+            "coverage_lt": 0.6413886080215706,
+            "coverage_le": 0.6413886080215706,
+            "calibration_gap": 0.15861139197842944,
+            "pinball": 0.19488780828337185
+          },
+          "0.95": {
+            "coverage_lt": 0.8688911358274352,
+            "coverage_le": 0.8688911358274352,
+            "calibration_gap": 0.0811088641725648,
+            "pinball": 0.08252220948268159
+          }
+        },
+        "mean_pinball": 0.17308656165538508,
+        "mean_calibration_gap": 0.1317548590046062
+      },
+      "intermittent": {
+        "n": 24,
+        "series": 2,
+        "unique_target_dates": 8,
+        "zero_rate": 0.0,
+        "wape_p50": 0.528148223964942,
+        "bias_p50": -0.21982275598729925,
+        "mae_p50": 0.46873154876888606,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.4583333333333333,
+            "coverage_le": 0.4583333333333333,
+            "calibration_gap": 0.041666666666666685,
+            "pinball": 0.23436577438444303
+          },
+          "0.8": {
+            "coverage_lt": 0.6666666666666666,
+            "coverage_le": 0.6666666666666666,
+            "calibration_gap": 0.13333333333333341,
+            "pinball": 0.20788109788806317
+          },
+          "0.95": {
+            "coverage_lt": 0.875,
+            "coverage_le": 0.875,
+            "calibration_gap": 0.07499999999999996,
+            "pinball": 0.10568178318109879
+          }
+        },
+        "mean_pinball": 0.18264288515120167,
+        "mean_calibration_gap": 0.08333333333333336
+      }
+    },
+    "hurdle/none": {
+      "score": [
+        0.17197842938995625,
+        0.9772219848763743,
+        0.16411077407032917
+      ],
+      "all": {
+        "n": 5934,
+        "series": 628,
+        "unique_target_dates": 1990,
+        "zero_rate": 0.0,
+        "wape_p50": 0.3007086881993614,
+        "bias_p50": -0.17290777652070316,
+        "mae_p50": 0.4887191688263839,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.3228850690933603,
+            "coverage_le": 0.3228850690933603,
+            "calibration_gap": 0.1771149309066397,
+            "pinball": 0.24435958441319083
+          },
+          "0.8": {
+            "coverage_lt": 0.6080215706100438,
+            "coverage_le": 0.6080215706100438,
+            "calibration_gap": 0.19197842938995624,
+            "pinball": 0.20300300647765535
+          },
+          "0.95": {
+            "coverage_lt": 0.8267610380856084,
+            "coverage_le": 0.8267610380856084,
+            "calibration_gap": 0.12323896191439154,
+            "pinball": 0.09683044386890487
+          }
+        },
+        "mean_pinball": 0.18139767825325034,
+        "mean_calibration_gap": 0.16411077407032917
+      },
+      "intermittent": {
+        "n": 24,
+        "series": 2,
+        "unique_target_dates": 8,
+        "zero_rate": 0.0,
+        "wape_p50": 0.5281320140858277,
+        "bias_p50": -0.30269512079164035,
+        "mae_p50": 0.46871716250117207,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.4166666666666667,
+            "coverage_le": 0.4166666666666667,
+            "calibration_gap": 0.08333333333333331,
+            "pinball": 0.23435858125058606
+          },
+          "0.8": {
+            "coverage_lt": 0.625,
+            "coverage_le": 0.625,
+            "calibration_gap": 0.17500000000000004,
+            "pinball": 0.21656871186381296
+          },
+          "0.95": {
+            "coverage_lt": 0.7916666666666666,
+            "coverage_le": 0.7916666666666666,
+            "calibration_gap": 0.15833333333333333,
+            "pinball": 0.1225283241822569
+          }
+        },
+        "mean_pinball": 0.19115187243221865,
+        "mean_calibration_gap": 0.1388888888888889
+      }
+    },
+    "hurdle/horizon": {
+      "score": [
+        0.14818335018537246,
+        0.9360746129499096,
+        0.13164251207729472
+      ],
+      "all": {
+        "n": 5934,
+        "series": 628,
+        "unique_target_dates": 1990,
+        "zero_rate": 0.0,
+        "wape_p50": 0.29854720819783875,
+        "bias_p50": -0.16590426941874892,
+        "mae_p50": 0.48520627827405416,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.33181664981462755,
+            "coverage_le": 0.33181664981462755,
+            "calibration_gap": 0.16818335018537245,
+            "pinball": 0.24260313913702744
+          },
+          "0.8": {
+            "coverage_lt": 0.6393663633299629,
+            "coverage_le": 0.6393663633299629,
+            "calibration_gap": 0.16063363667003716,
+            "pinball": 0.19478389710437466
+          },
+          "0.95": {
+            "coverage_lt": 0.8838894506235254,
+            "coverage_le": 0.8838894506235254,
+            "calibration_gap": 0.06611054937647454,
+            "pinball": 0.08389194874501743
+          }
+        },
+        "mean_pinball": 0.17375966166213982,
+        "mean_calibration_gap": 0.13164251207729472
+      },
+      "intermittent": {
+        "n": 24,
+        "series": 2,
+        "unique_target_dates": 8,
+        "zero_rate": 0.0,
+        "wape_p50": 0.5274324334409891,
+        "bias_p50": -0.29925453747003566,
+        "mae_p50": 0.46809628467887787,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.4166666666666667,
+            "coverage_le": 0.4166666666666667,
+            "calibration_gap": 0.08333333333333331,
+            "pinball": 0.2340481423394389
+          },
+          "0.8": {
+            "coverage_lt": 0.625,
+            "coverage_le": 0.625,
+            "calibration_gap": 0.17500000000000004,
+            "pinball": 0.21621136353977102
+          },
+          "0.95": {
+            "coverage_lt": 0.8333333333333334,
+            "coverage_le": 0.8333333333333334,
+            "calibration_gap": 0.11666666666666659,
+            "pinball": 0.11790694814240583
+          }
+        },
+        "mean_pinball": 0.18938881800720528,
+        "mean_calibration_gap": 0.12499999999999999
+      }
+    },
+    "hurdle/regime": {
+      "score": [
+        0.14852039096730704,
+        0.932910805315822,
+        0.13428266486911583
+      ],
+      "all": {
+        "n": 5934,
+        "series": 628,
+        "unique_target_dates": 1990,
+        "zero_rate": 0.0,
+        "wape_p50": 0.2982344713397223,
+        "bias_p50": -0.16600366310724438,
+        "mae_p50": 0.4846980106271323,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.33147960903269297,
+            "coverage_le": 0.33147960903269297,
+            "calibration_gap": 0.16852039096730703,
+            "pinball": 0.2423490053135665
+          },
+          "0.8": {
+            "coverage_lt": 0.6341422312099764,
+            "coverage_le": 0.6341422312099764,
+            "calibration_gap": 0.16585776879002367,
+            "pinball": 0.19442526326371537
+          },
+          "0.95": {
+            "coverage_lt": 0.8815301651499832,
+            "coverage_le": 0.8815301651499832,
+            "calibration_gap": 0.06846983485001679,
+            "pinball": 0.08274286280326736
+          }
+        },
+        "mean_pinball": 0.17317237712684974,
+        "mean_calibration_gap": 0.13428266486911583
+      },
+      "intermittent": {
+        "n": 24,
+        "series": 2,
+        "unique_target_dates": 8,
+        "zero_rate": 0.0,
+        "wape_p50": 0.5274324334409891,
+        "bias_p50": -0.29925453747003566,
+        "mae_p50": 0.46809628467887787,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.4166666666666667,
+            "coverage_le": 0.4166666666666667,
+            "calibration_gap": 0.08333333333333331,
+            "pinball": 0.2340481423394389
+          },
+          "0.8": {
+            "coverage_lt": 0.625,
+            "coverage_le": 0.625,
+            "calibration_gap": 0.17500000000000004,
+            "pinball": 0.21621136353977102
+          },
+          "0.95": {
+            "coverage_lt": 0.8333333333333334,
+            "coverage_le": 0.8333333333333334,
+            "calibration_gap": 0.11666666666666659,
+            "pinball": 0.11790694814240583
+          }
+        },
+        "mean_pinball": 0.18938881800720528,
+        "mean_calibration_gap": 0.12499999999999999
+      }
+    },
+    "hurdle/scaled": {
+      "score": [
+        0.15037411526794744,
+        0.9300660613979398,
+        0.1350129198966408
+      ],
+      "all": {
+        "n": 5934,
+        "series": 628,
+        "unique_target_dates": 1990,
+        "zero_rate": 0.0,
+        "wape_p50": 0.2984554491446086,
+        "bias_p50": -0.1673539137943659,
+        "mae_p50": 0.4850571492000142,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.32962588473205257,
+            "coverage_le": 0.32962588473205257,
+            "calibration_gap": 0.17037411526794743,
+            "pinball": 0.24252857460000737
+          },
+          "0.8": {
+            "coverage_lt": 0.6338051904280418,
+            "coverage_le": 0.6338051904280418,
+            "calibration_gap": 0.1661948095719582,
+            "pinball": 0.19444066059125747
+          },
+          "0.95": {
+            "coverage_lt": 0.8815301651499832,
+            "coverage_le": 0.8815301651499832,
+            "calibration_gap": 0.06846983485001679,
+            "pinball": 0.0809637220203186
+          }
+        },
+        "mean_pinball": 0.1726443190705278,
+        "mean_calibration_gap": 0.1350129198966408
+      },
+      "intermittent": {
+        "n": 24,
+        "series": 2,
+        "unique_target_dates": 8,
+        "zero_rate": 0.0,
+        "wape_p50": 0.5250062633377724,
+        "bias_p50": -0.2923770336219031,
+        "mae_p50": 0.4659430587122731,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.4166666666666667,
+            "coverage_le": 0.4166666666666667,
+            "calibration_gap": 0.08333333333333331,
+            "pinball": 0.2329715293561366
+          },
+          "0.8": {
+            "coverage_lt": 0.625,
+            "coverage_le": 0.625,
+            "calibration_gap": 0.17500000000000004,
+            "pinball": 0.21216580497221046
+          },
+          "0.95": {
+            "coverage_lt": 0.875,
+            "coverage_le": 0.875,
+            "calibration_gap": 0.07499999999999996,
+            "pinball": 0.107176145661387
+          }
+        },
+        "mean_pinball": 0.18410449332991133,
+        "mean_calibration_gap": 0.1111111111111111
+      }
+    },
+    "blend_0.25/none": {
+      "score": [
+        0.1733265925176947,
+        0.9807567379923177,
+        0.16596449837096955
+      ],
+      "all": {
+        "n": 5934,
+        "series": 628,
+        "unique_target_dates": 1990,
+        "zero_rate": 0.0,
+        "wape_p50": 0.30115514647702585,
+        "bias_p50": -0.1741953741420571,
+        "mae_p50": 0.48944476381894086,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.3223795079204584,
+            "coverage_le": 0.3223795079204584,
+            "calibration_gap": 0.17762049207954161,
+            "pinball": 0.24472238190947032
+          },
+          "0.8": {
+            "coverage_lt": 0.6066734074823054,
+            "coverage_le": 0.6066734074823054,
+            "calibration_gap": 0.19332659251769468,
+            "pinball": 0.20405198712086078
+          },
+          "0.95": {
+            "coverage_lt": 0.8230535894843276,
+            "coverage_le": 0.8230535894843276,
+            "calibration_gap": 0.12694641051567235,
+            "pinball": 0.09738709056539523
+          }
+        },
+        "mean_pinball": 0.18205381986524208,
+        "mean_calibration_gap": 0.16596449837096955
+      },
+      "intermittent": {
+        "n": 24,
+        "series": 2,
+        "unique_target_dates": 8,
+        "zero_rate": 0.0,
+        "wape_p50": 0.5278793713013249,
+        "bias_p50": -0.2911880501938628,
+        "mae_p50": 0.4684929420299258,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.4166666666666667,
+            "coverage_le": 0.4166666666666667,
+            "calibration_gap": 0.08333333333333331,
+            "pinball": 0.2342464710149629
+          },
+          "0.8": {
+            "coverage_lt": 0.625,
+            "coverage_le": 0.625,
+            "calibration_gap": 0.17500000000000004,
+            "pinball": 0.21619879335902556
+          },
+          "0.95": {
+            "coverage_lt": 0.7916666666666666,
+            "coverage_le": 0.7916666666666666,
+            "calibration_gap": 0.15833333333333333,
+            "pinball": 0.12057546124806416
+          }
+        },
+        "mean_pinball": 0.19034024187401755,
+        "mean_calibration_gap": 0.1388888888888889
+      }
+    },
+    "blend_0.25/horizon": {
+      "score": [
+        0.1448129423660263,
+        0.9345920507312976,
+        0.13006965509493315
+      ],
+      "all": {
+        "n": 5934,
+        "series": 628,
+        "unique_target_dates": 1990,
+        "zero_rate": 0.0,
+        "wape_p50": 0.2979085793823968,
+        "bias_p50": -0.16349223129932397,
+        "mae_p50": 0.4841683629888648,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.3351870576339737,
+            "coverage_le": 0.3351870576339737,
+            "calibration_gap": 0.16481294236602628,
+            "pinball": 0.24208418149443267
+          },
+          "0.8": {
+            "coverage_lt": 0.6418941691944725,
+            "coverage_le": 0.6418941691944725,
+            "calibration_gap": 0.15810583080552754,
+            "pinball": 0.19459094872548802
+          },
+          "0.95": {
+            "coverage_lt": 0.8827098078867543,
+            "coverage_le": 0.8827098078867543,
+            "calibration_gap": 0.0672901921132456,
+            "pinball": 0.083778249074596
+          }
+        },
+        "mean_pinball": 0.17348445976483887,
+        "mean_calibration_gap": 0.13006965509493315
+      },
+      "intermittent": {
+        "n": 24,
+        "series": 2,
+        "unique_target_dates": 8,
+        "zero_rate": 0.0,
+        "wape_p50": 0.527066629817622,
+        "bias_p50": -0.2859541819952762,
+        "mae_p50": 0.46777163396313953,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.4166666666666667,
+            "coverage_le": 0.4166666666666667,
+            "calibration_gap": 0.08333333333333331,
+            "pinball": 0.23388581698156982
+          },
+          "0.8": {
+            "coverage_lt": 0.625,
+            "coverage_le": 0.625,
+            "calibration_gap": 0.17500000000000004,
+            "pinball": 0.21561760092682827
+          },
+          "0.95": {
+            "coverage_lt": 0.875,
+            "coverage_le": 0.875,
+            "calibration_gap": 0.07499999999999996,
+            "pinball": 0.1166535873122444
+          }
+        },
+        "mean_pinball": 0.18871900174021417,
+        "mean_calibration_gap": 0.1111111111111111
+      }
+    },
+    "blend_0.25/regime": {
+      "score": [
+        0.14582406471183015,
+        0.9319413429428924,
+        0.13282215481406584
+      ],
+      "all": {
+        "n": 5934,
+        "series": 628,
+        "unique_target_dates": 1990,
+        "zero_rate": 0.0,
+        "wape_p50": 0.2977792157097871,
+        "bias_p50": -0.1640645376094901,
+        "mae_p50": 0.48395811796091853,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.33417593528816986,
+            "coverage_le": 0.33417593528816986,
+            "calibration_gap": 0.16582406471183014,
+            "pinball": 0.24197905898045938
+          },
+          "0.8": {
+            "coverage_lt": 0.6371755982473879,
+            "coverage_le": 0.6371755982473879,
+            "calibration_gap": 0.16282440175261215,
+            "pinball": 0.19430488727242953
+          },
+          "0.95": {
+            "coverage_lt": 0.8801820020222447,
+            "coverage_le": 0.8801820020222447,
+            "calibration_gap": 0.06981799797775523,
+            "pinball": 0.08269331324698753
+          }
+        },
+        "mean_pinball": 0.17299241983329217,
+        "mean_calibration_gap": 0.13282215481406584
+      },
+      "intermittent": {
+        "n": 24,
+        "series": 2,
+        "unique_target_dates": 8,
+        "zero_rate": 0.0,
+        "wape_p50": 0.527066629817622,
+        "bias_p50": -0.2859541819952762,
+        "mae_p50": 0.46777163396313953,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.4166666666666667,
+            "coverage_le": 0.4166666666666667,
+            "calibration_gap": 0.08333333333333331,
+            "pinball": 0.23388581698156982
+          },
+          "0.8": {
+            "coverage_lt": 0.625,
+            "coverage_le": 0.625,
+            "calibration_gap": 0.17500000000000004,
+            "pinball": 0.21561760092682827
+          },
+          "0.95": {
+            "coverage_lt": 0.875,
+            "coverage_le": 0.875,
+            "calibration_gap": 0.07499999999999996,
+            "pinball": 0.1166535873122444
+          }
+        },
+        "mean_pinball": 0.18871900174021417,
+        "mean_calibration_gap": 0.1111111111111111
+      }
+    },
+    "blend_0.25/scaled": {
+      "score": [
+        0.14616110549376474,
+        0.9294208755344907,
+        0.13372093023255816
+      ],
+      "all": {
+        "n": 5934,
+        "series": 628,
+        "unique_target_dates": 1990,
+        "zero_rate": 0.0,
+        "wape_p50": 0.2977047747527863,
+        "bias_p50": -0.16465719301617637,
+        "mae_p50": 0.48383713468354833,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.3338388945062353,
+            "coverage_le": 0.3338388945062353,
+            "calibration_gap": 0.16616110549376473,
+            "pinball": 0.24191856734177308
+          },
+          "0.8": {
+            "coverage_lt": 0.636670037074486,
+            "coverage_le": 0.636670037074486,
+            "calibration_gap": 0.16332996292551405,
+            "pinball": 0.194372287098104
+          },
+          "0.95": {
+            "coverage_lt": 0.8783282777216043,
+            "coverage_le": 0.8783282777216043,
+            "calibration_gap": 0.07167172227839569,
+            "pinball": 0.08128281321575254
+          }
+        },
+        "mean_pinball": 0.17252455588520987,
+        "mean_calibration_gap": 0.13372093023255816
+      },
+      "intermittent": {
+        "n": 24,
+        "series": 2,
+        "unique_target_dates": 8,
+        "zero_rate": 0.0,
+        "wape_p50": 0.5237131735778064,
+        "bias_p50": -0.2738428173849598,
+        "mae_p50": 0.4647954415503032,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.4166666666666667,
+            "coverage_le": 0.4166666666666667,
+            "calibration_gap": 0.08333333333333331,
+            "pinball": 0.23239772077515164
+          },
+          "0.8": {
+            "coverage_lt": 0.625,
+            "coverage_le": 0.625,
+            "calibration_gap": 0.17500000000000004,
+            "pinball": 0.21082270048184393
+          },
+          "0.95": {
+            "coverage_lt": 0.875,
+            "coverage_le": 0.875,
+            "calibration_gap": 0.07499999999999996,
+            "pinball": 0.10715901324101251
+          }
+        },
+        "mean_pinball": 0.18345981149933602,
+        "mean_calibration_gap": 0.1111111111111111
+      }
+    },
+    "blend_0.50/none": {
+      "score": [
+        0.17518031681833504,
+        0.9856085970687501,
+        0.1679305695989215
+      ],
+      "all": {
+        "n": 5934,
+        "series": 628,
+        "unique_target_dates": 1990,
+        "zero_rate": 0.0,
+        "wape_p50": 0.301911108207823,
+        "bias_p50": -0.175482971763411,
+        "mae_p50": 0.4906733714489765,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.3233906302662622,
+            "coverage_le": 0.3233906302662622,
+            "calibration_gap": 0.1766093697337378,
+            "pinball": 0.24533668572448883
+          },
+          "0.8": {
+            "coverage_lt": 0.604819683181665,
+            "coverage_le": 0.604819683181665,
+            "calibration_gap": 0.19518031681833503,
+            "pinball": 0.20534298976802354
+          },
+          "0.95": {
+            "coverage_lt": 0.8179979777553084,
+            "coverage_le": 0.8179979777553084,
+            "calibration_gap": 0.1320020222446916,
+            "pinball": 0.09818367574696807
+          }
+        },
+        "mean_pinball": 0.18295445041316016,
+        "mean_calibration_gap": 0.1679305695989215
+      },
+      "intermittent": {
+        "n": 24,
+        "series": 2,
+        "unique_target_dates": 8,
+        "zero_rate": 0.0,
+        "wape_p50": 0.527626728516822,
+        "bias_p50": -0.2796809795960853,
+        "mae_p50": 0.4682687215586796,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.4166666666666667,
+            "coverage_le": 0.4166666666666667,
+            "calibration_gap": 0.08333333333333331,
+            "pinball": 0.2341343607793398
+          },
+          "0.8": {
+            "coverage_lt": 0.625,
+            "coverage_le": 0.625,
+            "calibration_gap": 0.17500000000000004,
+            "pinball": 0.21582887485423816
+          },
+          "0.95": {
+            "coverage_lt": 0.7916666666666666,
+            "coverage_le": 0.7916666666666666,
+            "calibration_gap": 0.15833333333333333,
+            "pinball": 0.1186225983138714
+          }
+        },
+        "mean_pinball": 0.18952861131581647,
+        "mean_calibration_gap": 0.1388888888888889
+      }
+    },
+    "blend_0.50/horizon": {
+      "score": [
+        0.142453656892484,
+        0.9343884012145199,
+        0.12933940006740813
+      ],
+      "all": {
+        "n": 5934,
+        "series": 628,
+        "unique_target_dates": 1990,
+        "zero_rate": 0.0,
+        "wape_p50": 0.29762785639754713,
+        "bias_p50": -0.16116026892376514,
+        "mae_p50": 0.48371212507752376,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.337546343107516,
+            "coverage_le": 0.337546343107516,
+            "calibration_gap": 0.16245365689248398,
+            "pinball": 0.24185606253876232
+          },
+          "0.8": {
+            "coverage_lt": 0.6429052915402764,
+            "coverage_le": 0.6429052915402764,
+            "calibration_gap": 0.15709470845972362,
+            "pinball": 0.1947151516559599
+          },
+          "0.95": {
+            "coverage_lt": 0.8815301651499832,
+            "coverage_le": 0.8815301651499832,
+            "calibration_gap": 0.06846983485001679,
+            "pinball": 0.08376875724540947
+          }
+        },
+        "mean_pinball": 0.17344665714671056,
+        "mean_calibration_gap": 0.12933940006740813
+      },
+      "intermittent": {
+        "n": 24,
+        "series": 2,
+        "unique_target_dates": 8,
+        "zero_rate": 0.0,
+        "wape_p50": 0.5275887044366987,
+        "bias_p50": -0.2726957213536124,
+        "mae_p50": 0.46823497518757007,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.4583333333333333,
+            "coverage_le": 0.4583333333333333,
+            "calibration_gap": 0.041666666666666685,
+            "pinball": 0.23411748759378503
+          },
+          "0.8": {
+            "coverage_lt": 0.625,
+            "coverage_le": 0.625,
+            "calibration_gap": 0.17500000000000004,
+            "pinball": 0.21508425425556363
+          },
+          "0.95": {
+            "coverage_lt": 0.875,
+            "coverage_le": 0.875,
+            "calibration_gap": 0.07499999999999996,
+            "pinball": 0.11642890777618464
+          }
+        },
+        "mean_pinball": 0.18854354987517777,
+        "mean_calibration_gap": 0.09722222222222222
+      }
+    },
+    "blend_0.50/regime": {
+      "score": [
+        0.14110549376474554,
+        0.9314996683269625,
+        0.13147399168632737
+      ],
+      "all": {
+        "n": 5934,
+        "series": 628,
+        "unique_target_dates": 1990,
+        "zero_rate": 0.0,
+        "wape_p50": 0.2973111472258357,
+        "bias_p50": -0.1610989258155802,
+        "mae_p50": 0.4831974015286786,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.33889450623525447,
+            "coverage_le": 0.33889450623525447,
+            "calibration_gap": 0.16110549376474553,
+            "pinball": 0.24159870076433923
+          },
+          "0.8": {
+            "coverage_lt": 0.6395348837209303,
+            "coverage_le": 0.6395348837209303,
+            "calibration_gap": 0.16046511627906979,
+            "pinball": 0.19437358844979907
+          },
+          "0.95": {
+            "coverage_lt": 0.8771486349848332,
+            "coverage_le": 0.8771486349848332,
+            "calibration_gap": 0.07285136501516676,
+            "pinball": 0.08275901158511634
+          }
+        },
+        "mean_pinball": 0.17291043359975156,
+        "mean_calibration_gap": 0.13147399168632737
+      },
+      "intermittent": {
+        "n": 24,
+        "series": 2,
+        "unique_target_dates": 8,
+        "zero_rate": 0.0,
+        "wape_p50": 0.5275887044366987,
+        "bias_p50": -0.2726957213536124,
+        "mae_p50": 0.46823497518757007,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.4583333333333333,
+            "coverage_le": 0.4583333333333333,
+            "calibration_gap": 0.041666666666666685,
+            "pinball": 0.23411748759378503
+          },
+          "0.8": {
+            "coverage_lt": 0.625,
+            "coverage_le": 0.625,
+            "calibration_gap": 0.17500000000000004,
+            "pinball": 0.21508425425556363
+          },
+          "0.95": {
+            "coverage_lt": 0.875,
+            "coverage_le": 0.875,
+            "calibration_gap": 0.07499999999999996,
+            "pinball": 0.11642890777618464
+          }
+        },
+        "mean_pinball": 0.18854354987517777,
+        "mean_calibration_gap": 0.09722222222222222
+      }
+    },
+    "blend_0.50/scaled": {
+      "score": [
+        0.1426221772834513,
+        0.9292991541690342,
+        0.13276598135041007
+      ],
+      "all": {
+        "n": 5934,
+        "series": 628,
+        "unique_target_dates": 1990,
+        "zero_rate": 0.0,
+        "wape_p50": 0.2973833875045611,
+        "bias_p50": -0.1624061481562593,
+        "mae_p50": 0.48331480820949624,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.3373778227165487,
+            "coverage_le": 0.3373778227165487,
+            "calibration_gap": 0.1626221772834513,
+            "pinball": 0.24165740410474743
+          },
+          "0.8": {
+            "coverage_lt": 0.6402089652847994,
+            "coverage_le": 0.6402089652847994,
+            "calibration_gap": 0.15979103471520062,
+            "pinball": 0.19430098072886176
+          },
+          "0.95": {
+            "coverage_lt": 0.8741152679474217,
+            "coverage_le": 0.8741152679474217,
+            "calibration_gap": 0.07588473205257829,
+            "pinball": 0.08154749892001259
+          }
+        },
+        "mean_pinball": 0.17250196125120723,
+        "mean_calibration_gap": 0.13276598135041007
+      },
+      "intermittent": {
+        "n": 24,
+        "series": 2,
+        "unique_target_dates": 8,
+        "zero_rate": 0.0,
+        "wape_p50": 0.5253145599749877,
+        "bias_p50": -0.25533930474529326,
+        "mae_p50": 0.4662166719778016,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.4583333333333333,
+            "coverage_le": 0.4583333333333333,
+            "calibration_gap": 0.041666666666666685,
+            "pinball": 0.23310833598890088
+          },
+          "0.8": {
+            "coverage_lt": 0.6666666666666666,
+            "coverage_le": 0.6666666666666666,
+            "calibration_gap": 0.13333333333333341,
+            "pinball": 0.209715155309781
+          },
+          "0.95": {
+            "coverage_lt": 0.875,
+            "coverage_le": 0.875,
+            "calibration_gap": 0.07499999999999996,
+            "pinball": 0.10701895313811714
+          }
+        },
+        "mean_pinball": 0.18328081481226632,
+        "mean_calibration_gap": 0.08333333333333336
+      }
+    },
+    "blend_0.75/none": {
+      "score": [
+        0.1780451634647793,
+        0.9921050662293989,
+        0.17051454892708687
+      ],
+      "all": {
+        "n": 5934,
+        "series": 628,
+        "unique_target_dates": 1990,
+        "zero_rate": 0.0,
+        "wape_p50": 0.3030148399046997,
+        "bias_p50": -0.17677056938476493,
+        "mae_p50": 0.49246718339613005,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.32423323222109873,
+            "coverage_le": 0.32423323222109873,
+            "calibration_gap": 0.17576676777890127,
+            "pinball": 0.24623359169806447
+          },
+          "0.8": {
+            "coverage_lt": 0.6019548365352207,
+            "coverage_le": 0.6019548365352207,
+            "calibration_gap": 0.1980451634647793,
+            "pinball": 0.20690664718046997
+          },
+          "0.95": {
+            "coverage_lt": 0.8122682844624199,
+            "coverage_le": 0.8122682844624199,
+            "calibration_gap": 0.13773171553758,
+            "pinball": 0.0993408505232775
+          }
+        },
+        "mean_pinball": 0.18416036313393733,
+        "mean_calibration_gap": 0.17051454892708687
+      },
+      "intermittent": {
+        "n": 24,
+        "series": 2,
+        "unique_target_dates": 8,
+        "zero_rate": 0.0,
+        "wape_p50": 0.5290796324334552,
+        "bias_p50": -0.26817390899830773,
+        "mae_p50": 0.4695581737846915,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.4583333333333333,
+            "coverage_le": 0.4583333333333333,
+            "calibration_gap": 0.041666666666666685,
+            "pinball": 0.23477908689234572
+          },
+          "0.8": {
+            "coverage_lt": 0.625,
+            "coverage_le": 0.625,
+            "calibration_gap": 0.17500000000000004,
+            "pinball": 0.21545895634945067
+          },
+          "0.95": {
+            "coverage_lt": 0.8333333333333334,
+            "coverage_le": 0.8333333333333334,
+            "calibration_gap": 0.11666666666666659,
+            "pinball": 0.11786860986360688
+          }
+        },
+        "mean_pinball": 0.18936888436846777,
+        "mean_calibration_gap": 0.1111111111111111
+      }
+    },
+    "blend_0.75/horizon": {
+      "score": [
+        0.13857768790023592,
+        0.9352282165947118,
+        0.12889001235816197
+      ],
+      "all": {
+        "n": 5934,
+        "series": 628,
+        "unique_target_dates": 1990,
+        "zero_rate": 0.0,
+        "wape_p50": 0.2976395966444935,
+        "bias_p50": -0.15870475710714851,
+        "mae_p50": 0.4837312056161135,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.3414223120997641,
+            "coverage_le": 0.3414223120997641,
+            "calibration_gap": 0.1585776879002359,
+            "pinball": 0.24186560280805677
+          },
+          "0.8": {
+            "coverage_lt": 0.6452645770138187,
+            "coverage_le": 0.6452645770138187,
+            "calibration_gap": 0.15473542298618137,
+            "pinball": 0.1949154164287642
+          },
+          "0.95": {
+            "coverage_lt": 0.8766430738119313,
+            "coverage_le": 0.8766430738119313,
+            "calibration_gap": 0.07335692618806866,
+            "pinball": 0.0840266265776672
+          }
+        },
+        "mean_pinball": 0.1736025486048294,
+        "mean_calibration_gap": 0.12889001235816197
+      },
+      "intermittent": {
+        "n": 24,
+        "series": 2,
+        "unique_target_dates": 8,
+        "zero_rate": 0.0,
+        "wape_p50": 0.529643208250097,
+        "bias_p50": -0.2593776982403383,
+        "mae_p50": 0.4700583473219611,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.4583333333333333,
+            "coverage_le": 0.4583333333333333,
+            "calibration_gap": 0.041666666666666685,
+            "pinball": 0.23502917366098053
+          },
+          "0.8": {
+            "coverage_lt": 0.625,
+            "coverage_le": 0.625,
+            "calibration_gap": 0.17500000000000004,
+            "pinball": 0.21450014491452685
+          },
+          "0.95": {
+            "coverage_lt": 0.875,
+            "coverage_le": 0.875,
+            "calibration_gap": 0.07499999999999996,
+            "pinball": 0.11621125128470051
+          }
+        },
+        "mean_pinball": 0.18858018995340264,
+        "mean_calibration_gap": 0.09722222222222222
+      }
+    },
+    "blend_0.75/regime": {
+      "score": [
+        0.13861139197842945,
+        0.9315591989349203,
+        0.13023817548590047
+      ],
+      "all": {
+        "n": 5934,
+        "series": 628,
+        "unique_target_dates": 1990,
+        "zero_rate": 0.0,
+        "wape_p50": 0.29732221808104636,
+        "bias_p50": -0.15861785454748709,
+        "mae_p50": 0.48321539415532727,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.34226491405460063,
+            "coverage_le": 0.34226491405460063,
+            "calibration_gap": 0.15773508594539937,
+            "pinball": 0.2416076970776638
+          },
+          "0.8": {
+            "coverage_lt": 0.6413886080215706,
+            "coverage_le": 0.6413886080215706,
+            "calibration_gap": 0.15861139197842944,
+            "pinball": 0.1944470295887032
+          },
+          "0.95": {
+            "coverage_lt": 0.8756319514661274,
+            "coverage_le": 0.8756319514661274,
+            "calibration_gap": 0.07436804853387258,
+            "pinball": 0.08270972539504404
+          }
+        },
+        "mean_pinball": 0.17292148402047036,
+        "mean_calibration_gap": 0.13023817548590047
+      },
+      "intermittent": {
+        "n": 24,
+        "series": 2,
+        "unique_target_dates": 8,
+        "zero_rate": 0.0,
+        "wape_p50": 0.529643208250097,
+        "bias_p50": -0.2593776982403383,
+        "mae_p50": 0.4700583473219611,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.4583333333333333,
+            "coverage_le": 0.4583333333333333,
+            "calibration_gap": 0.041666666666666685,
+            "pinball": 0.23502917366098053
+          },
+          "0.8": {
+            "coverage_lt": 0.625,
+            "coverage_le": 0.625,
+            "calibration_gap": 0.17500000000000004,
+            "pinball": 0.21450014491452685
+          },
+          "0.95": {
+            "coverage_lt": 0.875,
+            "coverage_le": 0.875,
+            "calibration_gap": 0.07499999999999996,
+            "pinball": 0.11621125128470051
+          }
+        },
+        "mean_pinball": 0.18858018995340264,
+        "mean_calibration_gap": 0.09722222222222222
+      }
+    },
+    "blend_0.75/scaled": {
+      "score": [
+        0.13942028985507246,
+        0.9297320127536473,
+        0.13169868554095046
+      ],
+      "all": {
+        "n": 5934,
+        "series": 628,
+        "unique_target_dates": 1990,
+        "zero_rate": 0.0,
+        "wape_p50": 0.29738713323162697,
+        "bias_p50": -0.16015321373067298,
+        "mae_p50": 0.4833208958574096,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.34057971014492755,
+            "coverage_le": 0.34057971014492755,
+            "calibration_gap": 0.15942028985507245,
+            "pinball": 0.24166044792870442
+          },
+          "0.8": {
+            "coverage_lt": 0.6417256488035052,
+            "coverage_le": 0.6417256488035052,
+            "calibration_gap": 0.1582743511964948,
+            "pinball": 0.19419889492999745
+          },
+          "0.95": {
+            "coverage_lt": 0.8725985844287159,
+            "coverage_le": 0.8725985844287159,
+            "calibration_gap": 0.0774014155712841,
+            "pinball": 0.08188759014516986
+          }
+        },
+        "mean_pinball": 0.1725823110012906,
+        "mean_calibration_gap": 0.13169868554095046
+      },
+      "intermittent": {
+        "n": 24,
+        "series": 2,
+        "unique_target_dates": 8,
+        "zero_rate": 0.0,
+        "wape_p50": 0.5268673865617994,
+        "bias_p50": -0.23878478610852538,
+        "mae_p50": 0.467594805573597,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.4583333333333333,
+            "coverage_le": 0.4583333333333333,
+            "calibration_gap": 0.041666666666666685,
+            "pinball": 0.23379740278679847
+          },
+          "0.8": {
+            "coverage_lt": 0.6666666666666666,
+            "coverage_le": 0.6666666666666666,
+            "calibration_gap": 0.13333333333333341,
+            "pinball": 0.20862404518775604
+          },
+          "0.95": {
+            "coverage_lt": 0.875,
+            "coverage_le": 0.875,
+            "calibration_gap": 0.07499999999999996,
+            "pinball": 0.1063199835913855
+          }
+        },
+        "mean_pinball": 0.18291381052198,
+        "mean_calibration_gap": 0.08333333333333336
+      }
+    }
+  },
+  "eval": {
+    "residual/horizon": {
+      "all": {
+        "n": 7470,
+        "series": 687,
+        "unique_target_dates": 2490,
+        "zero_rate": 0.0008032128514056225,
+        "wape_p50": 0.27104733306123074,
+        "bias_p50": -0.054424769417323646,
+        "mae_p50": 0.4899865238947189,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.442570281124498,
+            "coverage_le": 0.442570281124498,
+            "calibration_gap": 0.05742971887550202,
+            "pinball": 0.2449932619473594
+          },
+          "0.8": {
+            "coverage_lt": 0.7362784471218207,
+            "coverage_le": 0.7362784471218207,
+            "calibration_gap": 0.06372155287817938,
+            "pinball": 0.22283650391430918
+          },
+          "0.95": {
+            "coverage_lt": 0.9223560910307899,
+            "coverage_le": 0.9223560910307899,
+            "calibration_gap": 0.027643908969210096,
+            "pinball": 0.12100880193006441
+          }
+        },
+        "mean_pinball": 0.19627952259724432,
+        "mean_calibration_gap": 0.04959839357429716,
+        "point_baselines": {
+          "croston": {
+            "n": 7470,
+            "wape": 0.2853537332350201,
+            "bias": -0.11539576357933881,
+            "mae": 0.5158489561549112
+          },
+          "sba": {
+            "n": 7470,
+            "wape": 0.2949875200326127,
+            "bias": -0.15962597546829527,
+            "mae": 0.5332644593866986
+          },
+          "tsb": {
+            "n": 7470,
+            "wape": 0.28518261400612516,
+            "bias": -0.11471604657459213,
+            "mae": 0.5155396149221796
+          },
+          "seasonal": {
+            "n": 7470,
+            "wape": 0.2840746288622099,
+            "bias": -0.038045582168288745,
+            "mae": 0.5135366518859361
+          }
+        },
+        "uncalibrated": {
+          "n": 7470,
+          "series": 687,
+          "unique_target_dates": 2490,
+          "zero_rate": 0.0008032128514056225,
+          "wape_p50": 0.2724226595391254,
+          "bias_p50": -0.11952373398144056,
+          "mae_p50": 0.4924727739253428,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.3704149933065596,
+              "coverage_le": 0.3704149933065596,
+              "calibration_gap": 0.12958500669344042,
+              "pinball": 0.24623638696267158
+            },
+            "0.8": {
+              "coverage_lt": 0.3704149933065596,
+              "coverage_le": 0.3704149933065596,
+              "calibration_gap": 0.42958500669344046,
+              "pinball": 0.3110571895970803
+            },
+            "0.95": {
+              "coverage_lt": 0.3704149933065596,
+              "coverage_le": 0.3704149933065596,
+              "calibration_gap": 0.5795850066934404,
+              "pinball": 0.3434675909142848
+            }
+          },
+          "mean_pinball": 0.3002537224913456,
+          "mean_calibration_gap": 0.37958500669344036
+        }
+      },
+      "intermittent_combined": {
+        "n": 27,
+        "series": 2,
+        "unique_target_dates": 9,
+        "zero_rate": 0.1111111111111111,
+        "wape_p50": 0.8104608028634079,
+        "bias_p50": -0.574049170297521,
+        "mae_p50": 0.8644915230543018,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.2222222222222222,
+            "coverage_le": 0.2222222222222222,
+            "calibration_gap": 0.2777777777777778,
+            "pinball": 0.4322457615271509
+          },
+          "0.8": {
+            "coverage_lt": 0.3333333333333333,
+            "coverage_le": 0.3333333333333333,
+            "calibration_gap": 0.46666666666666673,
+            "pinball": 0.5835121550927111
+          },
+          "0.95": {
+            "coverage_lt": 0.37037037037037035,
+            "coverage_le": 0.37037037037037035,
+            "calibration_gap": 0.5796296296296296,
+            "pinball": 0.5685995243047048
+          }
+        },
+        "mean_pinball": 0.5281191469748556,
+        "mean_calibration_gap": 0.441358024691358,
+        "point_baselines": {
+          "croston": {
+            "n": 27,
+            "wape": 0.598639594367442,
+            "bias": -0.13209382985900103,
+            "mae": 0.6385489006586047
+          },
+          "sba": {
+            "n": 27,
+            "wape": 0.5993672791682555,
+            "bias": -0.1754891433752701,
+            "mae": 0.6393250977794724
+          },
+          "tsb": {
+            "n": 27,
+            "wape": 0.5960882418646825,
+            "bias": -0.0870280864542314,
+            "mae": 0.6358274579889945
+          },
+          "seasonal": {
+            "n": 27,
+            "wape": 0.6114077739214806,
+            "bias": 0.0059003209037160565,
+            "mae": 0.6521682921829126
+          }
+        },
+        "uncalibrated": {
+          "n": 27,
+          "series": 2,
+          "unique_target_dates": 9,
+          "zero_rate": 0.1111111111111111,
+          "wape_p50": 0.8103782904303483,
+          "bias_p50": -0.5969591015082271,
+          "mae_p50": 0.8644035097923713,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.2222222222222222,
+              "coverage_le": 0.2222222222222222,
+              "calibration_gap": 0.2777777777777778,
+              "pinball": 0.43220175489618573
+            },
+            "0.8": {
+              "coverage_lt": 0.2222222222222222,
+              "coverage_le": 0.2222222222222222,
+              "calibration_gap": 0.5777777777777778,
+              "pinball": 0.6232286673788185
+            },
+            "0.95": {
+              "coverage_lt": 0.2222222222222222,
+              "coverage_le": 0.2222222222222222,
+              "calibration_gap": 0.7277777777777777,
+              "pinball": 0.7187421236201346
+            }
+          },
+          "mean_pinball": 0.5913908486317129,
+          "mean_calibration_gap": 0.5277777777777778
+        }
+      },
+      "smooth": {
+        "n": 6690,
+        "series": 617,
+        "unique_target_dates": 2230,
+        "zero_rate": 0.0,
+        "wape_p50": 0.26208129789182133,
+        "bias_p50": -0.03790573136328588,
+        "mae_p50": 0.48038126858196273,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.45949177877429,
+            "coverage_le": 0.45949177877429,
+            "calibration_gap": 0.04050822122571002,
+            "pinball": 0.24019063429098172
+          },
+          "0.8": {
+            "coverage_lt": 0.7659192825112108,
+            "coverage_le": 0.7659192825112108,
+            "calibration_gap": 0.03408071748878927,
+            "pinball": 0.21589987176812037
+          },
+          "0.95": {
+            "coverage_lt": 0.9396113602391629,
+            "coverage_le": 0.9396113602391629,
+            "calibration_gap": 0.010388639760837037,
+            "pinball": 0.11613975083439534
+          }
+        },
+        "mean_pinball": 0.19074341896449912,
+        "mean_calibration_gap": 0.028325859491778776,
+        "point_baselines": {
+          "croston": {
+            "n": 6690,
+            "wape": 0.278257987420988,
+            "bias": -0.11005849888923777,
+            "mae": 0.510032291756784
+          },
+          "sba": {
+            "n": 6690,
+            "wape": 0.28745298331712443,
+            "bias": -0.15455557395923789,
+            "mae": 0.5268862368063663
+          },
+          "tsb": {
+            "n": 6690,
+            "wape": 0.27806361647768946,
+            "bias": -0.10956340406585353,
+            "mae": 0.5096760200156552
+          },
+          "seasonal": {
+            "n": 6690,
+            "wape": 0.2796682448811636,
+            "bias": -0.03653064239917713,
+            "mae": 0.5126172196901994
+          }
+        },
+        "uncalibrated": {
+          "n": 6690,
+          "series": 617,
+          "unique_target_dates": 2230,
+          "zero_rate": 0.0,
+          "wape_p50": 0.26227707958794483,
+          "bias_p50": -0.10537450696665729,
+          "mae_p50": 0.4807401261590026,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.38310911808669657,
+              "coverage_le": 0.38310911808669657,
+              "calibration_gap": 0.11689088191330343,
+              "pinball": 0.24037006307950085
+            },
+            "0.8": {
+              "coverage_lt": 0.38310911808669657,
+              "coverage_le": 0.38310911808669657,
+              "calibration_gap": 0.4168908819133035,
+              "pinball": 0.29831384587517734
+            },
+            "0.95": {
+              "coverage_lt": 0.38310911808669657,
+              "coverage_le": 0.38310911808669657,
+              "calibration_gap": 0.5668908819133034,
+              "pinball": 0.32728573727301535
+            }
+          },
+          "mean_pinball": 0.2886565487425645,
+          "mean_calibration_gap": 0.36689088191330343
+        }
+      },
+      "erratic": {
+        "n": 753,
+        "series": 68,
+        "unique_target_dates": 251,
+        "zero_rate": 0.00398406374501992,
+        "wape_p50": 0.3488990004541582,
+        "bias_p50": -0.20912029693352602,
+        "mae_p50": 0.5618955850700592,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.300132802124834,
+            "coverage_le": 0.300132802124834,
+            "calibration_gap": 0.199867197875166,
+            "pinball": 0.28094779253502933
+          },
+          "0.8": {
+            "coverage_lt": 0.48738379814077026,
+            "coverage_le": 0.48738379814077026,
+            "calibration_gap": 0.3126162018592298,
+            "pinball": 0.2715321566051277
+          },
+          "0.95": {
+            "coverage_lt": 0.7888446215139442,
+            "coverage_le": 0.7888446215139442,
+            "calibration_gap": 0.16115537848605577,
+            "pinball": 0.1482186323761609
+          }
+        },
+        "mean_pinball": 0.23356619383877267,
+        "mean_calibration_gap": 0.2245462594068172,
+        "point_baselines": {
+          "croston": {
+            "n": 753,
+            "wape": 0.349663806343831,
+            "bias": -0.16896816123898528,
+            "mae": 0.5631272912437177
+          },
+          "sba": {
+            "n": 753,
+            "wape": 0.3639460355951613,
+            "bias": -0.21051975366819678,
+            "mae": 0.5861285653970824
+          },
+          "tsb": {
+            "n": 753,
+            "wape": 0.34978432975060136,
+            "bias": -0.16747571010924586,
+            "mae": 0.5633213920295433
+          },
+          "seasonal": {
+            "n": 753,
+            "wape": 0.32085700665508093,
+            "bias": -0.054407899933035124,
+            "mae": 0.5167344568015539
+          }
+        },
+        "uncalibrated": {
+          "n": 753,
+          "series": 68,
+          "unique_target_dates": 251,
+          "zero_rate": 0.00398406374501992,
+          "wape_p50": 0.3622361821616762,
+          "bias_p50": -0.2512583210505671,
+          "mae_p50": 0.5833748770971974,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.26294820717131473,
+              "coverage_le": 0.26294820717131473,
+              "calibration_gap": 0.23705179282868527,
+              "pinball": 0.2916874385485989
+            },
+            "0.8": {
+              "coverage_lt": 0.26294820717131473,
+              "coverage_le": 0.26294820717131473,
+              "calibration_gap": 0.5370517928286853,
+              "pinball": 0.4130815449748043
+            },
+            "0.95": {
+              "coverage_lt": 0.26294820717131473,
+              "coverage_le": 0.26294820717131473,
+              "calibration_gap": 0.6870517928286852,
+              "pinball": 0.4737785981879068
+            }
+          },
+          "mean_pinball": 0.39284919390377,
+          "mean_calibration_gap": 0.48705179282868527
+        }
+      },
+      "intermittent": null,
+      "lumpy": {
+        "n": 27,
+        "series": 2,
+        "unique_target_dates": 9,
+        "zero_rate": 0.1111111111111111,
+        "wape_p50": 0.8104608028634079,
+        "bias_p50": -0.574049170297521,
+        "mae_p50": 0.8644915230543018,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.2222222222222222,
+            "coverage_le": 0.2222222222222222,
+            "calibration_gap": 0.2777777777777778,
+            "pinball": 0.4322457615271509
+          },
+          "0.8": {
+            "coverage_lt": 0.3333333333333333,
+            "coverage_le": 0.3333333333333333,
+            "calibration_gap": 0.46666666666666673,
+            "pinball": 0.5835121550927111
+          },
+          "0.95": {
+            "coverage_lt": 0.37037037037037035,
+            "coverage_le": 0.37037037037037035,
+            "calibration_gap": 0.5796296296296296,
+            "pinball": 0.5685995243047048
+          }
+        },
+        "mean_pinball": 0.5281191469748556,
+        "mean_calibration_gap": 0.441358024691358,
+        "point_baselines": {
+          "croston": {
+            "n": 27,
+            "wape": 0.598639594367442,
+            "bias": -0.13209382985900103,
+            "mae": 0.6385489006586047
+          },
+          "sba": {
+            "n": 27,
+            "wape": 0.5993672791682555,
+            "bias": -0.1754891433752701,
+            "mae": 0.6393250977794724
+          },
+          "tsb": {
+            "n": 27,
+            "wape": 0.5960882418646825,
+            "bias": -0.0870280864542314,
+            "mae": 0.6358274579889945
+          },
+          "seasonal": {
+            "n": 27,
+            "wape": 0.6114077739214806,
+            "bias": 0.0059003209037160565,
+            "mae": 0.6521682921829126
+          }
+        },
+        "uncalibrated": {
+          "n": 27,
+          "series": 2,
+          "unique_target_dates": 9,
+          "zero_rate": 0.1111111111111111,
+          "wape_p50": 0.8103782904303483,
+          "bias_p50": -0.5969591015082271,
+          "mae_p50": 0.8644035097923713,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.2222222222222222,
+              "coverage_le": 0.2222222222222222,
+              "calibration_gap": 0.2777777777777778,
+              "pinball": 0.43220175489618573
+            },
+            "0.8": {
+              "coverage_lt": 0.2222222222222222,
+              "coverage_le": 0.2222222222222222,
+              "calibration_gap": 0.5777777777777778,
+              "pinball": 0.6232286673788185
+            },
+            "0.95": {
+              "coverage_lt": 0.2222222222222222,
+              "coverage_le": 0.2222222222222222,
+              "calibration_gap": 0.7277777777777777,
+              "pinball": 0.7187421236201346
+            }
+          },
+          "mean_pinball": 0.5913908486317129,
+          "mean_calibration_gap": 0.5277777777777778
+        }
+      }
+    },
+    "direct/horizon": {
+      "all": {
+        "n": 7470,
+        "series": 687,
+        "unique_target_dates": 2490,
+        "zero_rate": 0.0008032128514056225,
+        "wape_p50": 0.25821926656149813,
+        "bias_p50": -0.061851424143424816,
+        "mae_p50": 0.4667965531929067,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.43775100401606426,
+            "coverage_le": 0.43775100401606426,
+            "calibration_gap": 0.06224899598393574,
+            "pinball": 0.23339827659645276
+          },
+          "0.8": {
+            "coverage_lt": 0.7452476572958501,
+            "coverage_le": 0.7452476572958501,
+            "calibration_gap": 0.05475234270414997,
+            "pinball": 0.18085265859703595
+          },
+          "0.95": {
+            "coverage_lt": 0.9381526104417671,
+            "coverage_le": 0.9381526104417671,
+            "calibration_gap": 0.011847389558232835,
+            "pinball": 0.08257167465771297
+          }
+        },
+        "mean_pinball": 0.16560753661706723,
+        "mean_calibration_gap": 0.04294957608210618,
+        "point_baselines": {
+          "croston": {
+            "n": 7470,
+            "wape": 0.2853537332350201,
+            "bias": -0.11539576357933881,
+            "mae": 0.5158489561549112
+          },
+          "sba": {
+            "n": 7470,
+            "wape": 0.2949875200326127,
+            "bias": -0.15962597546829527,
+            "mae": 0.5332644593866986
+          },
+          "tsb": {
+            "n": 7470,
+            "wape": 0.28518261400612516,
+            "bias": -0.11471604657459213,
+            "mae": 0.5155396149221796
+          },
+          "seasonal": {
+            "n": 7470,
+            "wape": 0.2840746288622099,
+            "bias": -0.038045582168288745,
+            "mae": 0.5135366518859361
+          }
+        },
+        "uncalibrated": {
+          "n": 7470,
+          "series": 687,
+          "unique_target_dates": 2490,
+          "zero_rate": 0.0008032128514056225,
+          "wape_p50": 0.2641344597135465,
+          "bias_p50": -0.13040508272996562,
+          "mae_p50": 0.47748975905478946,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.35475234270414996,
+              "coverage_le": 0.35475234270414996,
+              "calibration_gap": 0.14524765729585004,
+              "pinball": 0.23874487952739498
+            },
+            "0.8": {
+              "coverage_lt": 0.6334672021419009,
+              "coverage_le": 0.6334672021419009,
+              "calibration_gap": 0.16653279785809916,
+              "pinball": 0.1917388894378839
+            },
+            "0.95": {
+              "coverage_lt": 0.8610441767068273,
+              "coverage_le": 0.8610441767068273,
+              "calibration_gap": 0.08895582329317264,
+              "pinball": 0.08526267949206669
+            }
+          },
+          "mean_pinball": 0.17191548281911517,
+          "mean_calibration_gap": 0.13357875948237394
+        }
+      },
+      "intermittent_combined": {
+        "n": 27,
+        "series": 2,
+        "unique_target_dates": 9,
+        "zero_rate": 0.1111111111111111,
+        "wape_p50": 0.7680437964849632,
+        "bias_p50": -0.5425335633446229,
+        "mae_p50": 0.8192467162506274,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.3333333333333333,
+            "coverage_le": 0.3333333333333333,
+            "calibration_gap": 0.16666666666666669,
+            "pinball": 0.40962335812531364
+          },
+          "0.8": {
+            "coverage_lt": 0.4444444444444444,
+            "coverage_le": 0.4444444444444444,
+            "calibration_gap": 0.3555555555555556,
+            "pinball": 0.452459421267591
+          },
+          "0.95": {
+            "coverage_lt": 0.5555555555555556,
+            "coverage_le": 0.5555555555555556,
+            "calibration_gap": 0.3944444444444444,
+            "pinball": 0.33071301776138184
+          }
+        },
+        "mean_pinball": 0.3975985990514288,
+        "mean_calibration_gap": 0.3055555555555556,
+        "point_baselines": {
+          "croston": {
+            "n": 27,
+            "wape": 0.598639594367442,
+            "bias": -0.13209382985900103,
+            "mae": 0.6385489006586047
+          },
+          "sba": {
+            "n": 27,
+            "wape": 0.5993672791682555,
+            "bias": -0.1754891433752701,
+            "mae": 0.6393250977794724
+          },
+          "tsb": {
+            "n": 27,
+            "wape": 0.5960882418646825,
+            "bias": -0.0870280864542314,
+            "mae": 0.6358274579889945
+          },
+          "seasonal": {
+            "n": 27,
+            "wape": 0.6114077739214806,
+            "bias": 0.0059003209037160565,
+            "mae": 0.6521682921829126
+          }
+        },
+        "uncalibrated": {
+          "n": 27,
+          "series": 2,
+          "unique_target_dates": 9,
+          "zero_rate": 0.1111111111111111,
+          "wape_p50": 0.7653613252128313,
+          "bias_p50": -0.5666592865873176,
+          "mae_p50": 0.8163854135603533,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.2962962962962963,
+              "coverage_le": 0.2962962962962963,
+              "calibration_gap": 0.20370370370370372,
+              "pinball": 0.40819270678017666
+            },
+            "0.8": {
+              "coverage_lt": 0.4444444444444444,
+              "coverage_le": 0.4444444444444444,
+              "calibration_gap": 0.3555555555555556,
+              "pinball": 0.45994194295947677
+            },
+            "0.95": {
+              "coverage_lt": 0.5555555555555556,
+              "coverage_le": 0.5555555555555556,
+              "calibration_gap": 0.3944444444444444,
+              "pinball": 0.3550165500407946
+            }
+          },
+          "mean_pinball": 0.4077170665934826,
+          "mean_calibration_gap": 0.31790123456790126
+        }
+      },
+      "smooth": {
+        "n": 6690,
+        "series": 617,
+        "unique_target_dates": 2230,
+        "zero_rate": 0.0,
+        "wape_p50": 0.25023547313092276,
+        "bias_p50": -0.048369403165027955,
+        "mae_p50": 0.4586684933026334,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.4532137518684604,
+            "coverage_le": 0.4532137518684604,
+            "calibration_gap": 0.04678624813153959,
+            "pinball": 0.2293342466513166
+          },
+          "0.8": {
+            "coverage_lt": 0.7605381165919283,
+            "coverage_le": 0.7605381165919283,
+            "calibration_gap": 0.039461883408071774,
+            "pinball": 0.17606053582634187
+          },
+          "0.95": {
+            "coverage_lt": 0.9476831091180867,
+            "coverage_le": 0.9476831091180867,
+            "calibration_gap": 0.002316890881913225,
+            "pinball": 0.07909012758595493
+          }
+        },
+        "mean_pinball": 0.16149497002120447,
+        "mean_calibration_gap": 0.029521674140508197,
+        "point_baselines": {
+          "croston": {
+            "n": 6690,
+            "wape": 0.278257987420988,
+            "bias": -0.11005849888923777,
+            "mae": 0.510032291756784
+          },
+          "sba": {
+            "n": 6690,
+            "wape": 0.28745298331712443,
+            "bias": -0.15455557395923789,
+            "mae": 0.5268862368063663
+          },
+          "tsb": {
+            "n": 6690,
+            "wape": 0.27806361647768946,
+            "bias": -0.10956340406585353,
+            "mae": 0.5096760200156552
+          },
+          "seasonal": {
+            "n": 6690,
+            "wape": 0.2796682448811636,
+            "bias": -0.03653064239917713,
+            "mae": 0.5126172196901994
+          }
+        },
+        "uncalibrated": {
+          "n": 6690,
+          "series": 617,
+          "unique_target_dates": 2230,
+          "zero_rate": 0.0,
+          "wape_p50": 0.2552940323338543,
+          "bias_p50": -0.11941863473014756,
+          "mae_p50": 0.46794056691737956,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.364424514200299,
+              "coverage_le": 0.364424514200299,
+              "calibration_gap": 0.13557548579970102,
+              "pinball": 0.2339702834586898
+            },
+            "0.8": {
+              "coverage_lt": 0.6455904334828102,
+              "coverage_le": 0.6455904334828102,
+              "calibration_gap": 0.15440956651718984,
+              "pinball": 0.18542168296900494
+            },
+            "0.95": {
+              "coverage_lt": 0.8710014947683109,
+              "coverage_le": 0.8710014947683109,
+              "calibration_gap": 0.07899850523168905,
+              "pinball": 0.07974215738341814
+            }
+          },
+          "mean_pinball": 0.16637804127037095,
+          "mean_calibration_gap": 0.12299451918285997
+        }
+      },
+      "erratic": {
+        "n": 753,
+        "series": 68,
+        "unique_target_dates": 251,
+        "zero_rate": 0.00398406374501992,
+        "wape_p50": 0.3268414766289807,
+        "bias_p50": -0.18676229985137197,
+        "mae_p50": 0.5263723384032253,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.3041168658698539,
+            "coverage_le": 0.3041168658698539,
+            "calibration_gap": 0.19588313413014607,
+            "pinball": 0.26318616920161236
+          },
+          "0.8": {
+            "coverage_lt": 0.6201859229747676,
+            "coverage_le": 0.6201859229747676,
+            "calibration_gap": 0.17981407702523244,
+            "pinball": 0.21368920407358247
+          },
+          "0.95": {
+            "coverage_lt": 0.8671978751660027,
+            "coverage_le": 0.8671978751660027,
+            "calibration_gap": 0.08280212483399729,
+            "pinball": 0.10460584948674773
+          }
+        },
+        "mean_pinball": 0.19382707425398085,
+        "mean_calibration_gap": 0.1528331119964586,
+        "point_baselines": {
+          "croston": {
+            "n": 753,
+            "wape": 0.349663806343831,
+            "bias": -0.16896816123898528,
+            "mae": 0.5631272912437177
+          },
+          "sba": {
+            "n": 753,
+            "wape": 0.3639460355951613,
+            "bias": -0.21051975366819678,
+            "mae": 0.5861285653970824
+          },
+          "tsb": {
+            "n": 753,
+            "wape": 0.34978432975060136,
+            "bias": -0.16747571010924586,
+            "mae": 0.5633213920295433
+          },
+          "seasonal": {
+            "n": 753,
+            "wape": 0.32085700665508093,
+            "bias": -0.054407899933035124,
+            "mae": 0.5167344568015539
+          }
+        },
+        "uncalibrated": {
+          "n": 753,
+          "series": 68,
+          "unique_target_dates": 251,
+          "zero_rate": 0.00398406374501992,
+          "wape_p50": 0.341622901505887,
+          "bias_p50": -0.23113651898332024,
+          "mae_p50": 0.5501775581618575,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.27091633466135456,
+              "coverage_le": 0.27091633466135456,
+              "calibration_gap": 0.22908366533864544,
+              "pinball": 0.27508877908092855
+            },
+            "0.8": {
+              "coverage_lt": 0.5325365205843293,
+              "coverage_le": 0.5325365205843293,
+              "calibration_gap": 0.2674634794156707,
+              "pinball": 0.23824702865663452
+            },
+            "0.95": {
+              "coverage_lt": 0.7835325365205843,
+              "coverage_le": 0.7835325365205843,
+              "calibration_gap": 0.16646746347941566,
+              "pinball": 0.12463709968070154
+            }
+          },
+          "mean_pinball": 0.2126576358060882,
+          "mean_calibration_gap": 0.22100486941124395
+        }
+      },
+      "intermittent": null,
+      "lumpy": {
+        "n": 27,
+        "series": 2,
+        "unique_target_dates": 9,
+        "zero_rate": 0.1111111111111111,
+        "wape_p50": 0.7680437964849632,
+        "bias_p50": -0.5425335633446229,
+        "mae_p50": 0.8192467162506274,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.3333333333333333,
+            "coverage_le": 0.3333333333333333,
+            "calibration_gap": 0.16666666666666669,
+            "pinball": 0.40962335812531364
+          },
+          "0.8": {
+            "coverage_lt": 0.4444444444444444,
+            "coverage_le": 0.4444444444444444,
+            "calibration_gap": 0.3555555555555556,
+            "pinball": 0.452459421267591
+          },
+          "0.95": {
+            "coverage_lt": 0.5555555555555556,
+            "coverage_le": 0.5555555555555556,
+            "calibration_gap": 0.3944444444444444,
+            "pinball": 0.33071301776138184
+          }
+        },
+        "mean_pinball": 0.3975985990514288,
+        "mean_calibration_gap": 0.3055555555555556,
+        "point_baselines": {
+          "croston": {
+            "n": 27,
+            "wape": 0.598639594367442,
+            "bias": -0.13209382985900103,
+            "mae": 0.6385489006586047
+          },
+          "sba": {
+            "n": 27,
+            "wape": 0.5993672791682555,
+            "bias": -0.1754891433752701,
+            "mae": 0.6393250977794724
+          },
+          "tsb": {
+            "n": 27,
+            "wape": 0.5960882418646825,
+            "bias": -0.0870280864542314,
+            "mae": 0.6358274579889945
+          },
+          "seasonal": {
+            "n": 27,
+            "wape": 0.6114077739214806,
+            "bias": 0.0059003209037160565,
+            "mae": 0.6521682921829126
+          }
+        },
+        "uncalibrated": {
+          "n": 27,
+          "series": 2,
+          "unique_target_dates": 9,
+          "zero_rate": 0.1111111111111111,
+          "wape_p50": 0.7653613252128313,
+          "bias_p50": -0.5666592865873176,
+          "mae_p50": 0.8163854135603533,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.2962962962962963,
+              "coverage_le": 0.2962962962962963,
+              "calibration_gap": 0.20370370370370372,
+              "pinball": 0.40819270678017666
+            },
+            "0.8": {
+              "coverage_lt": 0.4444444444444444,
+              "coverage_le": 0.4444444444444444,
+              "calibration_gap": 0.3555555555555556,
+              "pinball": 0.45994194295947677
+            },
+            "0.95": {
+              "coverage_lt": 0.5555555555555556,
+              "coverage_le": 0.5555555555555556,
+              "calibration_gap": 0.3944444444444444,
+              "pinball": 0.3550165500407946
+            }
+          },
+          "mean_pinball": 0.4077170665934826,
+          "mean_calibration_gap": 0.31790123456790126
+        }
+      }
+    },
+    "hurdle/horizon": {
+      "all": {
+        "n": 7470,
+        "series": 687,
+        "unique_target_dates": 2490,
+        "zero_rate": 0.0008032128514056225,
+        "wape_p50": 0.2673761705160965,
+        "bias_p50": -0.06908413918618772,
+        "mae_p50": 0.4833499702203966,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.4254350736278447,
+            "coverage_le": 0.4254350736278447,
+            "calibration_gap": 0.07456492637215528,
+            "pinball": 0.24167498511019816
+          },
+          "0.8": {
+            "coverage_lt": 0.7544846050870148,
+            "coverage_le": 0.7544846050870148,
+            "calibration_gap": 0.045515394912985285,
+            "pinball": 0.17924024177133943
+          },
+          "0.95": {
+            "coverage_lt": 0.9358768406961178,
+            "coverage_le": 0.9358768406961178,
+            "calibration_gap": 0.014123159303882193,
+            "pinball": 0.08360452074310137
+          }
+        },
+        "mean_pinball": 0.168173249208213,
+        "mean_calibration_gap": 0.044734493529674256,
+        "point_baselines": {
+          "croston": {
+            "n": 7470,
+            "wape": 0.2853537332350201,
+            "bias": -0.11539576357933881,
+            "mae": 0.5158489561549112
+          },
+          "sba": {
+            "n": 7470,
+            "wape": 0.2949875200326127,
+            "bias": -0.15962597546829527,
+            "mae": 0.5332644593866986
+          },
+          "tsb": {
+            "n": 7470,
+            "wape": 0.28518261400612516,
+            "bias": -0.11471604657459213,
+            "mae": 0.5155396149221796
+          },
+          "seasonal": {
+            "n": 7470,
+            "wape": 0.2840746288622099,
+            "bias": -0.038045582168288745,
+            "mae": 0.5135366518859361
+          }
+        },
+        "uncalibrated": {
+          "n": 7470,
+          "series": 687,
+          "unique_target_dates": 2490,
+          "zero_rate": 0.0008032128514056225,
+          "wape_p50": 0.2712543622434044,
+          "bias_p50": -0.1307216260987206,
+          "mae_p50": 0.490360781439231,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.3539491298527443,
+              "coverage_le": 0.3539491298527443,
+              "calibration_gap": 0.1460508701472557,
+              "pinball": 0.24518039071961537
+            },
+            "0.8": {
+              "coverage_lt": 0.6461847389558233,
+              "coverage_le": 0.6461847389558233,
+              "calibration_gap": 0.15381526104417675,
+              "pinball": 0.18697865890628845
+            },
+            "0.95": {
+              "coverage_lt": 0.8586345381526105,
+              "coverage_le": 0.8586345381526105,
+              "calibration_gap": 0.09136546184738947,
+              "pinball": 0.08606675394782083
+            }
+          },
+          "mean_pinball": 0.17274193452457487,
+          "mean_calibration_gap": 0.13041053101294064
+        }
+      },
+      "intermittent_combined": {
+        "n": 27,
+        "series": 2,
+        "unique_target_dates": 9,
+        "zero_rate": 0.1111111111111111,
+        "wape_p50": 0.7739253904337847,
+        "bias_p50": -0.5497248941296712,
+        "mae_p50": 0.8255204164627037,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.25925925925925924,
+            "coverage_le": 0.25925925925925924,
+            "calibration_gap": 0.24074074074074076,
+            "pinball": 0.4127602082313519
+          },
+          "0.8": {
+            "coverage_lt": 0.4444444444444444,
+            "coverage_le": 0.4444444444444444,
+            "calibration_gap": 0.3555555555555556,
+            "pinball": 0.4488461674412409
+          },
+          "0.95": {
+            "coverage_lt": 0.5555555555555556,
+            "coverage_le": 0.5555555555555556,
+            "calibration_gap": 0.3944444444444444,
+            "pinball": 0.34634278254718653
+          }
+        },
+        "mean_pinball": 0.40264971940659305,
+        "mean_calibration_gap": 0.3302469135802469,
+        "point_baselines": {
+          "croston": {
+            "n": 27,
+            "wape": 0.598639594367442,
+            "bias": -0.13209382985900103,
+            "mae": 0.6385489006586047
+          },
+          "sba": {
+            "n": 27,
+            "wape": 0.5993672791682555,
+            "bias": -0.1754891433752701,
+            "mae": 0.6393250977794724
+          },
+          "tsb": {
+            "n": 27,
+            "wape": 0.5960882418646825,
+            "bias": -0.0870280864542314,
+            "mae": 0.6358274579889945
+          },
+          "seasonal": {
+            "n": 27,
+            "wape": 0.6114077739214806,
+            "bias": 0.0059003209037160565,
+            "mae": 0.6521682921829126
+          }
+        },
+        "uncalibrated": {
+          "n": 27,
+          "series": 2,
+          "unique_target_dates": 9,
+          "zero_rate": 0.1111111111111111,
+          "wape_p50": 0.7723972226225532,
+          "bias_p50": -0.5714166459819777,
+          "mae_p50": 0.8238903707973899,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.25925925925925924,
+              "coverage_le": 0.25925925925925924,
+              "calibration_gap": 0.24074074074074076,
+              "pinball": 0.41194518539869507
+            },
+            "0.8": {
+              "coverage_lt": 0.4444444444444444,
+              "coverage_le": 0.4444444444444444,
+              "calibration_gap": 0.3555555555555556,
+              "pinball": 0.45575969824451523
+            },
+            "0.95": {
+              "coverage_lt": 0.5555555555555556,
+              "coverage_le": 0.5555555555555556,
+              "calibration_gap": 0.3944444444444444,
+              "pinball": 0.369442154846793
+            }
+          },
+          "mean_pinball": 0.41238234616333447,
+          "mean_calibration_gap": 0.3302469135802469
+        }
+      },
+      "smooth": {
+        "n": 6690,
+        "series": 617,
+        "unique_target_dates": 2230,
+        "zero_rate": 0.0,
+        "wape_p50": 0.25870772987083684,
+        "bias_p50": -0.05358766505106869,
+        "mae_p50": 0.4741976953983584,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.4420029895366218,
+            "coverage_le": 0.4420029895366218,
+            "calibration_gap": 0.057997010463378185,
+            "pinball": 0.2370988476991791
+          },
+          "0.8": {
+            "coverage_lt": 0.7681614349775785,
+            "coverage_le": 0.7681614349775785,
+            "calibration_gap": 0.03183856502242155,
+            "pinball": 0.17525951970550444
+          },
+          "0.95": {
+            "coverage_lt": 0.9458893871449925,
+            "coverage_le": 0.9458893871449925,
+            "calibration_gap": 0.004110612855007467,
+            "pinball": 0.08013779188419104
+          }
+        },
+        "mean_pinball": 0.16416538642962486,
+        "mean_calibration_gap": 0.0313153961136024,
+        "point_baselines": {
+          "croston": {
+            "n": 6690,
+            "wape": 0.278257987420988,
+            "bias": -0.11005849888923777,
+            "mae": 0.510032291756784
+          },
+          "sba": {
+            "n": 6690,
+            "wape": 0.28745298331712443,
+            "bias": -0.15455557395923789,
+            "mae": 0.5268862368063663
+          },
+          "tsb": {
+            "n": 6690,
+            "wape": 0.27806361647768946,
+            "bias": -0.10956340406585353,
+            "mae": 0.5096760200156552
+          },
+          "seasonal": {
+            "n": 6690,
+            "wape": 0.2796682448811636,
+            "bias": -0.03653064239917713,
+            "mae": 0.5126172196901994
+          }
+        },
+        "uncalibrated": {
+          "n": 6690,
+          "series": 617,
+          "unique_target_dates": 2230,
+          "zero_rate": 0.0,
+          "wape_p50": 0.2614620276727192,
+          "bias_p50": -0.11746895411767971,
+          "mae_p50": 0.4792461787612075,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.36651718983557546,
+              "coverage_le": 0.36651718983557546,
+              "calibration_gap": 0.13348281016442454,
+              "pinball": 0.23962308938060392
+            },
+            "0.8": {
+              "coverage_lt": 0.6582959641255606,
+              "coverage_le": 0.6582959641255606,
+              "calibration_gap": 0.14170403587443947,
+              "pinball": 0.18143248575255408
+            },
+            "0.95": {
+              "coverage_lt": 0.8708520179372198,
+              "coverage_le": 0.8708520179372198,
+              "calibration_gap": 0.07914798206278018,
+              "pinball": 0.08028363132873909
+            }
+          },
+          "mean_pinball": 0.16711306882063237,
+          "mean_calibration_gap": 0.11811160936721472
+        }
+      },
+      "erratic": {
+        "n": 753,
+        "series": 68,
+        "unique_target_dates": 251,
+        "zero_rate": 0.00398406374501992,
+        "wape_p50": 0.34299913010700345,
+        "bias_p50": -0.21436559551942272,
+        "mae_p50": 0.5523939496505343,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.28419654714475434,
+            "coverage_le": 0.28419654714475434,
+            "calibration_gap": 0.21580345285524566,
+            "pinball": 0.2761969748252674
+          },
+          "0.8": {
+            "coverage_lt": 0.6440903054448871,
+            "coverage_le": 0.6440903054448871,
+            "calibration_gap": 0.15590969455511294,
+            "pinball": 0.20493967155533613
+          },
+          "0.95": {
+            "coverage_lt": 0.8605577689243028,
+            "coverage_le": 0.8605577689243028,
+            "calibration_gap": 0.08944223107569715,
+            "pinball": 0.10498364822968724
+          }
+        },
+        "mean_pinball": 0.19537343153676356,
+        "mean_calibration_gap": 0.15371845949535193,
+        "point_baselines": {
+          "croston": {
+            "n": 753,
+            "wape": 0.349663806343831,
+            "bias": -0.16896816123898528,
+            "mae": 0.5631272912437177
+          },
+          "sba": {
+            "n": 753,
+            "wape": 0.3639460355951613,
+            "bias": -0.21051975366819678,
+            "mae": 0.5861285653970824
+          },
+          "tsb": {
+            "n": 753,
+            "wape": 0.34978432975060136,
+            "bias": -0.16747571010924586,
+            "mae": 0.5633213920295433
+          },
+          "seasonal": {
+            "n": 753,
+            "wape": 0.32085700665508093,
+            "bias": -0.054407899933035124,
+            "mae": 0.5167344568015539
+          }
+        },
+        "uncalibrated": {
+          "n": 753,
+          "series": 68,
+          "unique_target_dates": 251,
+          "zero_rate": 0.00398406374501992,
+          "wape_p50": 0.35837022348364156,
+          "bias_p50": -0.25426303363421815,
+          "mae_p50": 0.5771488199562388,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.2456839309428951,
+              "coverage_le": 0.2456839309428951,
+              "calibration_gap": 0.2543160690571049,
+              "pinball": 0.28857440997811945
+            },
+            "0.8": {
+              "coverage_lt": 0.545816733067729,
+              "coverage_le": 0.545816733067729,
+              "calibration_gap": 0.254183266932271,
+              "pinball": 0.22661585722813452
+            },
+            "0.95": {
+              "coverage_lt": 0.7609561752988048,
+              "coverage_le": 0.7609561752988048,
+              "calibration_gap": 0.18904382470119518,
+              "pinball": 0.12728581702535638
+            }
+          },
+          "mean_pinball": 0.2141586947438701,
+          "mean_calibration_gap": 0.23251438689685702
+        }
+      },
+      "intermittent": null,
+      "lumpy": {
+        "n": 27,
+        "series": 2,
+        "unique_target_dates": 9,
+        "zero_rate": 0.1111111111111111,
+        "wape_p50": 0.7739253904337847,
+        "bias_p50": -0.5497248941296712,
+        "mae_p50": 0.8255204164627037,
+        "quantiles": {
+          "0.5": {
+            "coverage_lt": 0.25925925925925924,
+            "coverage_le": 0.25925925925925924,
+            "calibration_gap": 0.24074074074074076,
+            "pinball": 0.4127602082313519
+          },
+          "0.8": {
+            "coverage_lt": 0.4444444444444444,
+            "coverage_le": 0.4444444444444444,
+            "calibration_gap": 0.3555555555555556,
+            "pinball": 0.4488461674412409
+          },
+          "0.95": {
+            "coverage_lt": 0.5555555555555556,
+            "coverage_le": 0.5555555555555556,
+            "calibration_gap": 0.3944444444444444,
+            "pinball": 0.34634278254718653
+          }
+        },
+        "mean_pinball": 0.40264971940659305,
+        "mean_calibration_gap": 0.3302469135802469,
+        "point_baselines": {
+          "croston": {
+            "n": 27,
+            "wape": 0.598639594367442,
+            "bias": -0.13209382985900103,
+            "mae": 0.6385489006586047
+          },
+          "sba": {
+            "n": 27,
+            "wape": 0.5993672791682555,
+            "bias": -0.1754891433752701,
+            "mae": 0.6393250977794724
+          },
+          "tsb": {
+            "n": 27,
+            "wape": 0.5960882418646825,
+            "bias": -0.0870280864542314,
+            "mae": 0.6358274579889945
+          },
+          "seasonal": {
+            "n": 27,
+            "wape": 0.6114077739214806,
+            "bias": 0.0059003209037160565,
+            "mae": 0.6521682921829126
+          }
+        },
+        "uncalibrated": {
+          "n": 27,
+          "series": 2,
+          "unique_target_dates": 9,
+          "zero_rate": 0.1111111111111111,
+          "wape_p50": 0.7723972226225532,
+          "bias_p50": -0.5714166459819777,
+          "mae_p50": 0.8238903707973899,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.25925925925925924,
+              "coverage_le": 0.25925925925925924,
+              "calibration_gap": 0.24074074074074076,
+              "pinball": 0.41194518539869507
+            },
+            "0.8": {
+              "coverage_lt": 0.4444444444444444,
+              "coverage_le": 0.4444444444444444,
+              "calibration_gap": 0.3555555555555556,
+              "pinball": 0.45575969824451523
+            },
+            "0.95": {
+              "coverage_lt": 0.5555555555555556,
+              "coverage_le": 0.5555555555555556,
+              "calibration_gap": 0.3944444444444444,
+              "pinball": 0.369442154846793
+            }
+          },
+          "mean_pinball": 0.41238234616333447,
+          "mean_calibration_gap": 0.3302469135802469
+        }
+      }
+    }
+  },
+  "by_horizon": {
+    "residual/horizon": {
+      "1": {
+        "all": {
+          "n": 2490,
+          "series": 687,
+          "unique_target_dates": 2490,
+          "zero_rate": 0.0008032128514056225,
+          "wape_p50": 0.2578647081179413,
+          "bias_p50": -0.05368473028569751,
+          "mae_p50": 0.46615559924101274,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.4469879518072289,
+              "coverage_le": 0.4469879518072289,
+              "calibration_gap": 0.05301204819277111,
+              "pinball": 0.23307779962050656
+            },
+            "0.8": {
+              "coverage_lt": 0.7329317269076305,
+              "coverage_le": 0.7329317269076305,
+              "calibration_gap": 0.06706827309236951,
+              "pinball": 0.21579433968679107
+            },
+            "0.95": {
+              "coverage_lt": 0.9176706827309237,
+              "coverage_le": 0.9176706827309237,
+              "calibration_gap": 0.032329317269076285,
+              "pinball": 0.11888822151350362
+            }
+          },
+          "mean_pinball": 0.18925345360693377,
+          "mean_calibration_gap": 0.050803212851405634,
+          "point_baselines": {
+            "croston": {
+              "n": 2490,
+              "wape": 0.2600067123769989,
+              "bias": -0.07987788823306498,
+              "mae": 0.4700278130319015
+            },
+            "sba": {
+              "n": 2490,
+              "wape": 0.26802550638419403,
+              "bias": -0.12588399406534465,
+              "mae": 0.48452380883100327
+            },
+            "tsb": {
+              "n": 2490,
+              "wape": 0.25992986384667705,
+              "bias": -0.07934270524903146,
+              "mae": 0.46988888990060357
+            },
+            "seasonal": {
+              "n": 2490,
+              "wape": 0.2673844864872743,
+              "bias": -0.014566524183443667,
+              "mae": 0.4833650034390015
+            }
+          }
+        },
+        "intermittent_combined": {
+          "n": 9,
+          "series": 2,
+          "unique_target_dates": 9,
+          "zero_rate": 0.1111111111111111,
+          "wape_p50": 0.7993909810432982,
+          "bias_p50": -0.5844105506405122,
+          "mae_p50": 0.8526837131128514,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.2222222222222222,
+              "coverage_le": 0.2222222222222222,
+              "calibration_gap": 0.2777777777777778,
+              "pinball": 0.42634185655642565
+            },
+            "0.8": {
+              "coverage_lt": 0.3333333333333333,
+              "coverage_le": 0.3333333333333333,
+              "calibration_gap": 0.46666666666666673,
+              "pinball": 0.5834229977356329
+            },
+            "0.95": {
+              "coverage_lt": 0.3333333333333333,
+              "coverage_le": 0.3333333333333333,
+              "calibration_gap": 0.6166666666666667,
+              "pinball": 0.5736690059497025
+            }
+          },
+          "mean_pinball": 0.5278112867472536,
+          "mean_calibration_gap": 0.4537037037037037,
+          "point_baselines": {
+            "croston": {
+              "n": 9,
+              "wape": 0.5866850507711462,
+              "bias": -0.06813463842321534,
+              "mae": 0.6257973874892225
+            },
+            "sba": {
+              "n": 9,
+              "wape": 0.5844341467651065,
+              "bias": -0.11472790650205454,
+              "mae": 0.6233964232161137
+            },
+            "tsb": {
+              "n": 9,
+              "wape": 0.5860489235503112,
+              "bias": -0.03408677397344159,
+              "mae": 0.6251188517869987
+            },
+            "seasonal": {
+              "n": 9,
+              "wape": 0.6127728283319052,
+              "bias": 0.002852191916423522,
+              "mae": 0.6536243502206989
+            }
+          }
+        },
+        "smooth": {
+          "n": 2230,
+          "series": 617,
+          "unique_target_dates": 2230,
+          "zero_rate": 0.0,
+          "wape_p50": 0.2487406452882708,
+          "bias_p50": -0.037964945476402834,
+          "mae_p50": 0.45592855229523954,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.4618834080717489,
+              "coverage_le": 0.4618834080717489,
+              "calibration_gap": 0.03811659192825112,
+              "pinball": 0.2279642761476197
+            },
+            "0.8": {
+              "coverage_lt": 0.7623318385650224,
+              "coverage_le": 0.7623318385650224,
+              "calibration_gap": 0.03766816143497764,
+              "pinball": 0.2075432627488141
+            },
+            "0.95": {
+              "coverage_lt": 0.9363228699551569,
+              "coverage_le": 0.9363228699551569,
+              "calibration_gap": 0.013677130044843056,
+              "pinball": 0.11308201622469342
+            }
+          },
+          "mean_pinball": 0.18286318504037571,
+          "mean_calibration_gap": 0.029820627802690607,
+          "point_baselines": {
+            "croston": {
+              "n": 2230,
+              "wape": 0.25365636549541143,
+              "bias": -0.076973709797538,
+              "mae": 0.4649388095249444
+            },
+            "sba": {
+              "n": 2230,
+              "wape": 0.26148478078959086,
+              "bias": -0.12312502437902001,
+              "mae": 0.4792878840306598
+            },
+            "tsb": {
+              "n": 2230,
+              "wape": 0.2535650322533602,
+              "bias": -0.07656363264912547,
+              "mae": 0.46477140048418786
+            },
+            "seasonal": {
+              "n": 2230,
+              "wape": 0.26366217888706,
+              "bias": -0.015030321321204063,
+              "mae": 0.48327894050315146
+            }
+          }
+        },
+        "erratic": {
+          "n": 251,
+          "series": 68,
+          "unique_target_dates": 251,
+          "zero_rate": 0.00398406374501992,
+          "wape_p50": 0.3372641313351081,
+          "bias_p50": -0.20003478285068105,
+          "mae_p50": 0.5431578369471,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.32270916334661354,
+              "coverage_le": 0.32270916334661354,
+              "calibration_gap": 0.17729083665338646,
+              "pinball": 0.27157891847355015
+            },
+            "0.8": {
+              "coverage_lt": 0.4860557768924303,
+              "coverage_le": 0.4860557768924303,
+              "calibration_gap": 0.31394422310756975,
+              "pinball": 0.27591881637702687
+            },
+            "0.95": {
+              "coverage_lt": 0.7729083665338645,
+              "coverage_le": 0.7729083665338645,
+              "calibration_gap": 0.17709163346613543,
+              "pinball": 0.15416635192832814
+            }
+          },
+          "mean_pinball": 0.2338880289263017,
+          "mean_calibration_gap": 0.22277556440903057,
+          "point_baselines": {
+            "croston": {
+              "n": 251,
+              "wape": 0.3164614607029294,
+              "bias": -0.10952303207550493,
+              "mae": 0.5096555088502225
+            },
+            "sba": {
+              "n": 251,
+              "wape": 0.32664920501367206,
+              "bias": -0.1540468824664766,
+              "mae": 0.5260626884138713
+            },
+            "tsb": {
+              "n": 251,
+              "wape": 0.31654435980090895,
+              "bias": -0.10851869906791521,
+              "mae": 0.5097890163612798
+            },
+            "seasonal": {
+              "n": 251,
+              "wape": 0.2968208823398004,
+              "bias": -0.010290408290515678,
+              "mae": 0.4780247095183261
+            }
+          }
+        },
+        "intermittent": null,
+        "lumpy": {
+          "n": 9,
+          "series": 2,
+          "unique_target_dates": 9,
+          "zero_rate": 0.1111111111111111,
+          "wape_p50": 0.7993909810432982,
+          "bias_p50": -0.5844105506405122,
+          "mae_p50": 0.8526837131128514,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.2222222222222222,
+              "coverage_le": 0.2222222222222222,
+              "calibration_gap": 0.2777777777777778,
+              "pinball": 0.42634185655642565
+            },
+            "0.8": {
+              "coverage_lt": 0.3333333333333333,
+              "coverage_le": 0.3333333333333333,
+              "calibration_gap": 0.46666666666666673,
+              "pinball": 0.5834229977356329
+            },
+            "0.95": {
+              "coverage_lt": 0.3333333333333333,
+              "coverage_le": 0.3333333333333333,
+              "calibration_gap": 0.6166666666666667,
+              "pinball": 0.5736690059497025
+            }
+          },
+          "mean_pinball": 0.5278112867472536,
+          "mean_calibration_gap": 0.4537037037037037,
+          "point_baselines": {
+            "croston": {
+              "n": 9,
+              "wape": 0.5866850507711462,
+              "bias": -0.06813463842321534,
+              "mae": 0.6257973874892225
+            },
+            "sba": {
+              "n": 9,
+              "wape": 0.5844341467651065,
+              "bias": -0.11472790650205454,
+              "mae": 0.6233964232161137
+            },
+            "tsb": {
+              "n": 9,
+              "wape": 0.5860489235503112,
+              "bias": -0.03408677397344159,
+              "mae": 0.6251188517869987
+            },
+            "seasonal": {
+              "n": 9,
+              "wape": 0.6127728283319052,
+              "bias": 0.002852191916423522,
+              "mae": 0.6536243502206989
+            }
+          }
+        }
+      },
+      "7": {
+        "all": {
+          "n": 2490,
+          "series": 687,
+          "unique_target_dates": 2490,
+          "zero_rate": 0.0008032128514056225,
+          "wape_p50": 0.26757092453547915,
+          "bias_p50": -0.05618010479628881,
+          "mae_p50": 0.48370203730732947,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.44497991967871486,
+              "coverage_le": 0.44497991967871486,
+              "calibration_gap": 0.055020080321285136,
+              "pinball": 0.24185101865366518
+            },
+            "0.8": {
+              "coverage_lt": 0.734136546184739,
+              "coverage_le": 0.734136546184739,
+              "calibration_gap": 0.06586345381526104,
+              "pinball": 0.22072674052295724
+            },
+            "0.95": {
+              "coverage_lt": 0.9208835341365462,
+              "coverage_le": 0.9208835341365462,
+              "calibration_gap": 0.029116465863453733,
+              "pinball": 0.11990606614298498
+            }
+          },
+          "mean_pinball": 0.1941612751065358,
+          "mean_calibration_gap": 0.04999999999999997,
+          "point_baselines": {
+            "croston": {
+              "n": 2490,
+              "wape": 0.2809423528827606,
+              "bias": -0.1120777337552372,
+              "mae": 0.5078742718074626
+            },
+            "sba": {
+              "n": 2490,
+              "wape": 0.29061638414737845,
+              "bias": -0.15647384723315866,
+              "mae": 0.5253625270795708
+            },
+            "tsb": {
+              "n": 2490,
+              "wape": 0.2807724895126523,
+              "bias": -0.11135435527058146,
+              "mae": 0.5075672008567309
+            },
+            "seasonal": {
+              "n": 2490,
+              "wape": 0.27606626302920917,
+              "bias": -0.0234408618954055,
+              "mae": 0.49905950764595636
+            }
+          }
+        },
+        "intermittent_combined": {
+          "n": 9,
+          "series": 2,
+          "unique_target_dates": 9,
+          "zero_rate": 0.1111111111111111,
+          "wape_p50": 0.8209708326080808,
+          "bias_p50": -0.5884250775718167,
+          "mae_p50": 0.8757022214486194,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.2222222222222222,
+              "coverage_le": 0.2222222222222222,
+              "calibration_gap": 0.2777777777777778,
+              "pinball": 0.4378511107243097
+            },
+            "0.8": {
+              "coverage_lt": 0.3333333333333333,
+              "coverage_le": 0.3333333333333333,
+              "calibration_gap": 0.46666666666666673,
+              "pinball": 0.5923041193064164
+            },
+            "0.95": {
+              "coverage_lt": 0.3333333333333333,
+              "coverage_le": 0.3333333333333333,
+              "calibration_gap": 0.6166666666666667,
+              "pinball": 0.580245684741737
+            }
+          },
+          "mean_pinball": 0.5368003049241544,
+          "mean_calibration_gap": 0.4537037037037037,
+          "point_baselines": {
+            "croston": {
+              "n": 9,
+              "wape": 0.5877652080972753,
+              "bias": -0.14415753204427556,
+              "mae": 0.6269495553037603
+            },
+            "sba": {
+              "n": 9,
+              "wape": 0.5899229835086836,
+              "bias": -0.1869496660814908,
+              "mae": 0.6292511824092624
+            },
+            "tsb": {
+              "n": 9,
+              "wape": 0.5850072589498795,
+              "bias": -0.0968749226150874,
+              "mae": 0.6240077428798715
+            },
+            "seasonal": {
+              "n": 9,
+              "wape": 0.6293402877745932,
+              "bias": -0.0033978101315195602,
+              "mae": 0.671296306959566
+            }
+          }
+        },
+        "smooth": {
+          "n": 2230,
+          "series": 617,
+          "unique_target_dates": 2230,
+          "zero_rate": 0.0,
+          "wape_p50": 0.25857491033101176,
+          "bias_p50": -0.04028105163940634,
+          "mae_p50": 0.4739542441504178,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.4609865470852018,
+              "coverage_le": 0.4609865470852018,
+              "calibration_gap": 0.039013452914798186,
+              "pinball": 0.23697712207520927
+            },
+            "0.8": {
+              "coverage_lt": 0.7650224215246637,
+              "coverage_le": 0.7650224215246637,
+              "calibration_gap": 0.034977578475336335,
+              "pinball": 0.21355517332016472
+            },
+            "0.95": {
+              "coverage_lt": 0.9372197309417041,
+              "coverage_le": 0.9372197309417041,
+              "calibration_gap": 0.012780269058295879,
+              "pinball": 0.11485903525198517
+            }
+          },
+          "mean_pinball": 0.18846377688245305,
+          "mean_calibration_gap": 0.028923766816143465,
+          "point_baselines": {
+            "croston": {
+              "n": 2230,
+              "wape": 0.2743956218375231,
+              "bias": -0.10691176964386938,
+              "mae": 0.5029527782865857
+            },
+            "sba": {
+              "n": 2230,
+              "wape": 0.2836256574589496,
+              "bias": -0.1515661813011171,
+              "mae": 0.5198709493142175
+            },
+            "tsb": {
+              "n": 2230,
+              "wape": 0.27421611683733527,
+              "bias": -0.10635873971917925,
+              "mae": 0.5026237550392167
+            },
+            "seasonal": {
+              "n": 2230,
+              "wape": 0.2721156237198419,
+              "bias": -0.02366339341377408,
+              "mae": 0.4987736613600956
+            }
+          }
+        },
+        "erratic": {
+          "n": 251,
+          "series": 68,
+          "unique_target_dates": 251,
+          "zero_rate": 0.00398406374501992,
+          "wape_p50": 0.34539357062368065,
+          "bias_p50": -0.20430679167996862,
+          "mae_p50": 0.5562501531744265,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.3107569721115538,
+              "coverage_le": 0.3107569721115538,
+              "calibration_gap": 0.1892430278884462,
+              "pinball": 0.27812507658721347
+            },
+            "0.8": {
+              "coverage_lt": 0.47410358565737054,
+              "coverage_le": 0.47410358565737054,
+              "calibration_gap": 0.3258964143426295,
+              "pinball": 0.27111876623282416
+            },
+            "0.95": {
+              "coverage_lt": 0.796812749003984,
+              "coverage_le": 0.796812749003984,
+              "calibration_gap": 0.15318725099601593,
+              "pinball": 0.14824001960728939
+            }
+          },
+          "mean_pinball": 0.23249462080910901,
+          "mean_calibration_gap": 0.22277556440903057,
+          "point_baselines": {
+            "croston": {
+              "n": 251,
+              "wape": 0.339854427848834,
+              "bias": -0.16355268931433636,
+              "mae": 0.5473294630428766
+            },
+            "sba": {
+              "n": 251,
+              "wape": 0.35419652331400336,
+              "bias": -0.20537505503091757,
+              "mae": 0.5704271506603302
+            },
+            "tsb": {
+              "n": 251,
+              "wape": 0.3398435219215937,
+              "bias": -0.16221251864308217,
+              "mae": 0.5473118992425806
+            },
+            "seasonal": {
+              "n": 251,
+              "wape": 0.307624211014944,
+              "bias": -0.02166668258692283,
+              "mae": 0.4954232766644695
+            }
+          }
+        },
+        "intermittent": null,
+        "lumpy": {
+          "n": 9,
+          "series": 2,
+          "unique_target_dates": 9,
+          "zero_rate": 0.1111111111111111,
+          "wape_p50": 0.8209708326080808,
+          "bias_p50": -0.5884250775718167,
+          "mae_p50": 0.8757022214486194,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.2222222222222222,
+              "coverage_le": 0.2222222222222222,
+              "calibration_gap": 0.2777777777777778,
+              "pinball": 0.4378511107243097
+            },
+            "0.8": {
+              "coverage_lt": 0.3333333333333333,
+              "coverage_le": 0.3333333333333333,
+              "calibration_gap": 0.46666666666666673,
+              "pinball": 0.5923041193064164
+            },
+            "0.95": {
+              "coverage_lt": 0.3333333333333333,
+              "coverage_le": 0.3333333333333333,
+              "calibration_gap": 0.6166666666666667,
+              "pinball": 0.580245684741737
+            }
+          },
+          "mean_pinball": 0.5368003049241544,
+          "mean_calibration_gap": 0.4537037037037037,
+          "point_baselines": {
+            "croston": {
+              "n": 9,
+              "wape": 0.5877652080972753,
+              "bias": -0.14415753204427556,
+              "mae": 0.6269495553037603
+            },
+            "sba": {
+              "n": 9,
+              "wape": 0.5899229835086836,
+              "bias": -0.1869496660814908,
+              "mae": 0.6292511824092624
+            },
+            "tsb": {
+              "n": 9,
+              "wape": 0.5850072589498795,
+              "bias": -0.0968749226150874,
+              "mae": 0.6240077428798715
+            },
+            "seasonal": {
+              "n": 9,
+              "wape": 0.6293402877745932,
+              "bias": -0.0033978101315195602,
+              "mae": 0.671296306959566
+            }
+          }
+        }
+      },
+      "14": {
+        "all": {
+          "n": 2490,
+          "series": 687,
+          "unique_target_dates": 2490,
+          "zero_rate": 0.0008032128514056225,
+          "wape_p50": 0.28770636653027176,
+          "bias_p50": -0.05340947316998464,
+          "mae_p50": 0.5201019351358146,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.4357429718875502,
+              "coverage_le": 0.4357429718875502,
+              "calibration_gap": 0.06425702811244982,
+              "pinball": 0.2600509675679079
+            },
+            "0.8": {
+              "coverage_lt": 0.7417670682730924,
+              "coverage_le": 0.7417670682730924,
+              "calibration_gap": 0.05823293172690769,
+              "pinball": 0.23198843153318002
+            },
+            "0.95": {
+              "coverage_lt": 0.9285140562248996,
+              "coverage_le": 0.9285140562248996,
+              "calibration_gap": 0.02148594377510038,
+              "pinball": 0.12423211813370369
+            }
+          },
+          "mean_pinball": 0.2054238390782639,
+          "mean_calibration_gap": 0.04799196787148596,
+          "point_baselines": {
+            "croston": {
+              "n": 2490,
+              "wape": 0.3151121344453008,
+              "bias": -0.15423166874971425,
+              "mae": 0.5696447836253696
+            },
+            "sba": {
+              "n": 2490,
+              "wape": 0.32632066956626554,
+              "bias": -0.19652008510638255,
+              "mae": 0.5899070422495218
+            },
+            "tsb": {
+              "n": 2490,
+              "wape": 0.31484548865904605,
+              "bias": -0.15345107920416345,
+              "mae": 0.5691627540092042
+            },
+            "seasonal": {
+              "n": 2490,
+              "wape": 0.30877313707014625,
+              "bias": -0.07612936042601705,
+              "mae": 0.5581854445728505
+            }
+          }
+        },
+        "intermittent_combined": {
+          "n": 9,
+          "series": 2,
+          "unique_target_dates": 9,
+          "zero_rate": 0.1111111111111111,
+          "wape_p50": 0.8110205949388446,
+          "bias_p50": -0.549311882680234,
+          "mae_p50": 0.8650886346014341,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.2222222222222222,
+              "coverage_le": 0.2222222222222222,
+              "calibration_gap": 0.2777777777777778,
+              "pinball": 0.4325443173007171
+            },
+            "0.8": {
+              "coverage_lt": 0.3333333333333333,
+              "coverage_le": 0.3333333333333333,
+              "calibration_gap": 0.46666666666666673,
+              "pinball": 0.5748093482360844
+            },
+            "0.95": {
+              "coverage_lt": 0.4444444444444444,
+              "coverage_le": 0.4444444444444444,
+              "calibration_gap": 0.5055555555555555,
+              "pinball": 0.551883882222675
+            }
+          },
+          "mean_pinball": 0.5197458492531588,
+          "mean_calibration_gap": 0.4166666666666667,
+          "point_baselines": {
+            "croston": {
+              "n": 9,
+              "wape": 0.6214685242339048,
+              "bias": -0.18398931910951216,
+              "mae": 0.6628997591828317
+            },
+            "sba": {
+              "n": 9,
+              "wape": 0.6237447072309767,
+              "bias": -0.22478985754226494,
+              "mae": 0.6653276877130418
+            },
+            "tsb": {
+              "n": 9,
+              "wape": 0.6172085430938565,
+              "bias": -0.13012256277416517,
+              "mae": 0.6583557793001136
+            },
+            "seasonal": {
+              "n": 9,
+              "wape": 0.5921102056579439,
+              "bias": 0.01824658092624422,
+              "mae": 0.6315842193684734
+            }
+          }
+        },
+        "smooth": {
+          "n": 2230,
+          "series": 617,
+          "unique_target_dates": 2230,
+          "zero_rate": 0.0,
+          "wape_p50": 0.27892833805618145,
+          "bias_p50": -0.03547119697404848,
+          "mae_p50": 0.5112610093002306,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.4556053811659193,
+              "coverage_le": 0.4556053811659193,
+              "calibration_gap": 0.04439461883408069,
+              "pinball": 0.2556305046501158
+            },
+            "0.8": {
+              "coverage_lt": 0.7704035874439462,
+              "coverage_le": 0.7704035874439462,
+              "calibration_gap": 0.02959641255605383,
+              "pinball": 0.22660117923538325
+            },
+            "0.95": {
+              "coverage_lt": 0.9452914798206278,
+              "coverage_le": 0.9452914798206278,
+              "calibration_gap": 0.004708520179372178,
+              "pinball": 0.12047820102650598
+            }
+          },
+          "mean_pinball": 0.20090329497066836,
+          "mean_calibration_gap": 0.026233183856502234,
+          "point_baselines": {
+            "croston": {
+              "n": 2230,
+              "wape": 0.3067219749300297,
+              "bias": -0.146290017226306,
+              "mae": 0.562205287458822
+            },
+            "sba": {
+              "n": 2230,
+              "wape": 0.3172485117028329,
+              "bias": -0.18897551619757663,
+              "mae": 0.5814998770742213
+            },
+            "tsb": {
+              "n": 2230,
+              "wape": 0.306409700342373,
+              "bias": -0.14576783982925598,
+              "mae": 0.5616329045235607
+            },
+            "seasonal": {
+              "n": 2230,
+              "wape": 0.3032269320365891,
+              "bias": -0.07089821246255323,
+              "mae": 0.5557990572073512
+            }
+          }
+        },
+        "erratic": {
+          "n": 251,
+          "series": 68,
+          "unique_target_dates": 251,
+          "zero_rate": 0.00398406374501992,
+          "wape_p50": 0.3640392994036861,
+          "bias_p50": -0.22301931626992852,
+          "mae_p50": 0.5862787650886512,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.26693227091633465,
+              "coverage_le": 0.26693227091633465,
+              "calibration_gap": 0.23306772908366535,
+              "pinball": 0.29313938254432564
+            },
+            "0.8": {
+              "coverage_lt": 0.50199203187251,
+              "coverage_le": 0.50199203187251,
+              "calibration_gap": 0.2980079681274901,
+              "pinball": 0.2675588872055332
+            },
+            "0.95": {
+              "coverage_lt": 0.796812749003984,
+              "coverage_le": 0.796812749003984,
+              "calibration_gap": 0.15318725099601593,
+              "pinball": 0.1422495255928652
+            }
+          },
+          "mean_pinball": 0.234315931780908,
+          "mean_calibration_gap": 0.22808764940239046,
+          "point_baselines": {
+            "croston": {
+              "n": 251,
+              "wape": 0.39267553047972975,
+              "bias": -0.2338287623271146,
+              "mae": 0.6323969018380543
+            },
+            "sba": {
+              "n": 251,
+              "wape": 0.4109923784578087,
+              "bias": -0.27213732350719616,
+              "mae": 0.6618958571170458
+            },
+            "tsb": {
+              "n": 251,
+              "wape": 0.3929651075293016,
+              "bias": -0.23169591261674036,
+              "mae": 0.6328632604847694
+            },
+            "seasonal": {
+              "n": 251,
+              "wape": 0.35812592661049847,
+              "bias": -0.1312666089216669,
+              "mae": 0.5767553842218661
+            }
+          }
+        },
+        "intermittent": null,
+        "lumpy": {
+          "n": 9,
+          "series": 2,
+          "unique_target_dates": 9,
+          "zero_rate": 0.1111111111111111,
+          "wape_p50": 0.8110205949388446,
+          "bias_p50": -0.549311882680234,
+          "mae_p50": 0.8650886346014341,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.2222222222222222,
+              "coverage_le": 0.2222222222222222,
+              "calibration_gap": 0.2777777777777778,
+              "pinball": 0.4325443173007171
+            },
+            "0.8": {
+              "coverage_lt": 0.3333333333333333,
+              "coverage_le": 0.3333333333333333,
+              "calibration_gap": 0.46666666666666673,
+              "pinball": 0.5748093482360844
+            },
+            "0.95": {
+              "coverage_lt": 0.4444444444444444,
+              "coverage_le": 0.4444444444444444,
+              "calibration_gap": 0.5055555555555555,
+              "pinball": 0.551883882222675
+            }
+          },
+          "mean_pinball": 0.5197458492531588,
+          "mean_calibration_gap": 0.4166666666666667,
+          "point_baselines": {
+            "croston": {
+              "n": 9,
+              "wape": 0.6214685242339048,
+              "bias": -0.18398931910951216,
+              "mae": 0.6628997591828317
+            },
+            "sba": {
+              "n": 9,
+              "wape": 0.6237447072309767,
+              "bias": -0.22478985754226494,
+              "mae": 0.6653276877130418
+            },
+            "tsb": {
+              "n": 9,
+              "wape": 0.6172085430938565,
+              "bias": -0.13012256277416517,
+              "mae": 0.6583557793001136
+            },
+            "seasonal": {
+              "n": 9,
+              "wape": 0.5921102056579439,
+              "bias": 0.01824658092624422,
+              "mae": 0.6315842193684734
+            }
+          }
+        }
+      }
+    },
+    "direct/horizon": {
+      "1": {
+        "all": {
+          "n": 2490,
+          "series": 687,
+          "unique_target_dates": 2490,
+          "zero_rate": 0.0008032128514056225,
+          "wape_p50": 0.24380224750233107,
+          "bias_p50": -0.060801112773179615,
+          "mae_p50": 0.4407341493539088,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.4461847389558233,
+              "coverage_le": 0.4461847389558233,
+              "calibration_gap": 0.05381526104417672,
+              "pinball": 0.22036707467695443
+            },
+            "0.8": {
+              "coverage_lt": 0.742570281124498,
+              "coverage_le": 0.742570281124498,
+              "calibration_gap": 0.05742971887550208,
+              "pinball": 0.17234917019301024
+            },
+            "0.95": {
+              "coverage_lt": 0.936144578313253,
+              "coverage_le": 0.936144578313253,
+              "calibration_gap": 0.013855421686746916,
+              "pinball": 0.07852080718759503
+            }
+          },
+          "mean_pinball": 0.15707901735251992,
+          "mean_calibration_gap": 0.041700133868808574,
+          "point_baselines": {
+            "croston": {
+              "n": 2490,
+              "wape": 0.2600067123769989,
+              "bias": -0.07987788823306498,
+              "mae": 0.4700278130319015
+            },
+            "sba": {
+              "n": 2490,
+              "wape": 0.26802550638419403,
+              "bias": -0.12588399406534465,
+              "mae": 0.48452380883100327
+            },
+            "tsb": {
+              "n": 2490,
+              "wape": 0.25992986384667705,
+              "bias": -0.07934270524903146,
+              "mae": 0.46988888990060357
+            },
+            "seasonal": {
+              "n": 2490,
+              "wape": 0.2673844864872743,
+              "bias": -0.014566524183443667,
+              "mae": 0.4833650034390015
+            }
+          }
+        },
+        "intermittent_combined": {
+          "n": 9,
+          "series": 2,
+          "unique_target_dates": 9,
+          "zero_rate": 0.1111111111111111,
+          "wape_p50": 0.7534118290660543,
+          "bias_p50": -0.5564816511650768,
+          "mae_p50": 0.8036392843371245,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.3333333333333333,
+              "coverage_le": 0.3333333333333333,
+              "calibration_gap": 0.16666666666666669,
+              "pinball": 0.40181964216856225
+            },
+            "0.8": {
+              "coverage_lt": 0.4444444444444444,
+              "coverage_le": 0.4444444444444444,
+              "calibration_gap": 0.3555555555555556,
+              "pinball": 0.44813595584023463
+            },
+            "0.95": {
+              "coverage_lt": 0.5555555555555556,
+              "coverage_le": 0.5555555555555556,
+              "calibration_gap": 0.3944444444444444,
+              "pinball": 0.33907290025605835
+            }
+          },
+          "mean_pinball": 0.3963428327549518,
+          "mean_calibration_gap": 0.3055555555555556,
+          "point_baselines": {
+            "croston": {
+              "n": 9,
+              "wape": 0.5866850507711462,
+              "bias": -0.06813463842321534,
+              "mae": 0.6257973874892225
+            },
+            "sba": {
+              "n": 9,
+              "wape": 0.5844341467651065,
+              "bias": -0.11472790650205454,
+              "mae": 0.6233964232161137
+            },
+            "tsb": {
+              "n": 9,
+              "wape": 0.5860489235503112,
+              "bias": -0.03408677397344159,
+              "mae": 0.6251188517869987
+            },
+            "seasonal": {
+              "n": 9,
+              "wape": 0.6127728283319052,
+              "bias": 0.002852191916423522,
+              "mae": 0.6536243502206989
+            }
+          }
+        },
+        "smooth": {
+          "n": 2230,
+          "series": 617,
+          "unique_target_dates": 2230,
+          "zero_rate": 0.0,
+          "wape_p50": 0.23574717386483499,
+          "bias_p50": -0.04834061593044175,
+          "mae_p50": 0.43211220089633123,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.45964125560538116,
+              "coverage_le": 0.45964125560538116,
+              "calibration_gap": 0.04035874439461884,
+              "pinball": 0.2160561004481654
+            },
+            "0.8": {
+              "coverage_lt": 0.7573991031390135,
+              "coverage_le": 0.7573991031390135,
+              "calibration_gap": 0.04260089686098656,
+              "pinball": 0.16668907590039275
+            },
+            "0.95": {
+              "coverage_lt": 0.9452914798206278,
+              "coverage_le": 0.9452914798206278,
+              "calibration_gap": 0.004708520179372178,
+              "pinball": 0.07437951210869151
+            }
+          },
+          "mean_pinball": 0.15237489615241653,
+          "mean_calibration_gap": 0.02922272047832586,
+          "point_baselines": {
+            "croston": {
+              "n": 2230,
+              "wape": 0.25365636549541143,
+              "bias": -0.076973709797538,
+              "mae": 0.4649388095249444
+            },
+            "sba": {
+              "n": 2230,
+              "wape": 0.26148478078959086,
+              "bias": -0.12312502437902001,
+              "mae": 0.4792878840306598
+            },
+            "tsb": {
+              "n": 2230,
+              "wape": 0.2535650322533602,
+              "bias": -0.07656363264912547,
+              "mae": 0.46477140048418786
+            },
+            "seasonal": {
+              "n": 2230,
+              "wape": 0.26366217888706,
+              "bias": -0.015030321321204063,
+              "mae": 0.48327894050315146
+            }
+          }
+        },
+        "erratic": {
+          "n": 251,
+          "series": 68,
+          "unique_target_dates": 251,
+          "zero_rate": 0.00398406374501992,
+          "wape_p50": 0.3131503282365285,
+          "bias_p50": -0.1750264226645883,
+          "mae_p50": 0.5043229893760166,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.33067729083665337,
+              "coverage_le": 0.33067729083665337,
+              "calibration_gap": 0.16932270916334663,
+              "pinball": 0.2521614946880083
+            },
+            "0.8": {
+              "coverage_lt": 0.6215139442231076,
+              "coverage_le": 0.6215139442231076,
+              "calibration_gap": 0.17848605577689247,
+              "pinball": 0.21274729450262175
+            },
+            "0.95": {
+              "coverage_lt": 0.8685258964143426,
+              "coverage_le": 0.8685258964143426,
+              "calibration_gap": 0.08147410358565732,
+              "pinball": 0.10597148124472038
+            }
+          },
+          "mean_pinball": 0.19029342347845013,
+          "mean_calibration_gap": 0.14309428950863215,
+          "point_baselines": {
+            "croston": {
+              "n": 251,
+              "wape": 0.3164614607029294,
+              "bias": -0.10952303207550493,
+              "mae": 0.5096555088502225
+            },
+            "sba": {
+              "n": 251,
+              "wape": 0.32664920501367206,
+              "bias": -0.1540468824664766,
+              "mae": 0.5260626884138713
+            },
+            "tsb": {
+              "n": 251,
+              "wape": 0.31654435980090895,
+              "bias": -0.10851869906791521,
+              "mae": 0.5097890163612798
+            },
+            "seasonal": {
+              "n": 251,
+              "wape": 0.2968208823398004,
+              "bias": -0.010290408290515678,
+              "mae": 0.4780247095183261
+            }
+          }
+        },
+        "intermittent": null,
+        "lumpy": {
+          "n": 9,
+          "series": 2,
+          "unique_target_dates": 9,
+          "zero_rate": 0.1111111111111111,
+          "wape_p50": 0.7534118290660543,
+          "bias_p50": -0.5564816511650768,
+          "mae_p50": 0.8036392843371245,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.3333333333333333,
+              "coverage_le": 0.3333333333333333,
+              "calibration_gap": 0.16666666666666669,
+              "pinball": 0.40181964216856225
+            },
+            "0.8": {
+              "coverage_lt": 0.4444444444444444,
+              "coverage_le": 0.4444444444444444,
+              "calibration_gap": 0.3555555555555556,
+              "pinball": 0.44813595584023463
+            },
+            "0.95": {
+              "coverage_lt": 0.5555555555555556,
+              "coverage_le": 0.5555555555555556,
+              "calibration_gap": 0.3944444444444444,
+              "pinball": 0.33907290025605835
+            }
+          },
+          "mean_pinball": 0.3963428327549518,
+          "mean_calibration_gap": 0.3055555555555556,
+          "point_baselines": {
+            "croston": {
+              "n": 9,
+              "wape": 0.5866850507711462,
+              "bias": -0.06813463842321534,
+              "mae": 0.6257973874892225
+            },
+            "sba": {
+              "n": 9,
+              "wape": 0.5844341467651065,
+              "bias": -0.11472790650205454,
+              "mae": 0.6233964232161137
+            },
+            "tsb": {
+              "n": 9,
+              "wape": 0.5860489235503112,
+              "bias": -0.03408677397344159,
+              "mae": 0.6251188517869987
+            },
+            "seasonal": {
+              "n": 9,
+              "wape": 0.6127728283319052,
+              "bias": 0.002852191916423522,
+              "mae": 0.6536243502206989
+            }
+          }
+        }
+      },
+      "7": {
+        "all": {
+          "n": 2490,
+          "series": 687,
+          "unique_target_dates": 2490,
+          "zero_rate": 0.0008032128514056225,
+          "wape_p50": 0.254477220618798,
+          "bias_p50": -0.0619972309703224,
+          "mae_p50": 0.46003185987159756,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.43734939759036146,
+              "coverage_le": 0.43734939759036146,
+              "calibration_gap": 0.06265060240963854,
+              "pinball": 0.23001592993579956
+            },
+            "0.8": {
+              "coverage_lt": 0.7449799196787149,
+              "coverage_le": 0.7449799196787149,
+              "calibration_gap": 0.055020080321285136,
+              "pinball": 0.17770026144525317
+            },
+            "0.95": {
+              "coverage_lt": 0.9345381526104418,
+              "coverage_le": 0.9345381526104418,
+              "calibration_gap": 0.015461847389558137,
+              "pinball": 0.08175834504928163
+            }
+          },
+          "mean_pinball": 0.16315817881011146,
+          "mean_calibration_gap": 0.044377510040160606,
+          "point_baselines": {
+            "croston": {
+              "n": 2490,
+              "wape": 0.2809423528827606,
+              "bias": -0.1120777337552372,
+              "mae": 0.5078742718074626
+            },
+            "sba": {
+              "n": 2490,
+              "wape": 0.29061638414737845,
+              "bias": -0.15647384723315866,
+              "mae": 0.5253625270795708
+            },
+            "tsb": {
+              "n": 2490,
+              "wape": 0.2807724895126523,
+              "bias": -0.11135435527058146,
+              "mae": 0.5075672008567309
+            },
+            "seasonal": {
+              "n": 2490,
+              "wape": 0.27606626302920917,
+              "bias": -0.0234408618954055,
+              "mae": 0.49905950764595636
+            }
+          }
+        },
+        "intermittent_combined": {
+          "n": 9,
+          "series": 2,
+          "unique_target_dates": 9,
+          "zero_rate": 0.1111111111111111,
+          "wape_p50": 0.7802354322692453,
+          "bias_p50": -0.5550633450985634,
+          "mae_p50": 0.8322511277538616,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.3333333333333333,
+              "coverage_le": 0.3333333333333333,
+              "calibration_gap": 0.16666666666666669,
+              "pinball": 0.4161255638769308
+            },
+            "0.8": {
+              "coverage_lt": 0.4444444444444444,
+              "coverage_le": 0.4444444444444444,
+              "calibration_gap": 0.3555555555555556,
+              "pinball": 0.45891393875039405
+            },
+            "0.95": {
+              "coverage_lt": 0.5555555555555556,
+              "coverage_le": 0.5555555555555556,
+              "calibration_gap": 0.3944444444444444,
+              "pinball": 0.3354438425105757
+            }
+          },
+          "mean_pinball": 0.40349444837930015,
+          "mean_calibration_gap": 0.3055555555555556,
+          "point_baselines": {
+            "croston": {
+              "n": 9,
+              "wape": 0.5877652080972753,
+              "bias": -0.14415753204427556,
+              "mae": 0.6269495553037603
+            },
+            "sba": {
+              "n": 9,
+              "wape": 0.5899229835086836,
+              "bias": -0.1869496660814908,
+              "mae": 0.6292511824092624
+            },
+            "tsb": {
+              "n": 9,
+              "wape": 0.5850072589498795,
+              "bias": -0.0968749226150874,
+              "mae": 0.6240077428798715
+            },
+            "seasonal": {
+              "n": 9,
+              "wape": 0.6293402877745932,
+              "bias": -0.0033978101315195602,
+              "mae": 0.671296306959566
+            }
+          }
+        },
+        "smooth": {
+          "n": 2230,
+          "series": 617,
+          "unique_target_dates": 2230,
+          "zero_rate": 0.0,
+          "wape_p50": 0.24682491963227113,
+          "bias_p50": -0.049255849288890756,
+          "mae_p50": 0.4524171276789588,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.45201793721973094,
+              "coverage_le": 0.45201793721973094,
+              "calibration_gap": 0.047982062780269064,
+              "pinball": 0.22620856383947988
+            },
+            "0.8": {
+              "coverage_lt": 0.7591928251121076,
+              "coverage_le": 0.7591928251121076,
+              "calibration_gap": 0.04080717488789243,
+              "pinball": 0.1731648409726097
+            },
+            "0.95": {
+              "coverage_lt": 0.9434977578475336,
+              "coverage_le": 0.9434977578475336,
+              "calibration_gap": 0.006502242152466309,
+              "pinball": 0.07826849685533241
+            }
+          },
+          "mean_pinball": 0.15921396722247402,
+          "mean_calibration_gap": 0.03176382660687593,
+          "point_baselines": {
+            "croston": {
+              "n": 2230,
+              "wape": 0.2743956218375231,
+              "bias": -0.10691176964386938,
+              "mae": 0.5029527782865857
+            },
+            "sba": {
+              "n": 2230,
+              "wape": 0.2836256574589496,
+              "bias": -0.1515661813011171,
+              "mae": 0.5198709493142175
+            },
+            "tsb": {
+              "n": 2230,
+              "wape": 0.27421611683733527,
+              "bias": -0.10635873971917925,
+              "mae": 0.5026237550392167
+            },
+            "seasonal": {
+              "n": 2230,
+              "wape": 0.2721156237198419,
+              "bias": -0.02366339341377408,
+              "mae": 0.4987736613600956
+            }
+          }
+        },
+        "erratic": {
+          "n": 251,
+          "series": 68,
+          "unique_target_dates": 251,
+          "zero_rate": 0.00398406374501992,
+          "wape_p50": 0.319369064239049,
+          "bias_p50": -0.17912486074120906,
+          "mae_p50": 0.5143381522167929,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.3107569721115538,
+              "coverage_le": 0.3107569721115538,
+              "calibration_gap": 0.1892430278884462,
+              "pinball": 0.2571690761083963
+            },
+            "0.8": {
+              "coverage_lt": 0.6294820717131474,
+              "coverage_le": 0.6294820717131474,
+              "calibration_gap": 0.17051792828685264,
+              "pinball": 0.20791167402792074
+            },
+            "0.95": {
+              "coverage_lt": 0.8685258964143426,
+              "coverage_le": 0.8685258964143426,
+              "calibration_gap": 0.08147410358565732,
+              "pinball": 0.10366747650488066
+            }
+          },
+          "mean_pinball": 0.18958274221373253,
+          "mean_calibration_gap": 0.14707835325365207,
+          "point_baselines": {
+            "croston": {
+              "n": 251,
+              "wape": 0.339854427848834,
+              "bias": -0.16355268931433636,
+              "mae": 0.5473294630428766
+            },
+            "sba": {
+              "n": 251,
+              "wape": 0.35419652331400336,
+              "bias": -0.20537505503091757,
+              "mae": 0.5704271506603302
+            },
+            "tsb": {
+              "n": 251,
+              "wape": 0.3398435219215937,
+              "bias": -0.16221251864308217,
+              "mae": 0.5473118992425806
+            },
+            "seasonal": {
+              "n": 251,
+              "wape": 0.307624211014944,
+              "bias": -0.02166668258692283,
+              "mae": 0.4954232766644695
+            }
+          }
+        },
+        "intermittent": null,
+        "lumpy": {
+          "n": 9,
+          "series": 2,
+          "unique_target_dates": 9,
+          "zero_rate": 0.1111111111111111,
+          "wape_p50": 0.7802354322692453,
+          "bias_p50": -0.5550633450985634,
+          "mae_p50": 0.8322511277538616,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.3333333333333333,
+              "coverage_le": 0.3333333333333333,
+              "calibration_gap": 0.16666666666666669,
+              "pinball": 0.4161255638769308
+            },
+            "0.8": {
+              "coverage_lt": 0.4444444444444444,
+              "coverage_le": 0.4444444444444444,
+              "calibration_gap": 0.3555555555555556,
+              "pinball": 0.45891393875039405
+            },
+            "0.95": {
+              "coverage_lt": 0.5555555555555556,
+              "coverage_le": 0.5555555555555556,
+              "calibration_gap": 0.3944444444444444,
+              "pinball": 0.3354438425105757
+            }
+          },
+          "mean_pinball": 0.40349444837930015,
+          "mean_calibration_gap": 0.3055555555555556,
+          "point_baselines": {
+            "croston": {
+              "n": 9,
+              "wape": 0.5877652080972753,
+              "bias": -0.14415753204427556,
+              "mae": 0.6269495553037603
+            },
+            "sba": {
+              "n": 9,
+              "wape": 0.5899229835086836,
+              "bias": -0.1869496660814908,
+              "mae": 0.6292511824092624
+            },
+            "tsb": {
+              "n": 9,
+              "wape": 0.5850072589498795,
+              "bias": -0.0968749226150874,
+              "mae": 0.6240077428798715
+            },
+            "seasonal": {
+              "n": 9,
+              "wape": 0.6293402877745932,
+              "bias": -0.0033978101315195602,
+              "mae": 0.671296306959566
+            }
+          }
+        }
+      },
+      "14": {
+        "all": {
+          "n": 2490,
+          "series": 687,
+          "unique_target_dates": 2490,
+          "zero_rate": 0.0008032128514056225,
+          "wape_p50": 0.2763783315633653,
+          "bias_p50": -0.06275592868677242,
+          "mae_p50": 0.4996236503532138,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.42971887550200805,
+              "coverage_le": 0.42971887550200805,
+              "calibration_gap": 0.07028112449799195,
+              "pinball": 0.24981182517660658
+            },
+            "0.8": {
+              "coverage_lt": 0.7481927710843373,
+              "coverage_le": 0.7481927710843373,
+              "calibration_gap": 0.051807228915662695,
+              "pinball": 0.19250854415284205
+            },
+            "0.95": {
+              "coverage_lt": 0.9437751004016064,
+              "coverage_le": 0.9437751004016064,
+              "calibration_gap": 0.006224899598393563,
+              "pinball": 0.08743587173626247
+            }
+          },
+          "mean_pinball": 0.17658541368857036,
+          "mean_calibration_gap": 0.042771084337349406,
+          "point_baselines": {
+            "croston": {
+              "n": 2490,
+              "wape": 0.3151121344453008,
+              "bias": -0.15423166874971425,
+              "mae": 0.5696447836253696
+            },
+            "sba": {
+              "n": 2490,
+              "wape": 0.32632066956626554,
+              "bias": -0.19652008510638255,
+              "mae": 0.5899070422495218
+            },
+            "tsb": {
+              "n": 2490,
+              "wape": 0.31484548865904605,
+              "bias": -0.15345107920416345,
+              "mae": 0.5691627540092042
+            },
+            "seasonal": {
+              "n": 2490,
+              "wape": 0.30877313707014625,
+              "bias": -0.07612936042601705,
+              "mae": 0.5581854445728505
+            }
+          }
+        },
+        "intermittent_combined": {
+          "n": 9,
+          "series": 2,
+          "unique_target_dates": 9,
+          "zero_rate": 0.1111111111111111,
+          "wape_p50": 0.7704841281195899,
+          "bias_p50": -0.5160556937702286,
+          "mae_p50": 0.8218497366608958,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.3333333333333333,
+              "coverage_le": 0.3333333333333333,
+              "calibration_gap": 0.16666666666666669,
+              "pinball": 0.4109248683304479
+            },
+            "0.8": {
+              "coverage_lt": 0.4444444444444444,
+              "coverage_le": 0.4444444444444444,
+              "calibration_gap": 0.3555555555555556,
+              "pinball": 0.4503283692121445
+            },
+            "0.95": {
+              "coverage_lt": 0.5555555555555556,
+              "coverage_le": 0.5555555555555556,
+              "calibration_gap": 0.3944444444444444,
+              "pinball": 0.3176223105175116
+            }
+          },
+          "mean_pinball": 0.3929585160200346,
+          "mean_calibration_gap": 0.3055555555555556,
+          "point_baselines": {
+            "croston": {
+              "n": 9,
+              "wape": 0.6214685242339048,
+              "bias": -0.18398931910951216,
+              "mae": 0.6628997591828317
+            },
+            "sba": {
+              "n": 9,
+              "wape": 0.6237447072309767,
+              "bias": -0.22478985754226494,
+              "mae": 0.6653276877130418
+            },
+            "tsb": {
+              "n": 9,
+              "wape": 0.6172085430938565,
+              "bias": -0.13012256277416517,
+              "mae": 0.6583557793001136
+            },
+            "seasonal": {
+              "n": 9,
+              "wape": 0.5921102056579439,
+              "bias": 0.01824658092624422,
+              "mae": 0.6315842193684734
+            }
+          }
+        },
+        "smooth": {
+          "n": 2230,
+          "series": 617,
+          "unique_target_dates": 2230,
+          "zero_rate": 0.0,
+          "wape_p50": 0.2681343258956624,
+          "bias_p50": -0.04751174427575136,
+          "mae_p50": 0.49147615133261024,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.4479820627802691,
+              "coverage_le": 0.4479820627802691,
+              "calibration_gap": 0.052017937219730914,
+              "pinball": 0.24573807566630462
+            },
+            "0.8": {
+              "coverage_lt": 0.7650224215246637,
+              "coverage_le": 0.7650224215246637,
+              "calibration_gap": 0.034977578475336335,
+              "pinball": 0.18832769060602098
+            },
+            "0.95": {
+              "coverage_lt": 0.9542600896860987,
+              "coverage_le": 0.9542600896860987,
+              "calibration_gap": 0.0042600896860987,
+              "pinball": 0.0846223737938408
+            }
+          },
+          "mean_pinball": 0.17289604668872216,
+          "mean_calibration_gap": 0.030418535127055318,
+          "point_baselines": {
+            "croston": {
+              "n": 2230,
+              "wape": 0.3067219749300297,
+              "bias": -0.146290017226306,
+              "mae": 0.562205287458822
+            },
+            "sba": {
+              "n": 2230,
+              "wape": 0.3172485117028329,
+              "bias": -0.18897551619757663,
+              "mae": 0.5814998770742213
+            },
+            "tsb": {
+              "n": 2230,
+              "wape": 0.306409700342373,
+              "bias": -0.14576783982925598,
+              "mae": 0.5616329045235607
+            },
+            "seasonal": {
+              "n": 2230,
+              "wape": 0.3032269320365891,
+              "bias": -0.07089821246255323,
+              "mae": 0.5557990572073512
+            }
+          }
+        },
+        "erratic": {
+          "n": 251,
+          "series": 68,
+          "unique_target_dates": 251,
+          "zero_rate": 0.00398406374501992,
+          "wape_p50": 0.3480050374113649,
+          "bias_p50": -0.2061356161483187,
+          "mae_p50": 0.5604558736168663,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.27091633466135456,
+              "coverage_le": 0.27091633466135456,
+              "calibration_gap": 0.22908366533864544,
+              "pinball": 0.280227936808433
+            },
+            "0.8": {
+              "coverage_lt": 0.6095617529880478,
+              "coverage_le": 0.6095617529880478,
+              "calibration_gap": 0.19043824701195222,
+              "pinball": 0.2204086436902042
+            },
+            "0.95": {
+              "coverage_lt": 0.8645418326693227,
+              "coverage_le": 0.8645418326693227,
+              "calibration_gap": 0.08545816733067724,
+              "pinball": 0.10417859071064173
+            }
+          },
+          "mean_pinball": 0.20160505706975965,
+          "mean_calibration_gap": 0.16832669322709162,
+          "point_baselines": {
+            "croston": {
+              "n": 251,
+              "wape": 0.39267553047972975,
+              "bias": -0.2338287623271146,
+              "mae": 0.6323969018380543
+            },
+            "sba": {
+              "n": 251,
+              "wape": 0.4109923784578087,
+              "bias": -0.27213732350719616,
+              "mae": 0.6618958571170458
+            },
+            "tsb": {
+              "n": 251,
+              "wape": 0.3929651075293016,
+              "bias": -0.23169591261674036,
+              "mae": 0.6328632604847694
+            },
+            "seasonal": {
+              "n": 251,
+              "wape": 0.35812592661049847,
+              "bias": -0.1312666089216669,
+              "mae": 0.5767553842218661
+            }
+          }
+        },
+        "intermittent": null,
+        "lumpy": {
+          "n": 9,
+          "series": 2,
+          "unique_target_dates": 9,
+          "zero_rate": 0.1111111111111111,
+          "wape_p50": 0.7704841281195899,
+          "bias_p50": -0.5160556937702286,
+          "mae_p50": 0.8218497366608958,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.3333333333333333,
+              "coverage_le": 0.3333333333333333,
+              "calibration_gap": 0.16666666666666669,
+              "pinball": 0.4109248683304479
+            },
+            "0.8": {
+              "coverage_lt": 0.4444444444444444,
+              "coverage_le": 0.4444444444444444,
+              "calibration_gap": 0.3555555555555556,
+              "pinball": 0.4503283692121445
+            },
+            "0.95": {
+              "coverage_lt": 0.5555555555555556,
+              "coverage_le": 0.5555555555555556,
+              "calibration_gap": 0.3944444444444444,
+              "pinball": 0.3176223105175116
+            }
+          },
+          "mean_pinball": 0.3929585160200346,
+          "mean_calibration_gap": 0.3055555555555556,
+          "point_baselines": {
+            "croston": {
+              "n": 9,
+              "wape": 0.6214685242339048,
+              "bias": -0.18398931910951216,
+              "mae": 0.6628997591828317
+            },
+            "sba": {
+              "n": 9,
+              "wape": 0.6237447072309767,
+              "bias": -0.22478985754226494,
+              "mae": 0.6653276877130418
+            },
+            "tsb": {
+              "n": 9,
+              "wape": 0.6172085430938565,
+              "bias": -0.13012256277416517,
+              "mae": 0.6583557793001136
+            },
+            "seasonal": {
+              "n": 9,
+              "wape": 0.5921102056579439,
+              "bias": 0.01824658092624422,
+              "mae": 0.6315842193684734
+            }
+          }
+        }
+      }
+    },
+    "hurdle/horizon": {
+      "1": {
+        "all": {
+          "n": 2490,
+          "series": 687,
+          "unique_target_dates": 2490,
+          "zero_rate": 0.0008032128514056225,
+          "wape_p50": 0.2532943688321795,
+          "bias_p50": -0.07108350967338739,
+          "mae_p50": 0.45789355646657226,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.42610441767068274,
+              "coverage_le": 0.42610441767068274,
+              "calibration_gap": 0.07389558232931726,
+              "pinball": 0.22894677823328602
+            },
+            "0.8": {
+              "coverage_lt": 0.7465863453815261,
+              "coverage_le": 0.7465863453815261,
+              "calibration_gap": 0.053413654618473916,
+              "pinball": 0.1702130199066446
+            },
+            "0.95": {
+              "coverage_lt": 0.9337349397590361,
+              "coverage_le": 0.9337349397590361,
+              "calibration_gap": 0.016265060240963858,
+              "pinball": 0.07975080125560734
+            }
+          },
+          "mean_pinball": 0.15963686646517933,
+          "mean_calibration_gap": 0.047858099062918345,
+          "point_baselines": {
+            "croston": {
+              "n": 2490,
+              "wape": 0.2600067123769989,
+              "bias": -0.07987788823306498,
+              "mae": 0.4700278130319015
+            },
+            "sba": {
+              "n": 2490,
+              "wape": 0.26802550638419403,
+              "bias": -0.12588399406534465,
+              "mae": 0.48452380883100327
+            },
+            "tsb": {
+              "n": 2490,
+              "wape": 0.25992986384667705,
+              "bias": -0.07934270524903146,
+              "mae": 0.46988888990060357
+            },
+            "seasonal": {
+              "n": 2490,
+              "wape": 0.2673844864872743,
+              "bias": -0.014566524183443667,
+              "mae": 0.4833650034390015
+            }
+          }
+        },
+        "intermittent_combined": {
+          "n": 9,
+          "series": 2,
+          "unique_target_dates": 9,
+          "zero_rate": 0.1111111111111111,
+          "wape_p50": 0.7556215463723274,
+          "bias_p50": -0.5658513896005537,
+          "mae_p50": 0.8059963161304825,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.2222222222222222,
+              "coverage_le": 0.2222222222222222,
+              "calibration_gap": 0.2777777777777778,
+              "pinball": 0.40299815806524125
+            },
+            "0.8": {
+              "coverage_lt": 0.4444444444444444,
+              "coverage_le": 0.4444444444444444,
+              "calibration_gap": 0.3555555555555556,
+              "pinball": 0.44691174522172905
+            },
+            "0.95": {
+              "coverage_lt": 0.5555555555555556,
+              "coverage_le": 0.5555555555555556,
+              "calibration_gap": 0.3944444444444444,
+              "pinball": 0.3493196410897215
+            }
+          },
+          "mean_pinball": 0.39974318145889726,
+          "mean_calibration_gap": 0.34259259259259256,
+          "point_baselines": {
+            "croston": {
+              "n": 9,
+              "wape": 0.5866850507711462,
+              "bias": -0.06813463842321534,
+              "mae": 0.6257973874892225
+            },
+            "sba": {
+              "n": 9,
+              "wape": 0.5844341467651065,
+              "bias": -0.11472790650205454,
+              "mae": 0.6233964232161137
+            },
+            "tsb": {
+              "n": 9,
+              "wape": 0.5860489235503112,
+              "bias": -0.03408677397344159,
+              "mae": 0.6251188517869987
+            },
+            "seasonal": {
+              "n": 9,
+              "wape": 0.6127728283319052,
+              "bias": 0.002852191916423522,
+              "mae": 0.6536243502206989
+            }
+          }
+        },
+        "smooth": {
+          "n": 2230,
+          "series": 617,
+          "unique_target_dates": 2230,
+          "zero_rate": 0.0,
+          "wape_p50": 0.24466255874210663,
+          "bias_p50": -0.056831259313974106,
+          "mae_p50": 0.4484536336185089,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.44035874439461886,
+              "coverage_le": 0.44035874439461886,
+              "calibration_gap": 0.05964125560538114,
+              "pinball": 0.22422681680925477
+            },
+            "0.8": {
+              "coverage_lt": 0.757847533632287,
+              "coverage_le": 0.757847533632287,
+              "calibration_gap": 0.04215246636771308,
+              "pinball": 0.16534158219128187
+            },
+            "0.95": {
+              "coverage_lt": 0.9452914798206278,
+              "coverage_le": 0.9452914798206278,
+              "calibration_gap": 0.004708520179372178,
+              "pinball": 0.07544725062217472
+            }
+          },
+          "mean_pinball": 0.1550052165409038,
+          "mean_calibration_gap": 0.035500747384155464,
+          "point_baselines": {
+            "croston": {
+              "n": 2230,
+              "wape": 0.25365636549541143,
+              "bias": -0.076973709797538,
+              "mae": 0.4649388095249444
+            },
+            "sba": {
+              "n": 2230,
+              "wape": 0.26148478078959086,
+              "bias": -0.12312502437902001,
+              "mae": 0.4792878840306598
+            },
+            "tsb": {
+              "n": 2230,
+              "wape": 0.2535650322533602,
+              "bias": -0.07656363264912547,
+              "mae": 0.46477140048418786
+            },
+            "seasonal": {
+              "n": 2230,
+              "wape": 0.26366217888706,
+              "bias": -0.015030321321204063,
+              "mae": 0.48327894050315146
+            }
+          }
+        },
+        "erratic": {
+          "n": 251,
+          "series": 68,
+          "unique_target_dates": 251,
+          "zero_rate": 0.00398406374501992,
+          "wape_p50": 0.3286471987237881,
+          "bias_p50": -0.20344821422608453,
+          "mae_p50": 0.5292804214634087,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.30677290836653387,
+              "coverage_le": 0.30677290836653387,
+              "calibration_gap": 0.19322709163346613,
+              "pinball": 0.26464021073170435
+            },
+            "0.8": {
+              "coverage_lt": 0.6573705179282868,
+              "coverage_le": 0.6573705179282868,
+              "calibration_gap": 0.14262948207171322,
+              "pinball": 0.203571655673271
+            },
+            "0.95": {
+              "coverage_lt": 0.8446215139442231,
+              "coverage_le": 0.8446215139442231,
+              "calibration_gap": 0.10537848605577682,
+              "pinball": 0.10831971900081651
+            }
+          },
+          "mean_pinball": 0.19217719513526396,
+          "mean_calibration_gap": 0.14707835325365207,
+          "point_baselines": {
+            "croston": {
+              "n": 251,
+              "wape": 0.3164614607029294,
+              "bias": -0.10952303207550493,
+              "mae": 0.5096555088502225
+            },
+            "sba": {
+              "n": 251,
+              "wape": 0.32664920501367206,
+              "bias": -0.1540468824664766,
+              "mae": 0.5260626884138713
+            },
+            "tsb": {
+              "n": 251,
+              "wape": 0.31654435980090895,
+              "bias": -0.10851869906791521,
+              "mae": 0.5097890163612798
+            },
+            "seasonal": {
+              "n": 251,
+              "wape": 0.2968208823398004,
+              "bias": -0.010290408290515678,
+              "mae": 0.4780247095183261
+            }
+          }
+        },
+        "intermittent": null,
+        "lumpy": {
+          "n": 9,
+          "series": 2,
+          "unique_target_dates": 9,
+          "zero_rate": 0.1111111111111111,
+          "wape_p50": 0.7556215463723274,
+          "bias_p50": -0.5658513896005537,
+          "mae_p50": 0.8059963161304825,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.2222222222222222,
+              "coverage_le": 0.2222222222222222,
+              "calibration_gap": 0.2777777777777778,
+              "pinball": 0.40299815806524125
+            },
+            "0.8": {
+              "coverage_lt": 0.4444444444444444,
+              "coverage_le": 0.4444444444444444,
+              "calibration_gap": 0.3555555555555556,
+              "pinball": 0.44691174522172905
+            },
+            "0.95": {
+              "coverage_lt": 0.5555555555555556,
+              "coverage_le": 0.5555555555555556,
+              "calibration_gap": 0.3944444444444444,
+              "pinball": 0.3493196410897215
+            }
+          },
+          "mean_pinball": 0.39974318145889726,
+          "mean_calibration_gap": 0.34259259259259256,
+          "point_baselines": {
+            "croston": {
+              "n": 9,
+              "wape": 0.5866850507711462,
+              "bias": -0.06813463842321534,
+              "mae": 0.6257973874892225
+            },
+            "sba": {
+              "n": 9,
+              "wape": 0.5844341467651065,
+              "bias": -0.11472790650205454,
+              "mae": 0.6233964232161137
+            },
+            "tsb": {
+              "n": 9,
+              "wape": 0.5860489235503112,
+              "bias": -0.03408677397344159,
+              "mae": 0.6251188517869987
+            },
+            "seasonal": {
+              "n": 9,
+              "wape": 0.6127728283319052,
+              "bias": 0.002852191916423522,
+              "mae": 0.6536243502206989
+            }
+          }
+        }
+      },
+      "7": {
+        "all": {
+          "n": 2490,
+          "series": 687,
+          "unique_target_dates": 2490,
+          "zero_rate": 0.0008032128514056225,
+          "wape_p50": 0.26330982132214564,
+          "bias_p50": -0.06822697739813466,
+          "mae_p50": 0.475999016850064,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.42650602409638555,
+              "coverage_le": 0.42650602409638555,
+              "calibration_gap": 0.07349397590361445,
+              "pinball": 0.23799950842503192
+            },
+            "0.8": {
+              "coverage_lt": 0.7582329317269076,
+              "coverage_le": 0.7582329317269076,
+              "calibration_gap": 0.0417670682730924,
+              "pinball": 0.17679551536757815
+            },
+            "0.95": {
+              "coverage_lt": 0.934136546184739,
+              "coverage_le": 0.934136546184739,
+              "calibration_gap": 0.015863453815260997,
+              "pinball": 0.0826424244304991
+            }
+          },
+          "mean_pinball": 0.1658124827410364,
+          "mean_calibration_gap": 0.043708165997322614,
+          "point_baselines": {
+            "croston": {
+              "n": 2490,
+              "wape": 0.2809423528827606,
+              "bias": -0.1120777337552372,
+              "mae": 0.5078742718074626
+            },
+            "sba": {
+              "n": 2490,
+              "wape": 0.29061638414737845,
+              "bias": -0.15647384723315866,
+              "mae": 0.5253625270795708
+            },
+            "tsb": {
+              "n": 2490,
+              "wape": 0.2807724895126523,
+              "bias": -0.11135435527058146,
+              "mae": 0.5075672008567309
+            },
+            "seasonal": {
+              "n": 2490,
+              "wape": 0.27606626302920917,
+              "bias": -0.0234408618954055,
+              "mae": 0.49905950764595636
+            }
+          }
+        },
+        "intermittent_combined": {
+          "n": 9,
+          "series": 2,
+          "unique_target_dates": 9,
+          "zero_rate": 0.1111111111111111,
+          "wape_p50": 0.7872703266130571,
+          "bias_p50": -0.5669936864432866,
+          "mae_p50": 0.8397550150539276,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.2222222222222222,
+              "coverage_le": 0.2222222222222222,
+              "calibration_gap": 0.2777777777777778,
+              "pinball": 0.4198775075269638
+            },
+            "0.8": {
+              "coverage_lt": 0.4444444444444444,
+              "coverage_le": 0.4444444444444444,
+              "calibration_gap": 0.3555555555555556,
+              "pinball": 0.4558373408595856
+            },
+            "0.95": {
+              "coverage_lt": 0.5555555555555556,
+              "coverage_le": 0.5555555555555556,
+              "calibration_gap": 0.3944444444444444,
+              "pinball": 0.351235463153832
+            }
+          },
+          "mean_pinball": 0.4089834371801271,
+          "mean_calibration_gap": 0.34259259259259256,
+          "point_baselines": {
+            "croston": {
+              "n": 9,
+              "wape": 0.5877652080972753,
+              "bias": -0.14415753204427556,
+              "mae": 0.6269495553037603
+            },
+            "sba": {
+              "n": 9,
+              "wape": 0.5899229835086836,
+              "bias": -0.1869496660814908,
+              "mae": 0.6292511824092624
+            },
+            "tsb": {
+              "n": 9,
+              "wape": 0.5850072589498795,
+              "bias": -0.0968749226150874,
+              "mae": 0.6240077428798715
+            },
+            "seasonal": {
+              "n": 9,
+              "wape": 0.6293402877745932,
+              "bias": -0.0033978101315195602,
+              "mae": 0.671296306959566
+            }
+          }
+        },
+        "smooth": {
+          "n": 2230,
+          "series": 617,
+          "unique_target_dates": 2230,
+          "zero_rate": 0.0,
+          "wape_p50": 0.2548781112343861,
+          "bias_p50": -0.05312648590982707,
+          "mae_p50": 0.4671782053639236,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.4426008968609865,
+              "coverage_le": 0.4426008968609865,
+              "calibration_gap": 0.057399103139013474,
+              "pinball": 0.2335891026819615
+            },
+            "0.8": {
+              "coverage_lt": 0.7713004484304933,
+              "coverage_le": 0.7713004484304933,
+              "calibration_gap": 0.028699551569506765,
+              "pinball": 0.17301730242815908
+            },
+            "0.95": {
+              "coverage_lt": 0.9434977578475336,
+              "coverage_le": 0.9434977578475336,
+              "calibration_gap": 0.006502242152466309,
+              "pinball": 0.07913148348309275
+            }
+          },
+          "mean_pinball": 0.1619126295310711,
+          "mean_calibration_gap": 0.03086696562032885,
+          "point_baselines": {
+            "croston": {
+              "n": 2230,
+              "wape": 0.2743956218375231,
+              "bias": -0.10691176964386938,
+              "mae": 0.5029527782865857
+            },
+            "sba": {
+              "n": 2230,
+              "wape": 0.2836256574589496,
+              "bias": -0.1515661813011171,
+              "mae": 0.5198709493142175
+            },
+            "tsb": {
+              "n": 2230,
+              "wape": 0.27421611683733527,
+              "bias": -0.10635873971917925,
+              "mae": 0.5026237550392167
+            },
+            "seasonal": {
+              "n": 2230,
+              "wape": 0.2721156237198419,
+              "bias": -0.02366339341377408,
+              "mae": 0.4987736613600956
+            }
+          }
+        },
+        "erratic": {
+          "n": 251,
+          "series": 68,
+          "unique_target_dates": 251,
+          "zero_rate": 0.00398406374501992,
+          "wape_p50": 0.33612552936223183,
+          "bias_p50": -0.20907389621028308,
+          "mae_p50": 0.5413241388829655,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.2908366533864542,
+              "coverage_le": 0.2908366533864542,
+              "calibration_gap": 0.2091633466135458,
+              "pinball": 0.2706620694414825
+            },
+            "0.8": {
+              "coverage_lt": 0.6533864541832669,
+              "coverage_le": 0.6533864541832669,
+              "calibration_gap": 0.14661354581673314,
+              "pinball": 0.20035742144517424
+            },
+            "0.95": {
+              "coverage_lt": 0.8645418326693227,
+              "coverage_le": 0.8645418326693227,
+              "calibration_gap": 0.08545816733067724,
+              "pinball": 0.104204420303831
+            }
+          },
+          "mean_pinball": 0.1917413037301626,
+          "mean_calibration_gap": 0.14707835325365207,
+          "point_baselines": {
+            "croston": {
+              "n": 251,
+              "wape": 0.339854427848834,
+              "bias": -0.16355268931433636,
+              "mae": 0.5473294630428766
+            },
+            "sba": {
+              "n": 251,
+              "wape": 0.35419652331400336,
+              "bias": -0.20537505503091757,
+              "mae": 0.5704271506603302
+            },
+            "tsb": {
+              "n": 251,
+              "wape": 0.3398435219215937,
+              "bias": -0.16221251864308217,
+              "mae": 0.5473118992425806
+            },
+            "seasonal": {
+              "n": 251,
+              "wape": 0.307624211014944,
+              "bias": -0.02166668258692283,
+              "mae": 0.4954232766644695
+            }
+          }
+        },
+        "intermittent": null,
+        "lumpy": {
+          "n": 9,
+          "series": 2,
+          "unique_target_dates": 9,
+          "zero_rate": 0.1111111111111111,
+          "wape_p50": 0.7872703266130571,
+          "bias_p50": -0.5669936864432866,
+          "mae_p50": 0.8397550150539276,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.2222222222222222,
+              "coverage_le": 0.2222222222222222,
+              "calibration_gap": 0.2777777777777778,
+              "pinball": 0.4198775075269638
+            },
+            "0.8": {
+              "coverage_lt": 0.4444444444444444,
+              "coverage_le": 0.4444444444444444,
+              "calibration_gap": 0.3555555555555556,
+              "pinball": 0.4558373408595856
+            },
+            "0.95": {
+              "coverage_lt": 0.5555555555555556,
+              "coverage_le": 0.5555555555555556,
+              "calibration_gap": 0.3944444444444444,
+              "pinball": 0.351235463153832
+            }
+          },
+          "mean_pinball": 0.4089834371801271,
+          "mean_calibration_gap": 0.34259259259259256,
+          "point_baselines": {
+            "croston": {
+              "n": 9,
+              "wape": 0.5877652080972753,
+              "bias": -0.14415753204427556,
+              "mae": 0.6269495553037603
+            },
+            "sba": {
+              "n": 9,
+              "wape": 0.5899229835086836,
+              "bias": -0.1869496660814908,
+              "mae": 0.6292511824092624
+            },
+            "tsb": {
+              "n": 9,
+              "wape": 0.5850072589498795,
+              "bias": -0.0968749226150874,
+              "mae": 0.6240077428798715
+            },
+            "seasonal": {
+              "n": 9,
+              "wape": 0.6293402877745932,
+              "bias": -0.0033978101315195602,
+              "mae": 0.671296306959566
+            }
+          }
+        }
+      },
+      "14": {
+        "all": {
+          "n": 2490,
+          "series": 687,
+          "unique_target_dates": 2490,
+          "zero_rate": 0.0008032128514056225,
+          "wape_p50": 0.28552432139396466,
+          "bias_p50": -0.06794193048704114,
+          "mae_p50": 0.5161573373445537,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.42369477911646586,
+              "coverage_le": 0.42369477911646586,
+              "calibration_gap": 0.07630522088353414,
+              "pinball": 0.25807866867227697
+            },
+            "0.8": {
+              "coverage_lt": 0.7586345381526104,
+              "coverage_le": 0.7586345381526104,
+              "calibration_gap": 0.04136546184738965,
+              "pinball": 0.19071219003979675
+            },
+            "0.95": {
+              "coverage_lt": 0.9397590361445783,
+              "coverage_le": 0.9397590361445783,
+              "calibration_gap": 0.010240963855421614,
+              "pinball": 0.08842033654319792
+            }
+          },
+          "mean_pinball": 0.17907039841842387,
+          "mean_calibration_gap": 0.0426372155287818,
+          "point_baselines": {
+            "croston": {
+              "n": 2490,
+              "wape": 0.3151121344453008,
+              "bias": -0.15423166874971425,
+              "mae": 0.5696447836253696
+            },
+            "sba": {
+              "n": 2490,
+              "wape": 0.32632066956626554,
+              "bias": -0.19652008510638255,
+              "mae": 0.5899070422495218
+            },
+            "tsb": {
+              "n": 2490,
+              "wape": 0.31484548865904605,
+              "bias": -0.15345107920416345,
+              "mae": 0.5691627540092042
+            },
+            "seasonal": {
+              "n": 2490,
+              "wape": 0.30877313707014625,
+              "bias": -0.07612936042601705,
+              "mae": 0.5581854445728505
+            }
+          }
+        },
+        "intermittent_combined": {
+          "n": 9,
+          "series": 2,
+          "unique_target_dates": 9,
+          "zero_rate": 0.1111111111111111,
+          "wape_p50": 0.7788842983159698,
+          "bias_p50": -0.5163296063451732,
+          "mae_p50": 0.8308099182037011,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.3333333333333333,
+              "coverage_le": 0.3333333333333333,
+              "calibration_gap": 0.16666666666666669,
+              "pinball": 0.4154049591018506
+            },
+            "0.8": {
+              "coverage_lt": 0.4444444444444444,
+              "coverage_le": 0.4444444444444444,
+              "calibration_gap": 0.3555555555555556,
+              "pinball": 0.4437894162424082
+            },
+            "0.95": {
+              "coverage_lt": 0.5555555555555556,
+              "coverage_le": 0.5555555555555556,
+              "calibration_gap": 0.3944444444444444,
+              "pinball": 0.3384732433980062
+            }
+          },
+          "mean_pinball": 0.399222539580755,
+          "mean_calibration_gap": 0.3055555555555556,
+          "point_baselines": {
+            "croston": {
+              "n": 9,
+              "wape": 0.6214685242339048,
+              "bias": -0.18398931910951216,
+              "mae": 0.6628997591828317
+            },
+            "sba": {
+              "n": 9,
+              "wape": 0.6237447072309767,
+              "bias": -0.22478985754226494,
+              "mae": 0.6653276877130418
+            },
+            "tsb": {
+              "n": 9,
+              "wape": 0.6172085430938565,
+              "bias": -0.13012256277416517,
+              "mae": 0.6583557793001136
+            },
+            "seasonal": {
+              "n": 9,
+              "wape": 0.5921102056579439,
+              "bias": 0.01824658092624422,
+              "mae": 0.6315842193684734
+            }
+          }
+        },
+        "smooth": {
+          "n": 2230,
+          "series": 617,
+          "unique_target_dates": 2230,
+          "zero_rate": 0.0,
+          "wape_p50": 0.2765825196360179,
+          "bias_p50": -0.05080524992940491,
+          "mae_p50": 0.5069612472126426,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.4430493273542601,
+              "coverage_le": 0.4430493273542601,
+              "calibration_gap": 0.056950672645739886,
+              "pinball": 0.2534806236063215
+            },
+            "0.8": {
+              "coverage_lt": 0.7753363228699551,
+              "coverage_le": 0.7753363228699551,
+              "calibration_gap": 0.024663677130044914,
+              "pinball": 0.18741967449707328
+            },
+            "0.95": {
+              "coverage_lt": 0.9488789237668162,
+              "coverage_le": 0.9488789237668162,
+              "calibration_gap": 0.0011210762331838042,
+              "pinball": 0.08583464154730625
+            }
+          },
+          "mean_pinball": 0.17557831321690034,
+          "mean_calibration_gap": 0.027578475336322867,
+          "point_baselines": {
+            "croston": {
+              "n": 2230,
+              "wape": 0.3067219749300297,
+              "bias": -0.146290017226306,
+              "mae": 0.562205287458822
+            },
+            "sba": {
+              "n": 2230,
+              "wape": 0.3172485117028329,
+              "bias": -0.18897551619757663,
+              "mae": 0.5814998770742213
+            },
+            "tsb": {
+              "n": 2230,
+              "wape": 0.306409700342373,
+              "bias": -0.14576783982925598,
+              "mae": 0.5616329045235607
+            },
+            "seasonal": {
+              "n": 2230,
+              "wape": 0.3032269320365891,
+              "bias": -0.07089821246255323,
+              "mae": 0.5557990572073512
+            }
+          }
+        },
+        "erratic": {
+          "n": 251,
+          "series": 68,
+          "unique_target_dates": 251,
+          "zero_rate": 0.00398406374501992,
+          "wape_p50": 0.3642246622349906,
+          "bias_p50": -0.23057467612190077,
+          "mae_p50": 0.5865772886052291,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.2549800796812749,
+              "coverage_le": 0.2549800796812749,
+              "calibration_gap": 0.2450199203187251,
+              "pinball": 0.29328864430261453
+            },
+            "0.8": {
+              "coverage_lt": 0.6215139442231076,
+              "coverage_le": 0.6215139442231076,
+              "calibration_gap": 0.17848605577689247,
+              "pinball": 0.21088993754756336
+            },
+            "0.95": {
+              "coverage_lt": 0.8725099601593626,
+              "coverage_le": 0.8725099601593626,
+              "calibration_gap": 0.0774900398406374,
+              "pinball": 0.10242680538441443
+            }
+          },
+          "mean_pinball": 0.20220179574486408,
+          "mean_calibration_gap": 0.16699867197875165,
+          "point_baselines": {
+            "croston": {
+              "n": 251,
+              "wape": 0.39267553047972975,
+              "bias": -0.2338287623271146,
+              "mae": 0.6323969018380543
+            },
+            "sba": {
+              "n": 251,
+              "wape": 0.4109923784578087,
+              "bias": -0.27213732350719616,
+              "mae": 0.6618958571170458
+            },
+            "tsb": {
+              "n": 251,
+              "wape": 0.3929651075293016,
+              "bias": -0.23169591261674036,
+              "mae": 0.6328632604847694
+            },
+            "seasonal": {
+              "n": 251,
+              "wape": 0.35812592661049847,
+              "bias": -0.1312666089216669,
+              "mae": 0.5767553842218661
+            }
+          }
+        },
+        "intermittent": null,
+        "lumpy": {
+          "n": 9,
+          "series": 2,
+          "unique_target_dates": 9,
+          "zero_rate": 0.1111111111111111,
+          "wape_p50": 0.7788842983159698,
+          "bias_p50": -0.5163296063451732,
+          "mae_p50": 0.8308099182037011,
+          "quantiles": {
+            "0.5": {
+              "coverage_lt": 0.3333333333333333,
+              "coverage_le": 0.3333333333333333,
+              "calibration_gap": 0.16666666666666669,
+              "pinball": 0.4154049591018506
+            },
+            "0.8": {
+              "coverage_lt": 0.4444444444444444,
+              "coverage_le": 0.4444444444444444,
+              "calibration_gap": 0.3555555555555556,
+              "pinball": 0.4437894162424082
+            },
+            "0.95": {
+              "coverage_lt": 0.5555555555555556,
+              "coverage_le": 0.5555555555555556,
+              "calibration_gap": 0.3944444444444444,
+              "pinball": 0.3384732433980062
+            }
+          },
+          "mean_pinball": 0.399222539580755,
+          "mean_calibration_gap": 0.3055555555555556,
+          "point_baselines": {
+            "croston": {
+              "n": 9,
+              "wape": 0.6214685242339048,
+              "bias": -0.18398931910951216,
+              "mae": 0.6628997591828317
+            },
+            "sba": {
+              "n": 9,
+              "wape": 0.6237447072309767,
+              "bias": -0.22478985754226494,
+              "mae": 0.6653276877130418
+            },
+            "tsb": {
+              "n": 9,
+              "wape": 0.6172085430938565,
+              "bias": -0.13012256277416517,
+              "mae": 0.6583557793001136
+            },
+            "seasonal": {
+              "n": 9,
+              "wape": 0.5921102056579439,
+              "bias": 0.01824658092624422,
+              "mae": 0.6315842193684734
+            }
+          }
+        }
+      }
+    }
+  },
+  "code_sha256": "999c75152bc84c20a787e5eeb6b8a0d3d3ddc542960fe068831f0a283e52a577",
+  "artifact_sha256": "428bd31cacc97c3bd27606c40925afd615f5a06d3c69693f28a80547f36903d1",
+  "selection_lock_sha256": "08a3c82dedfb193230f4de1787f51eb94a0e21febad84c87e7021d5a28917d4c",
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0"
+  },
+  "production_eligible": false,
+  "roundtrip_max_abs_difference": 0.0
+}

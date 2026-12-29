@@ -122,4 +122,5 @@ Python 3.12 · pandas · scikit-learn · LightGBM · statsmodels · MLflow · Fa
 
 - [Stockout-aware FreshRetailNet-LT](docs/ML_STOCKOUT_INDEPENDENT_3.md)
 - [Независимая проверка калибровки: отрицательный результат](docs/ML_CALIBRATION_INDEPENDENT_4.md)
+- [Квантили, hurdle-ансамбль и метрики прерывистых рядов](docs/ML_QUANTILE_INTERMITTENT.md): новый независимый FreshRetail-срез −10,11% среднего pinball; отдельный UCI-тест 240 intermittent/lumpy SKU −15,96%, без допуска к production.
 - [Допуск внешних данных, проверка переносимости](docs/ML_EXTERNAL_SOURCE_REVIEW.md)
